@@ -3342,7 +3342,7 @@ function rbUpdateHeart(){
   var btn=document.getElementById('rbFavHeart');
   if(!btn||!rbStation)return;
   var isFav=rbFavs.some(function(f){return f.url===rbStation.url;});
-  btn.textContent=isFav?'❤️':'🤍';
+  btn.textContent=isFav?'❤️ Remove':'🤍 Add to Favourite';
 }
 
 function toggleRBFavDrawer(){
