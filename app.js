@@ -249,7 +249,10 @@ function handleHash(){
   }
 }
 window.addEventListener('hashchange',handleHash);
-window.addEventListener('load',()=>{setTimeout(handleHash,100);});
+// Only run handleHash on load if there's an actual hash in the URL.
+// Without this check, multi-page URLs like /games or /converter have no hash,
+// so hash defaults to 'home' and wipes out the correct page content.
+window.addEventListener('load',()=>{if(location.hash)setTimeout(handleHash,100);});
 
 // ===== TOOLS DATA =====
 const TOOLS=[
@@ -357,11 +360,12 @@ const TOOLS=[
 // ===== RENDER =====
 let curCat='all';
 function renderTools(f,s){
-  f=f||curCat;s=s||document.getElementById('searchInput').value||'';
+  f=f||curCat;var _si=document.getElementById('searchInput');s=s||(_si?_si.value:'')||'';
   let list=TOOLS;
   if(f!=='all')list=list.filter(t=>t.cat===f);
   if(s)list=list.filter(t=>t.name[lang].toLowerCase().includes(s.toLowerCase())||t.desc[lang].toLowerCase().includes(s.toLowerCase()));
   var grid=document.getElementById('toolsGrid');
+  if(!grid) return; // not on tools page
   if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--text3);padding:3rem">'+T('No tools found.','لا توجد أدوات.')+'</div>';return;}
   grid.innerHTML='';
   list.forEach(function(t){
