@@ -583,8 +583,14 @@ function sendMsg(){
 
 initViewToggle();
 
-// pdfjsLib worker configured in library onload callback (see head loader script)
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// pdfjsLib worker configured safely after defer load
+if(typeof pdfjsLib !== 'undefined') {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+} else {
+  window.addEventListener('load', function(){
+    if(typeof pdfjsLib !== 'undefined') pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  });
+}
 
 // --- Word to PDF functions ---
 var wordFileData = null;
@@ -1999,12 +2005,12 @@ function readBook(url,title,src,pdf){
 const ftLinks=document.querySelector('.ft-links');
 if(ftLinks){
   ftLinks.innerHTML=`
-    <a class="ft-link" href="#home">${T('Tools','الأدوات')}</a>
-    <a class="ft-link" href="#about">${T('About','من نحن')}</a>
-    <a class="ft-link" href="#contact">${T('Contact','تواصل')}</a>
-    <a class="ft-link" href="#donate">❤️ ${T('Donate','تبرع')}</a>
-    <a class="ft-link" href="#privacy">${T('Privacy Policy','سياسة الخصوصية')}</a>
-    <a class="ft-link" href="#terms">${T('Terms of Service','شروط الخدمة')}</a>`;
+    <a class="ft-link" href="/">${T('Tools','الأدوات')}</a>
+    <a class="ft-link" href="/about">${T('About','من نحن')}</a>
+    <a class="ft-link" href="/contact">${T('Contact','تواصل')}</a>
+    <a class="ft-link" href="/donate">❤️ ${T('Donate','تبرع')}</a>
+    <a class="ft-link" href="/privacy">${T('Privacy Policy','سياسة الخصوصية')}</a>
+    <a class="ft-link" href="/terms">${T('Terms of Service','شروط الخدمة')}</a>`;
 }
 // ============================================================
 // ===== TOGGLE TOOLS SECTION =====
