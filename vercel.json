@@ -1,0 +1,32 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/tools", "destination": "/tools.html" },
+    { "source": "/converter", "destination": "/converter.html" },
+    { "source": "/radio", "destination": "/radio.html" },
+    { "source": "/photos", "destination": "/photos.html" },
+    { "source": "/books", "destination": "/books.html" },
+    { "source": "/cv", "destination": "/cv.html" },
+    { "source": "/islam", "destination": "/islam.html" },
+    { "source": "/games", "destination": "/games.html" },
+    { "source": "/maxi", "destination": "/maxi.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/donate", "destination": "/donate.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" }
+  ]
+}
