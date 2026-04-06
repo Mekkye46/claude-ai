@@ -3274,6 +3274,8 @@ function playGlobalRadio(url,name,country){
   var npn=document.getElementById('radioNPName');
   if(np)np.style.display='block';
   if(npn)npn.textContent=name;
+  // Persist station so other pages can restore it
+  try{localStorage.setItem('tbp_rb_state',JSON.stringify({url:url,name:name,country:country||'',vol:a.volume,playing:true}));}catch(e){}
 }
 
 function stopGlobalRadio(){
