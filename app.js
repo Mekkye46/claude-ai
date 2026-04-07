@@ -256,6 +256,7 @@ window.addEventListener('load',()=>{if(location.hash)setTimeout(handleHash,100);
 
 // ===== TOOLS DATA =====
 const TOOLS=[
+  // ===== TOP TOOLS (User Priority) =====
   {id:'pdf2txt',cat:'pdf',icon:'📄',color:'#dbeafe',
    name:{en:'PDF → TXT',ar:'PDF إلى نص'},tags:{en:['PDF','Text','Arabic','Extract'],ar:['PDF','نص','عربي','استخراج']},
    desc:{en:'Extract text from any PDF and download it as a plain .txt file — fully supports Arabic and English text. Works directly in your browser, no server needed. Perfect for extracting text from contracts, books, reports, and scanned PDFs. 100% private and offline.',
@@ -270,15 +271,66 @@ const TOOLS=[
   {id:'wifiqr',cat:'security',icon:'📶',color:'#dbeafe',
    name:{en:'WiFi QR Code',ar:'QR الواي فاي'},tags:{en:['WiFi','QR','Network'],ar:['واي فاي','QR']},
    desc:{en:'Create a WiFi QR code that lets anyone connect to your network by scanning — no password typing needed. Enter SSID, password, and security type. Perfect for cafes, offices, hotels, and events.',ar:'أنشئ رمز QR للواي فاي يتيح الاتصال بالشبكة فوراً بالمسح دون كتابة كلمة المرور. مثالي للمقاهي والمكاتب والفنادق.'}},
+  {id:'ipinfo',cat:'api',icon:'🌐',color:'#dcfce7',
+   name:{en:'IP Address Info',ar:'معلومات الـ IP'},tags:{en:['IP','Location','Network'],ar:['IP','موقع','شبكة']},
+   desc:{en:'Get your public IP address with location details, ISP, timezone and more.',ar:'احصل على عنوان IP العام مع تفاصيل الموقع ومزود الخدمة والمنطقة الزمنية.'}},
+  {id:'useragent',cat:'useragent',icon:'🔍',color:'#dbeafe',
+   name:{en:'User Agent Detector',ar:'كاشف المتصفح'},tags:{en:['Browser','Device','OS'],ar:['متصفح','جهاز','نظام']},
+   desc:{en:'Detect your device details — browser, OS, screen resolution, platform and more. View your complete user agent string.',ar:'اكشف تفاصيل جهازك — المتصفح ونظام التشغيل ودقة الشاشة والمنصة وأكثر.'}},
+  {id:'ytmp3',cat:'youtube',icon:'🎵',color:'#fce7f3',
+   name:{en:'YouTube to MP3 Info',ar:'يوتيوب إلى MP3'},tags:{en:['YouTube','MP3','Audio'],ar:['يوتيوب','صوت','MP3']},
+   desc:{en:'Get download links and info for YouTube audio extraction. Provides direct links to popular converter services.',ar:'احصل على روابط تنزيل واستخراج الصوت من يوتيوب. يوفر روابط مباشرة لخدمات التحويل الشائعة.'}},
+  {id:'yttrending',cat:'youtube',icon:'🔥',color:'#fef3c7',
+   name:{en:'YouTube Trending Tags',ar:'تاجات يوتيوب الرائجة'},tags:{en:['YouTube','Tags','SEO'],ar:['يوتيوب','تاجات','سيو']},
+   desc:{en:'Generate trending YouTube tags and SEO-optimized keywords for any topic. Boost your video discoverability.',ar:'أنشئ تاجات يوتيوب الرائجة وكلمات مفتاحية محسّنة لأي موضوع. عزز وصول فيديوهاتك.'}},
+  {id:'ytinfo',cat:'youtube',icon:'📺',color:'#fee2e2',
+   name:{en:'YouTube Video Info',ar:'معلومات فيديو يوتيوب'},tags:{en:['YouTube','Video','Info'],ar:['يوتيوب','فيديو','معلومات']},
+   desc:{en:'Extract detailed information from any YouTube video — title, description, channel, duration, views, and more. Just paste the URL and get instant video metadata.',ar:'استخرج معلومات تفصيلية من أي فيديو يوتيوب — العنوان والوصف والقناة والمدة والمشاهدات وأكثر.'}},
+  {id:'fancytext',cat:'fun',icon:'✨',color:'#fce7f3',
+   name:{en:'Fancy Text Generator',ar:'مولد نصوص مزخرفة'},tags:{en:['Text','Fancy','Decoration'],ar:['نص','زخرفة','تزيين']},
+   desc:{en:'Transform your text into fancy decorated fonts with special Unicode characters. Perfect for social media bios, usernames, and creative writing. Includes emoji library.',ar:'حوّل نصك لخطوط مزخرفة بأحرف يونيكود خاصة. مثالي لبايو السوشيال ميديا والأسماء والكتابة الإبداعية. يشمل مكتبة إيموجي.'}},
+  {id:'tafqeet',cat:'smart',icon:'🔢',color:'#e0f2fe',
+   name:{en:'Number to Words (تفقيط)',ar:'تفقيط الأرقام'},tags:{en:['Tafqeet','Numbers','Words','Arabic'],ar:['تفقيط','أرقام','كلمات','تحويل']},
+   desc:{en:'Convert any number to written words in 10 languages: Arabic, English, French, Spanish, Italian, Russian, Chinese, Japanese, Korean, and Hindi. Perfect for financial documents, invoices, and legal papers.',
+    ar:'حوّل أي رقم إلى كلمات بـ 10 لغات: العربية والإنجليزية والفرنسية والإسبانية والإيطالية والروسية والصينية واليابانية والكورية والهندية. مثالي للمستندات المالية والفواتير والأوراق القانونية.'}},
+  // ===== IMAGES =====
   {id:'imgcompress',cat:'image',icon:'📦',color:'#fef3c7',
    name:{en:'Image Compressor',ar:'ضاغط الصور'},tags:{en:['Compress','Optimize','Size'],ar:['ضغط','تحسين']},
    desc:{en:'Reduce image file sizes significantly without visible quality loss. Preview the compressed result before downloading, and control compression with a quality slider. Supports JPG, PNG, and WebP. See exactly how much space you save before downloading.',ar:'قلل أحجام ملفات الصور بشكل كبير دون فقدان جودة مرئي. معاينة النتيجة المضغوطة قبل التنزيل والتحكم في الضغط بشريط تمرير.'}},
   {id:'imgconvert',cat:'image',icon:'🔄',color:'#fce7f3',
    name:{en:'Image Converter',ar:'محوّل الصور'},tags:{en:['JPG','PNG','WebP','BMP'],ar:['صور','تحويل']},
    desc:{en:'Convert images between JPG, PNG, WebP, and BMP formats instantly in your browser. Upload any image and download it in your chosen format with one click. Useful for web optimization, creating compatible formats for different platforms, and converting screenshots.',ar:'حوّل الصور بين JPG و PNG و WebP و BMP فوراً في متصفحك. ارفع أي صورة وقم بتنزيلها بالصيغة المختارة بنقرة واحدة.'}},
+  {id:'svg2png',cat:'image',icon:'📐',color:'#ede9fe',
+   name:{en:'SVG → PNG',ar:'SVG إلى PNG'},tags:{en:['SVG','PNG','Vector'],ar:['SVG','PNG']},
+   desc:{en:'Convert SVG vector graphics to PNG raster images at any resolution. Choose your output width and the tool maintains the correct aspect ratio automatically. Ideal for converting logos, icons, and illustrations.',ar:'حوّل رسومات SVG المتجهة إلى صور PNG بأي دقة. اختر عرض الإخراج والأداة تحافظ على نسبة العرض تلقائياً.'}},
+  {id:'imgcolor',cat:'color',icon:'🖼️',color:'#dcfce7',
+   name:{en:'Image Color Analyzer',ar:'محلل ألوان الصور'},tags:{en:['Palette','Colors','Extract'],ar:['لوحة','ألوان']},
+   desc:{en:'Upload any image and automatically extract its dominant color palette with HEX codes. Perfect for brand designers, UI/UX designers, and artists. Click any extracted color to copy its code instantly.',ar:'ارفع أي صورة واستخرج تلقائياً لوحة ألوانها السائدة مع رموز HEX. مثالي لمصممي العلامات التجارية والمصممين الجرافيكيين.'}},
+  // ===== PASSWORD / SECURITY =====
   {id:'passgen',cat:'security',icon:'🔐',color:'#dcfce7',
    name:{en:'Password Generator',ar:'مولّد كلمات السر'},tags:{en:['Password','Security','Random'],ar:['كلمة مرور','أمان']},
    desc:{en:'Generate cryptographically strong passwords with control over length and character sets. Get a visual strength meter. Generated entirely in your browser — we never see your passwords.',ar:'أنشئ كلمات مرور قوية مع تحكم في الطول ومجموعات الأحرف. احصل على مقياس قوة بصري. يتم التوليد في متصفحك فقط.'}},
+  {id:'passcheck',cat:'security',icon:'🛡️',color:'#fef3c7',
+   name:{en:'Password Strength',ar:'قوة كلمة السر'},tags:{en:['Password','Strength','Check'],ar:['كلمة مرور','قوة']},
+   desc:{en:'Check the strength of any password in real-time with detailed criteria analysis. Get a strength rating and visual meter from Weak to Very Strong.',ar:'تحقق من قوة أي كلمة مرور في الوقت الفعلي مع تحليل معايير مفصل. احصل على تقييم من ضعيف إلى قوي جداً.'}},
+  // ===== DEV / PROGRAMMING =====
+  {id:'base64',cat:'dev',icon:'B64',color:'#fef3c7',
+   name:{en:'Base64 Encoder/Decoder',ar:'محوّل Base64'},tags:{en:['Base64','Encode','Decode'],ar:['Base64','تشفير']},
+   desc:{en:'Encode text to Base64 or decode Base64 back to text. Useful for API tokens, email encoding, image embedding in CSS/HTML, and data URLs. Works entirely in your browser.',ar:'شفّر نصاً إلى Base64 أو فك تشفيره. مفيد لرموز API وترميز البريد الإلكتروني وتضمين الصور في CSS/HTML.'}},
+  {id:'jsonformat',cat:'dev',icon:'{}',color:'#dbeafe',
+   name:{en:'JSON Formatter',ar:'منسّق JSON'},tags:{en:['JSON','Format','Validate'],ar:['JSON','تنسيق']},
+   desc:{en:'Paste any unformatted JSON and instantly beautify it with proper indentation. Validate for errors and get helpful messages. Also supports minifying. Indispensable for developers working with APIs.',ar:'الصق أي JSON غير منسق وقم بتجميله فوراً. تحقق من الأخطاء وتلقَّ رسائل مفيدة. يدعم أيضاً ضغط JSON.'}},
+  {id:'htmlbeautify',cat:'dev',icon:'💅',color:'#ede9fe',
+   name:{en:'HTML/CSS Beautifier',ar:'منسّق HTML/CSS'},tags:{en:['HTML','CSS','Format'],ar:['HTML','CSS','تنسيق']},
+   desc:{en:'Paste messy or minified HTML/CSS and get clean, properly indented, readable code instantly. Great for debugging, code review, or learning from minified source code.',ar:'الصق كود HTML أو CSS فوضوي أو مضغوط واحصل فوراً على كود نظيف قابل للقراءة. رائع لتصحيح الأخطاء ومراجعة الكود.'}},
+  {id:'uagenerate',cat:'useragent',icon:'🎲',color:'#fce7f3',
+   name:{en:'Random User Agent Generator',ar:'مولد User Agent عشوائي'},tags:{en:['UserAgent','Random','Fake'],ar:['متصفح','عشوائي']},
+   desc:{en:'Generate random/fake user agent strings for any browser and OS combination. Perfect for testing and development.',ar:'أنشئ سلاسل User Agent عشوائية لأي متصفح ونظام تشغيل. مثالي للاختبار والتطوير.'}},
+  // ===== TIME =====
+  {id:'worldclock',cat:'smart',icon:'🌍',color:'#fce7f3',
+   name:{en:'World Clock',ar:'الساعة العالمية'},tags:{en:['Time','Clock','Timezone'],ar:['وقت','مناطق زمنية']},
+   desc:{en:'View the current time in major cities worldwide — Cairo, Riyadh, Dubai, London, New York, Tokyo and more — all updating in real-time every second.',ar:'اعرض الوقت الحالي في المدن الكبرى — القاهرة والرياض ودبي ولندن ونيويورك وطوكيو — كلها تتحدث كل ثانية.'}},
+  // ===== BUSINESS / SMART =====
   {id:'invoice',cat:'biz',icon:'🧾',color:'#dcfce7',
    name:{en:'Invoice Generator',ar:'منشئ الفواتير'},tags:{en:['Invoice','PDF','Tax','Business'],ar:['فاتورة','PDF','ضريبة','أعمال']},
    desc:{en:'Create professional invoices with up to 20 line items, VAT/tax calculation, custom logo upload (PNG) with left/center/right positioning, and download as PDF. Supports discount per item and overall total with tax. Perfect for freelancers, small businesses, and professionals who need a quick, beautiful invoice without subscribing to expensive software.',
@@ -289,72 +341,27 @@ const TOOLS=[
   {id:'weather',cat:'weather',icon:'🌤️',color:'#dbeafe',
    name:{en:'Weather Lookup',ar:'حالة الطقس'},tags:{en:['Weather','Temperature','Forecast'],ar:['طقس','حرارة','توقعات']},
    desc:{en:'Get current weather conditions for any city worldwide — temperature, humidity, wind speed, and conditions.',ar:'احصل على حالة الطقس الحالية لأي مدينة — الحرارة والرطوبة وسرعة الرياح.'}},
-  {id:'prayertimes',cat:'prayer',icon:'🕌',color:'#dcfce7',
-   name:{en:'Prayer Times',ar:'مواقيت الصلاة'},tags:{en:['Prayer','Islam','Azan'],ar:['صلاة','أذان','إسلام']},
-   desc:{en:'Get accurate prayer times for any city worldwide. Supports all calculation methods including Umm Al-Qura, ISNA, Egyptian, and more.',ar:'احصل على مواقيت الصلاة الدقيقة لأي مدينة في العالم. يدعم جميع طرق الحساب.'}},
   {id:'wordcount',cat:'smart',icon:'📊',color:'#fef3c7',
    name:{en:'Word Counter',ar:'عدّاد الكلمات'},tags:{en:['Words','Characters','Count'],ar:['كلمات','أحرف']},
    desc:{en:'Count words, characters, sentences, and estimate reading time for any text — supports English and Arabic. Updates in real-time as you type.',ar:'احسب الكلمات والأحرف والجمل وقدّر وقت القراءة لأي نص — يدعم العربي والإنجليزي. يتحدث فوراً أثناء الكتابة.'}},
   {id:'bmi',cat:'smart',icon:'⚖️',color:'#dcfce7',
    name:{en:'BMI Calculator',ar:'حاسبة BMI'},tags:{en:['BMI','Health','Weight'],ar:['BMI','صحة']},
    desc:{en:'Calculate your Body Mass Index using the WHO formula. Get your BMI score, health category, and ideal weight range. Supports metric (kg/cm) and imperial (lbs/in) units.',ar:'احسب مؤشر كتلة جسمك باستخدام صيغة منظمة الصحة العالمية. احصل على BMI وفئة الصحة ونطاق وزنك المثالي.'}},
-  {id:'worldclock',cat:'smart',icon:'🌍',color:'#fce7f3',
-   name:{en:'World Clock',ar:'الساعة العالمية'},tags:{en:['Time','Clock','Timezone'],ar:['وقت','مناطق زمنية']},
-   desc:{en:'View the current time in major cities worldwide — Cairo, Riyadh, Dubai, London, New York, Tokyo and more — all updating in real-time every second.',ar:'اعرض الوقت الحالي في المدن الكبرى — القاهرة والرياض ودبي ولندن ونيويورك وطوكيو — كلها تتحدث كل ثانية.'}},
-  {id:'colorpicker',cat:'color',icon:'🎯',color:'#fce7f3',
-   name:{en:'Color Picker',ar:'منتقي الألوان'},tags:{en:['HEX','RGB','CMYK','HSL'],ar:['ألوان','HEX','RGB']},
-   desc:{en:'Pick any color and instantly get its HEX, RGB, CMYK, and HSL values. Browse popular color swatches or use the interactive picker. Copy any format with one click. Essential for designers and developers.',ar:'اختر أي لون واحصل فوراً على قيم HEX و RGB و CMYK و HSL. تصفح مجموعة ألوان شائعة أو استخدم المحدد التفاعلي.'}},
-  {id:'imgcolor',cat:'color',icon:'🖼️',color:'#dcfce7',
-   name:{en:'Image Color Analyzer',ar:'محلل ألوان الصور'},tags:{en:['Palette','Colors','Extract'],ar:['لوحة','ألوان']},
-   desc:{en:'Upload any image and automatically extract its dominant color palette with HEX codes. Perfect for brand designers, UI/UX designers, and artists. Click any extracted color to copy its code instantly.',ar:'ارفع أي صورة واستخرج تلقائياً لوحة ألوانها السائدة مع رموز HEX. مثالي لمصممي العلامات التجارية والمصممين الجرافيكيين.'}},
-  {id:'svg2png',cat:'image',icon:'📐',color:'#ede9fe',
-   name:{en:'SVG → PNG',ar:'SVG إلى PNG'},tags:{en:['SVG','PNG','Vector'],ar:['SVG','PNG']},
-   desc:{en:'Convert SVG vector graphics to PNG raster images at any resolution. Choose your output width and the tool maintains the correct aspect ratio automatically. Ideal for converting logos, icons, and illustrations.',ar:'حوّل رسومات SVG المتجهة إلى صور PNG بأي دقة. اختر عرض الإخراج والأداة تحافظ على نسبة العرض تلقائياً.'}},
-  {id:'base64',cat:'dev',icon:'B64',color:'#fef3c7',
-   name:{en:'Base64 Encoder/Decoder',ar:'محوّل Base64'},tags:{en:['Base64','Encode','Decode'],ar:['Base64','تشفير']},
-   desc:{en:'Encode text to Base64 or decode Base64 back to text. Useful for API tokens, email encoding, image embedding in CSS/HTML, and data URLs. Works entirely in your browser.',ar:'شفّر نصاً إلى Base64 أو فك تشفيره. مفيد لرموز API وترميز البريد الإلكتروني وتضمين الصور في CSS/HTML.'}},
-  {id:'jsonformat',cat:'dev',icon:'{}',color:'#dbeafe',
-   name:{en:'JSON Formatter',ar:'منسّق JSON'},tags:{en:['JSON','Format','Validate'],ar:['JSON','تنسيق']},
-   desc:{en:'Paste any unformatted JSON and instantly beautify it with proper indentation. Validate for errors and get helpful messages. Also supports minifying. Indispensable for developers working with APIs.',ar:'الصق أي JSON غير منسق وقم بتجميله فوراً. تحقق من الأخطاء وتلقَّ رسائل مفيدة. يدعم أيضاً ضغط JSON.'}},
-  {id:'htmlbeautify',cat:'dev',icon:'💅',color:'#ede9fe',
-   name:{en:'HTML/CSS Beautifier',ar:'منسّق HTML/CSS'},tags:{en:['HTML','CSS','Format'],ar:['HTML','CSS','تنسيق']},
-   desc:{en:'Paste messy or minified HTML/CSS and get clean, properly indented, readable code instantly. Great for debugging, code review, or learning from minified source code.',ar:'الصق كود HTML أو CSS فوضوي أو مضغوط واحصل فوراً على كود نظيف قابل للقراءة. رائع لتصحيح الأخطاء ومراجعة الكود.'}},
-  {id:'passcheck',cat:'security',icon:'🛡️',color:'#fef3c7',
-   name:{en:'Password Strength',ar:'قوة كلمة السر'},tags:{en:['Password','Strength','Check'],ar:['كلمة مرور','قوة']},
-   desc:{en:'Check the strength of any password in real-time with detailed criteria analysis. Get a strength rating and visual meter from Weak to Very Strong.',ar:'تحقق من قوة أي كلمة مرور في الوقت الفعلي مع تحليل معايير مفصل. احصل على تقييم من ضعيف إلى قوي جداً.'}},
+  // ===== YOUTUBE =====
   {id:'ytthumbnail',cat:'social',icon:'▶️',color:'#fee2e2',
    name:{en:'YouTube Thumbnails',ar:'صور يوتيوب'},tags:{en:['YouTube','Thumbnail','Download'],ar:['يوتيوب','صور']},
    desc:{en:'Download thumbnails of any YouTube video in all resolutions — Max (1280×720), High (480×360), Medium (320×180), Default (120×90). Paste the URL and preview all sizes instantly.',ar:'قم بتنزيل الصور المصغرة لأي فيديو يوتيوب بجميع الدقات. الصق رابط الفيديو ومعاينة الأحجام فوراً.'}},
+  // ===== COLOR =====
+  {id:'colorpicker',cat:'color',icon:'🎯',color:'#fce7f3',
+   name:{en:'Color Picker',ar:'منتقي الألوان'},tags:{en:['HEX','RGB','CMYK','HSL'],ar:['ألوان','HEX','RGB']},
+   desc:{en:'Pick any color and instantly get its HEX, RGB, CMYK, and HSL values. Browse popular color swatches or use the interactive picker. Copy any format with one click. Essential for designers and developers.',ar:'اختر أي لون واحصل فوراً على قيم HEX و RGB و CMYK و HSL. تصفح مجموعة ألوان شائعة أو استخدم المحدد التفاعلي.'}},
+  // ===== ISLAMIC / PRAYER =====
+  {id:'prayertimes',cat:'prayer',icon:'🕌',color:'#dcfce7',
+   name:{en:'Prayer Times',ar:'مواقيت الصلاة'},tags:{en:['Prayer','Islam','Azan'],ar:['صلاة','أذان','إسلام']},
+   desc:{en:'Get accurate prayer times for any city worldwide. Supports all calculation methods including Umm Al-Qura, ISNA, Egyptian, and more.',ar:'احصل على مواقيت الصلاة الدقيقة لأي مدينة في العالم. يدعم جميع طرق الحساب.'}},
   {id:'hijridate',cat:'prayer',icon:'📅',color:'#ede9fe',
    name:{en:'Hijri Date Converter',ar:'محول التاريخ الهجري'},tags:{en:['Hijri','Calendar','Islamic'],ar:['هجري','تقويم','إسلامي']},
-   desc:{en:'Convert between Gregorian and Hijri (Islamic) calendar dates instantly. Shows both dates with day names.',ar:'حوّل بين التاريخ الميلادي والهجري فوراً. يعرض التاريخين مع أسماء الأيام.'}},
-  {id:'ytinfo',cat:'youtube',icon:'📺',color:'#fee2e2',
-   name:{en:'YouTube Video Info',ar:'معلومات فيديو يوتيوب'},tags:{en:['YouTube','Video','Info'],ar:['يوتيوب','فيديو','معلومات']},
-   desc:{en:'Extract detailed information from any YouTube video — title, description, channel, duration, views, and more. Just paste the URL and get instant video metadata.',ar:'استخرج معلومات تفصيلية من أي فيديو يوتيوب — العنوان والوصف والقناة والمدة والمشاهدات وأكثر.'}},
-  {id:'ytmp3',cat:'youtube',icon:'🎵',color:'#fce7f3',
-   name:{en:'YouTube to MP3 Info',ar:'يوتيوب إلى MP3'},tags:{en:['YouTube','MP3','Audio'],ar:['يوتيوب','صوت','MP3']},
-   desc:{en:'Get download links and info for YouTube audio extraction. Provides direct links to popular converter services.',ar:'احصل على روابط تنزيل واستخراج الصوت من يوتيوب. يوفر روابط مباشرة لخدمات التحويل الشائعة.'}},
-  {id:'yttrending',cat:'youtube',icon:'🔥',color:'#fef3c7',
-   name:{en:'YouTube Trending Tags',ar:'تاجات يوتيوب الرائجة'},tags:{en:['YouTube','Tags','SEO'],ar:['يوتيوب','تاجات','سيو']},
-   desc:{en:'Generate trending YouTube tags and SEO-optimized keywords for any topic. Boost your video discoverability.',ar:'أنشئ تاجات يوتيوب الرائجة وكلمات مفتاحية محسّنة لأي موضوع. عزز وصول فيديوهاتك.'}},
-  {id:'useragent',cat:'useragent',icon:'🔍',color:'#dbeafe',
-   name:{en:'User Agent Detector',ar:'كاشف المتصفح'},tags:{en:['Browser','Device','OS'],ar:['متصفح','جهاز','نظام']},
-   desc:{en:'Detect your device details — browser, OS, screen resolution, platform and more. View your complete user agent string.',ar:'اكشف تفاصيل جهازك — المتصفح ونظام التشغيل ودقة الشاشة والمنصة وأكثر.'}},
-  {id:'uagenerate',cat:'useragent',icon:'🎲',color:'#fce7f3',
-   name:{en:'Random User Agent Generator',ar:'مولد User Agent عشوائي'},tags:{en:['UserAgent','Random','Fake'],ar:['متصفح','عشوائي']},
-   desc:{en:'Generate random/fake user agent strings for any browser and OS combination. Perfect for testing and development.',ar:'أنشئ سلاسل User Agent عشوائية لأي متصفح ونظام تشغيل. مثالي للاختبار والتطوير.'}},
-  {id:'quotes',cat:'api',icon:'💬',color:'#ede9fe',
-   name:{en:'Random Quotes',ar:'اقتباسات عشوائية'},tags:{en:['Quotes','Inspiration','API'],ar:['اقتباسات','إلهام']},
-   desc:{en:'Get random inspirational quotes from famous people. Copy and share your favorites instantly.',ar:'احصل على اقتباسات ملهمة عشوائية من مشاهير. انسخ وشارك المفضلة فوراً.'}},
-  {id:'spaceimg',cat:'api',icon:'🚀',color:'#1e1b4b',
-   name:{en:'NASA Space Image',ar:'صورة الفضاء من ناسا'},tags:{en:['NASA','Space','APOD'],ar:['ناسا','فضاء']},
-   desc:{en:'View NASA\'s Astronomy Picture of the Day (APOD). Stunning space imagery with scientific explanations.',ar:'شاهد صورة اليوم الفلكية من ناسا. صور فضائية مذهلة مع شروحات علمية.'}},
-  {id:'fancytext',cat:'fun',icon:'✨',color:'#fce7f3',
-   name:{en:'Fancy Text Generator',ar:'مولد نصوص مزخرفة'},tags:{en:['Text','Fancy','Decoration'],ar:['نص','زخرفة','تزيين']},
-   desc:{en:'Transform your text into fancy decorated fonts with special Unicode characters. Perfect for social media bios, usernames, and creative writing. Includes emoji library.',ar:'حوّل نصك لخطوط مزخرفة بأحرف يونيكود خاصة. مثالي لبايو السوشيال ميديا والأسماء والكتابة الإبداعية. يشمل مكتبة إيموجي.'}},
-  {id:'ipinfo',cat:'api',icon:'🌐',color:'#dcfce7',
-   name:{en:'IP Address Info',ar:'معلومات الـ IP'},tags:{en:['IP','Location','Network'],ar:['IP','موقع','شبكة']},
-   desc:{en:'Get your public IP address with location details, ISP, timezone and more.',ar:'احصل على عنوان IP العام مع تفاصيل الموقع ومزود الخدمة والمنطقة الزمنية.'}}
+   desc:{en:'Convert between Gregorian and Hijri (Islamic) calendar dates instantly. Shows both dates with day names.',ar:'حوّل بين التاريخ الميلادي والهجري فوراً. يعرض التاريخين مع أسماء الأيام.'}}
 ];
 
 // ===== RENDER =====
@@ -2667,6 +2674,7 @@ function openToolPage(id){
   if(id==='invoice')initInvoice();
   if(id==='useragent')detectUA();
   if(id==='fancytext'){setTimeout(generateFancy,50);setTimeout(loadEmojiLib,100);}
+  if(id==='tafqeet'){setTimeout(doTafqeet,50);}
 }
 
 // ===== BUILD UI =====
@@ -3129,6 +3137,13 @@ function buildUI(id){
     <div style="margin-top:1.2rem"><label class="fl">${T('Emoji Library:','مكتبة الإيموجي:')}</label>
       <div id="emojiLib" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem;max-height:200px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px"></div>
     </div>`;
+
+  if(id==='tafqeet') return `
+    <div class="info-note" style="direction:rtl;text-align:right">💡 اكتب أي رقم وسيتحول تلقائياً إلى كلمات بـ 10 لغات مختلفة</div>
+    <div class="fg" style="margin-top:.8rem"><label class="fl">${T('Enter a number:','أدخل الرقم:')}</label>
+      <input class="fi" type="number" id="tafqeetInp" placeholder="${T('e.g. 1200','مثال: 1200')}" min="0" max="999999999999" oninput="doTafqeet()" style="font-size:1.1rem;font-weight:700">
+    </div>
+    <div id="tafqeetResults" style="margin-top:1rem"></div>`;
 
   return '<p>Coming soon...</p>';
   }
@@ -4560,3 +4575,277 @@ openToolPage = function(id) {
     }
   }
 })();
+
+// ===== TAFQEET — Number to Words (10 Languages) =====
+function doTafqeet(){
+  var inp=document.getElementById('tafqeetInp');
+  var res=document.getElementById('tafqeetResults');
+  if(!inp||!res)return;
+  var raw=inp.value.trim();
+  if(raw===''||isNaN(raw)){res.innerHTML='';return;}
+  var n=Math.floor(parseFloat(raw));
+  if(n<0||n>999999999999){
+    res.innerHTML='<div class="info-note" style="color:#dc2626">⚠️ '+T('Please enter a number between 0 and 999,999,999,999','الرجاء إدخال رقم بين 0 و 999,999,999,999')+'</div>';
+    return;
+  }
+  var langs=[
+    {code:'ar',label:'🇸🇦 العربية',fn:tafqeetAr,dir:'rtl'},
+    {code:'en',label:'🇺🇸 English',fn:tafqeetEn,dir:'ltr'},
+    {code:'fr',label:'🇫🇷 Français',fn:tafqeetFr,dir:'ltr'},
+    {code:'es',label:'🇪🇸 Español',fn:tafqeetEs,dir:'ltr'},
+    {code:'it',label:'🇮🇹 Italiano',fn:tafqeetIt,dir:'ltr'},
+    {code:'ru',label:'🇷🇺 Русский',fn:tafqeetRu,dir:'ltr'},
+    {code:'zh',label:'🇨🇳 中文',fn:tafqeetZh,dir:'ltr'},
+    {code:'ja',label:'🇯🇵 日本語',fn:tafqeetJa,dir:'ltr'},
+    {code:'ko',label:'🇰🇷 한국어',fn:tafqeetKo,dir:'ltr'},
+    {code:'hi',label:'🇮🇳 हिन्दी',fn:tafqeetHi,dir:'ltr'}
+  ];
+  res.innerHTML=langs.map(function(l){
+    var words=l.fn(n);
+    var safeWords=words.replace(/'/g,'&apos;').replace(/"/g,'&quot;');
+    return '<div style="background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;margin-bottom:.55rem">'
+      +'<div style="font-size:.7rem;font-weight:700;color:var(--text3);margin-bottom:.3rem">'+l.label+'</div>'
+      +'<div style="font-size:.92rem;font-weight:600;color:var(--text);direction:'+l.dir+';line-height:1.5">'+words+'</div>'
+      +'<button onclick="(function(el){navigator.clipboard.writeText(el.previousElementSibling.textContent);el.textContent=\'✅ Copied!\';setTimeout(function(){el.textContent=\'📋 Copy\';},1500);})(this)" '
+      +'style="margin-top:.45rem;background:var(--bg);border:1.5px solid var(--border);border-radius:6px;padding:3px 12px;font-size:.72rem;cursor:pointer;color:var(--text2);font-family:var(--font)">📋 Copy</button>'
+      +'</div>';
+  }).join('');
+}
+
+// --- Arabic تفقيط ---
+function tafqeetAr(n){
+  if(n===0)return 'صفر';
+  var ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة',
+    'أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  var tens=['','عشرة','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+  var huns=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+  function cvH(x){
+    var r='';
+    if(x>=100){r+=huns[Math.floor(x/100)];x=x%100;if(x>0)r+=' و';}
+    if(x>=20){r+=' '+tens[Math.floor(x/10)];x=x%10;if(x>0)r+=' و'+ones[x];}
+    else if(x>0){r+=' '+ones[x];}
+    return r.trim();
+  }
+  var r='';
+  if(n>=1000000000){var b=Math.floor(n/1000000000);r+=(b===1?'مليار':b===2?'ملياران':cvH(b)+' مليار');n=n%1000000000;if(n>0)r+=' و';}
+  if(n>=1000000){var m=Math.floor(n/1000000);r+=(m===1?'مليون':m===2?'مليونان':cvH(m)+' مليون');n=n%1000000;if(n>0)r+=' و';}
+  if(n>=1000){var th=Math.floor(n/1000);r+=(th===1?'ألف':th===2?'ألفان':cvH(th)+' آلاف');n=n%1000;if(n>0)r+=' و';}
+  if(n>0)r+=cvH(n);
+  return r.trim();
+}
+
+// --- English ---
+function tafqeetEn(n){
+  if(n===0)return 'Zero';
+  var o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+    'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function cv(x){
+    if(x<20)return o[x];
+    if(x<100)return t[Math.floor(x/10)]+(x%10?'-'+o[x%10]:'');
+    return o[Math.floor(x/100)]+' Hundred'+(x%100?' '+cv(x%100):'');
+  }
+  var r='';
+  if(n>=1000000000){r+=cv(Math.floor(n/1000000000))+' Billion';n=n%1000000000;if(n>0)r+=' ';}
+  if(n>=1000000){r+=cv(Math.floor(n/1000000))+' Million';n=n%1000000;if(n>0)r+=' ';}
+  if(n>=1000){r+=cv(Math.floor(n/1000))+' Thousand';n=n%1000;if(n>0)r+=' ';}
+  if(n>0)r+=cv(n);
+  return r.trim();
+}
+
+// --- French ---
+function tafqeetFr(n){
+  if(n===0)return 'Zéro';
+  var o=['','Un','Deux','Trois','Quatre','Cinq','Six','Sept','Huit','Neuf','Dix',
+    'Onze','Douze','Treize','Quatorze','Quinze','Seize','Dix-sept','Dix-huit','Dix-neuf'];
+  var t=['','','Vingt','Trente','Quarante','Cinquante','Soixante','Soixante','Quatre-vingt','Quatre-vingt'];
+  function cvT(x){
+    if(x<20)return o[x];
+    if(x<70){var u=x%10;return t[Math.floor(x/10)]+(u===0?'':u===1&&Math.floor(x/10)!==8&&Math.floor(x/10)!==9?'-et-un':'-'+o[u]);}
+    if(x<80)return 'Soixante-'+o[x-60];
+    var u2=x-80;return u2===0?'Quatre-vingts':('Quatre-vingt-'+o[u2]);
+  }
+  function cv(x){
+    if(x<100)return cvT(x);
+    if(x<200)return 'Cent'+(x>100?' '+cvT(x%100):'');
+    return o[Math.floor(x/100)]+' Cent'+(x%100?' '+cvT(x%100):'s');
+  }
+  var r='';
+  if(n>=1000000000){r+=cv(Math.floor(n/1000000000))+' Milliard';n=n%1000000000;if(n>0)r+=' ';}
+  if(n>=1000000){r+=cv(Math.floor(n/1000000))+' Million';n=n%1000000;if(n>0)r+=' ';}
+  if(n>=1000){var th=Math.floor(n/1000);r+=(th===1?'Mille':cv(th)+' Mille');n=n%1000;if(n>0)r+=' ';}
+  if(n>0)r+=cv(n);
+  return r.trim();
+}
+
+// --- Spanish ---
+function tafqeetEs(n){
+  if(n===0)return 'Cero';
+  var o=['','Uno','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez',
+    'Once','Doce','Trece','Catorce','Quince','Dieciséis','Diecisiete','Dieciocho','Diecinueve',
+    'Veinte','Veintiuno','Veintidós','Veintitrés','Veinticuatro','Veinticinco','Veintiséis','Veintisiete','Veintiocho','Veintinueve'];
+  var t=['','','Veinte','Treinta','Cuarenta','Cincuenta','Sesenta','Setenta','Ochenta','Noventa'];
+  var h=['','Ciento','Doscientos','Trescientos','Cuatrocientos','Quinientos','Seiscientos','Setecientos','Ochocientos','Novecientos'];
+  function cv(x){
+    if(x<30)return o[x];
+    if(x<100)return t[Math.floor(x/10)]+(x%10?' y '+o[x%10]:'');
+    if(x===100)return 'Cien';
+    return h[Math.floor(x/100)]+(x%100?' '+cv(x%100):'');
+  }
+  var r='';
+  if(n>=1000000000){r+=cv(Math.floor(n/1000000000))+' Mil millones';n=n%1000000000;if(n>0)r+=' ';}
+  if(n>=1000000){var m=Math.floor(n/1000000);r+=(m===1?'Un millón':cv(m)+' millones');n=n%1000000;if(n>0)r+=' ';}
+  if(n>=1000){var th=Math.floor(n/1000);r+=(th===1?'Mil':cv(th)+' mil');n=n%1000;if(n>0)r+=' ';}
+  if(n>0)r+=cv(n);
+  return r.trim();
+}
+
+// --- Italian ---
+function tafqeetIt(n){
+  if(n===0)return 'Zero';
+  var o=['','Uno','Due','Tre','Quattro','Cinque','Sei','Sette','Otto','Nove','Dieci',
+    'Undici','Dodici','Tredici','Quattordici','Quindici','Sedici','Diciassette','Diciotto','Diciannove'];
+  var t=['','','Venti','Trenta','Quaranta','Cinquanta','Sessanta','Settanta','Ottanta','Novanta'];
+  function cvT(x){
+    if(x<20)return o[x];
+    var base=t[Math.floor(x/10)];
+    var u=o[x%10];
+    if(!u||x%10===0)return base;
+    var last=base.slice(-1);
+    if((last==='a'||last==='o')&&(u[0]==='A'||u[0]==='O'))return base.slice(0,-1)+u.toLowerCase();
+    return base+u.toLowerCase();
+  }
+  function cv(x){
+    if(x<100)return cvT(x);
+    if(x===100)return 'Cento';
+    var h=Math.floor(x/100);
+    var rest=x%100;
+    var pre=h===1?'Cento':o[h].toLowerCase()+'cento';
+    return pre+(rest?cvT(rest).toLowerCase():'');
+  }
+  var r='';
+  if(n>=1000000000){var b=Math.floor(n/1000000000);r+=(b===1?'Un miliardo':cv(b).toLowerCase()+' miliardi');n=n%1000000000;if(n>0)r+=' ';}
+  if(n>=1000000){var m=Math.floor(n/1000000);r+=(m===1?'Un milione':cv(m).toLowerCase()+' milioni');n=n%1000000;if(n>0)r+=' ';}
+  if(n>=1000){var th=Math.floor(n/1000);r+=(th===1?'Mille':cv(th).toLowerCase()+'mila');n=n%1000;if(n>0)r+=' ';}
+  if(n>0)r+=cv(n);
+  return r.charAt(0).toUpperCase()+r.slice(1).trim();
+}
+
+// --- Russian ---
+function tafqeetRu(n){
+  if(n===0)return 'Ноль';
+  var om=['','Один','Два','Три','Четыре','Пять','Шесть','Семь','Восемь','Девять'];
+  var of2=['','Одна','Две','Три','Четыре','Пять','Шесть','Семь','Восемь','Девять'];
+  var teens=['Десять','Одиннадцать','Двенадцать','Тринадцать','Четырнадцать','Пятнадцать',
+    'Шестнадцать','Семнадцать','Восемнадцать','Девятнадцать'];
+  var tens=['','','Двадцать','Тридцать','Сорок','Пятьдесят','Шестьдесят','Семьдесят','Восемьдесят','Девяносто'];
+  var huns=['','Сто','Двести','Триста','Четыреста','Пятьсот','Шестьсот','Семьсот','Восемьсот','Девятьсот'];
+  function cvG(x,fem){
+    var r='',o=fem?of2:om;
+    if(x>=100){r+=huns[Math.floor(x/100)]+' ';x=x%100;}
+    if(x>=10&&x<20){r+=teens[x-10];return r.trim();}
+    if(x>=20){r+=tens[Math.floor(x/10)]+' ';x=x%10;}
+    if(x>0)r+=o[x];
+    return r.trim();
+  }
+  function milF(x,one,few,many){
+    var last2=x%100,last1=x%10;
+    if(last2>=11&&last2<=14)return many;
+    if(last1===1)return one;
+    if(last1>=2&&last1<=4)return few;
+    return many;
+  }
+  var r='';
+  if(n>=1000000000){var b=Math.floor(n/1000000000);r+=cvG(b,false)+' '+milF(b,'миллиард','миллиарда','миллиардов');n=n%1000000000;if(n>0)r+=' ';}
+  if(n>=1000000){var m=Math.floor(n/1000000);r+=cvG(m,false)+' '+milF(m,'миллион','миллиона','миллионов');n=n%1000000;if(n>0)r+=' ';}
+  if(n>=1000){var th=Math.floor(n/1000);r+=cvG(th,true)+' '+milF(th,'тысяча','тысячи','тысяч');n=n%1000;if(n>0)r+=' ';}
+  if(n>0)r+=cvG(n,false);
+  return r.trim().replace(/\s+/g,' ');
+}
+
+// --- Chinese ---
+function tafqeetZh(n){
+  if(n===0)return '零';
+  var d=['零','一','二','三','四','五','六','七','八','九'];
+  function fmt(x){
+    if(x===0)return '';
+    if(x<10)return d[x];
+    if(x<100){var t2=Math.floor(x/10),u=x%10;return(t2===1?'十':d[t2]+'十')+(u?d[u]:'');}
+    if(x<1000){var h=Math.floor(x/100),r2=x%100;return d[h]+'百'+(r2<10&&r2>0?'零'+d[r2]:r2?fmt(r2):'');}
+    if(x<10000){var th=Math.floor(x/1000),r3=x%1000;return d[th]+'千'+(r3<100&&r3>0?'零'+fmt(r3):r3?fmt(r3):'');}
+    return x.toString();
+  }
+  if(n<10000)return fmt(n);
+  if(n<100000000){var w=Math.floor(n/10000),r4=n%10000;return fmt(w)+'万'+(r4<1000&&r4>0?'零'+fmt(r4):r4?fmt(r4):'');}
+  var yi=Math.floor(n/100000000),r5=n%100000000;
+  var wPart=Math.floor(r5/10000),last=r5%10000;
+  var res=fmt(yi)+'亿';
+  if(wPart)res+=fmt(wPart)+'万';
+  else if(last<1000&&last>0)res+='零';
+  if(last)res+=fmt(last);
+  return res;
+}
+
+// --- Japanese ---
+function tafqeetJa(n){
+  if(n===0)return 'ゼロ';
+  var d=['','一','二','三','四','五','六','七','八','九'];
+  var u=['','十','百','千'];
+  function fmt4(x){
+    if(x===0)return '';
+    var r='';
+    for(var i=3;i>=1;i--){var dig=Math.floor(x/Math.pow(10,i))%10;if(dig)r+=(dig===1&&i===1?'':d[dig])+u[i];}
+    if(x%10)r+=d[x%10];
+    return r;
+  }
+  if(n<10000)return fmt4(n)||'零';
+  if(n<100000000){var w=Math.floor(n/10000),r=n%10000;return fmt4(w)+'万'+(r?fmt4(r):'');}
+  var ok=Math.floor(n/100000000),r2=n%100000000;
+  return fmt4(ok)+'億'+(r2?tafqeetJa(r2):'');
+}
+
+// --- Korean ---
+function tafqeetKo(n){
+  if(n===0)return '영';
+  var d=['','일','이','삼','사','오','육','칠','팔','구'];
+  var u=['','십','백','천'];
+  function fmt4(x){
+    if(x===0)return '';
+    var r='';
+    for(var i=3;i>=1;i--){var dig=Math.floor(x/Math.pow(10,i))%10;if(dig)r+=d[dig]+u[i];}
+    if(x%10)r+=d[x%10];
+    return r;
+  }
+  var r='';
+  if(n>=100000000){var ek=Math.floor(n/100000000);r+=fmt4(ek)+'억';n=n%100000000;}
+  if(n>=10000){var man=Math.floor(n/10000);r+=fmt4(man)+'만';n=n%10000;}
+  if(n>0)r+=fmt4(n);
+  return r;
+}
+
+// --- Hindi ---
+function tafqeetHi(n){
+  if(n===0)return 'शून्य';
+  var o=['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस',
+    'ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस',
+    'इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस',
+    'इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस',
+    'इकतालीस','बयालीस','तैंतालीस','चवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
+    'इक्यावन','बावन','तिरपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ',
+    'इकसठ','बासठ','तिरसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर',
+    'इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उनासी','अस्सी',
+    'इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अट्ठासी','नवासी','नब्बे',
+    'इक्यानवे','बानवे','तिरानवे','चौरानवे','पचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे'];
+  var h=['','एक सौ','दो सौ','तीन सौ','चार सौ','पाँच सौ','छह सौ','सात सौ','आठ सौ','नौ सौ'];
+  function cv(x){
+    if(x<=99)return o[x]||'';
+    return h[Math.floor(x/100)]+(x%100?' '+o[x%100]:'');
+  }
+  var r='';
+  if(n>=1000000000){var ar=Math.floor(n/1000000000);r+=cv(ar)+' अरब';n=n%1000000000;if(n>0)r+=' ';}
+  if(n>=10000000){var cr=Math.floor(n/10000000);r+=cv(cr)+' करोड़';n=n%10000000;if(n>0)r+=' ';}
+  if(n>=100000){var lk=Math.floor(n/100000);r+=cv(lk)+' लाख';n=n%100000;if(n>0)r+=' ';}
+  if(n>=1000){var th=Math.floor(n/1000);r+=cv(th)+' हज़ार';n=n%1000;if(n>0)r+=' ';}
+  if(n>0)r+=cv(n);
+  return r.trim();
+}
