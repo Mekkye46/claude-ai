@@ -3141,7 +3141,7 @@ function buildUI(id){
   if(id==='tafqeet') return `
     <div class="info-note" style="direction:rtl;text-align:left">💡 Type any number and it will instantly convert to words in 10 different languages </div>
     <div class="fg" style="margin-top:.8rem"><label class="fl">${T('Enter a number:','أدخل الرقم:')}</label>
-      <input class="fi" type="number" id="tafqeetInp" placeholder="${T('e.g. 1200','مثال: 1200')}" min="0" max="999999999999" oninput="doTafqeet()" style="font-size:1.1rem;font-weight:700">
+      <input class="fi" type="number" id="tafqeetInp" placeholder="${T('write number >>>','اكتب الرقم >>>')}" min="0" max="999999999999" oninput="doTafqeet()" style="font-size:1.1rem;font-weight:700">
     </div>
     <div id="tafqeetResults" style="margin-top:1rem"></div>`;
 
@@ -4622,7 +4622,7 @@ function tafqeetAr(n){
   function cvH(x){
     var r='';
     if(x>=100){r+=huns[Math.floor(x/100)];x=x%100;if(x>0)r+=' و';}
-    if(x>=20){r+=' '+tens[Math.floor(x/10)];x=x%10;if(x>0)r+=' و'+ones[x];}
+    if(x>=20){var tenPart=tens[Math.floor(x/10)];var onePart=x%10;if(onePart>0){r+=ones[onePart]+' و'+tenPart;}else{r+=' '+tenPart;}}
     else if(x>0){r+=' '+ones[x];}
     return r.trim();
   }
