@@ -48,7 +48,7 @@
     <a class="nav-btn" href="/about">About</a>
     <a class="nav-btn" href="/contact">Contact</a>
     <a class="nav-btn donate-btn" href="/donate">❤️ Donate</a>
-    <button class="nav-btn install-app-btn" id="installAppBtn" onclick="openInstallModal()" style="display:none">⬇️ Download App</button>
+    <button class="nav-btn install-app-btn" id="installAppBtn" onclick="openInstallModal()">⬇️ Download App</button>
     <div class="theme-switcher" id="themeSwitcher" title="Theme">
       <button class="ts-dot ts-ios" id="ts-ios" onclick="setTheme('ios')" aria-label="iOS"></button>
     </div>
@@ -215,38 +215,47 @@
   }
 
   let deferredPrompt = null;
-  const btn = document.getElementById('installAppBtn');
-  const pcBtn = document.getElementById('installPCBtn');
-  const mobileBtn = document.getElementById('installMobileBtn');
-  const iosGuide = document.getElementById('iosInstallGuide');
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   const isMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
 
-  // Show install button if not already installed
   function isInstalled(){
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  }
+
+  // Hide button if already installed
+  if(isInstalled()){
+    const btn = document.getElementById('installAppBtn');
+    if(btn) btn.style.display = 'none';
   }
 
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     deferredPrompt = e;
-    if(!isInstalled() && btn) btn.style.display = '';
   });
-
-  // iOS: always show button in Safari
-  if(isIOS && !isInstalled() && btn) btn.style.display = '';
 
   window.openInstallModal = function(){
     const m = document.getElementById('installModal');
-    if(m){ m.style.display='flex'; }
+    const pcBtn = document.getElementById('installPCBtn');
+    const mobileBtn = document.getElementById('installMobileBtn');
+    const iosGuide = document.getElementById('iosInstallGuide');
+    const noPromptMsg = document.getElementById('noPromptMsg');
+    if(!m) return;
+    m.style.display='flex';
+    // Reset visibility
+    if(pcBtn) pcBtn.style.display='flex';
+    if(mobileBtn) mobileBtn.style.display='flex';
+    if(iosGuide) iosGuide.style.display='none';
+    if(noPromptMsg) noPromptMsg.style.display='none';
     if(isIOS){
       if(pcBtn) pcBtn.style.display='none';
       if(mobileBtn) mobileBtn.style.display='none';
       if(iosGuide) iosGuide.style.display='block';
     } else if(isMobile){
       if(pcBtn) pcBtn.style.display='none';
+      if(!deferredPrompt && noPromptMsg) noPromptMsg.style.display='block';
     } else {
       if(mobileBtn) mobileBtn.style.display='none';
+      if(!deferredPrompt && noPromptMsg) noPromptMsg.style.display='block';
     }
   };
 
@@ -256,16 +265,19 @@
   };
 
   window.installPWA = async function(){
-    if(!deferredPrompt) return;
+    if(!deferredPrompt){ return; }
     deferredPrompt.prompt();
     const {outcome} = await deferredPrompt.userChoice;
     deferredPrompt = null;
-    if(outcome==='accepted' && btn) btn.style.display='none';
+    if(outcome==='accepted'){
+      const btn = document.getElementById('installAppBtn');
+      if(btn) btn.style.display='none';
+    }
     window.closeInstallModal();
   };
 
-  // Close on backdrop click
-  document.getElementById('installModal').addEventListener('click', function(e){
+  const modal = document.getElementById('installModal');
+  if(modal) modal.addEventListener('click', function(e){
     if(e.target===this) window.closeInstallModal();
   });
 })();
