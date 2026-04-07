@@ -1433,8 +1433,8 @@ function startGMGame(idx) {
     + '<button class="back-btn" onclick="backToGMGames()" style="margin-bottom:1rem">← Back to Games</button>'
     + '<div style="text-align:center">'
     +   '<h3 style="margin-bottom:.6rem;font-size:1rem">' + (game.title || '') + '</h3>'
-    +   '<div class="gm-game-wrapper" style="--gm-ar:' + ar + '">'
-    +     '<iframe src="' + game.url + '" scrolling="no" allowfullscreen allow="autoplay;fullscreen"></iframe>'
+    +   '<div style="position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:' + ar + ';background:#000;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.3)">'
+    +     '<iframe src="' + game.url + '" width="100%" height="100%" style="border:none;position:absolute;inset:0;width:100%;height:100%" scrolling="no" allowfullscreen mozallowfullscreen webkit-allowfullscreen allow="fullscreen *; autoplay"></iframe>'
     +   '</div>'
     +   (game.description ? '<p style="font-size:.75rem;color:var(--text3);margin-top:.7rem;max-width:700px;margin-left:auto;margin-right:auto">' + game.description + '</p>' : '')
     + '</div>';
