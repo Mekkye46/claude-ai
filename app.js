@@ -1334,296 +1334,200 @@ function filterRadio(){
 }
 
 // ============================================================
-// ===== MINI GAMES =====
+// ===== GAMEMONETIZE GAMES =====
 // ============================================================
-const GAMES_LIST=[
-  {id:'memory',icon:'🧠',name:{en:'Memory Match',ar:'لعبة الذاكرة'},desc:{en:'Find matching pairs',ar:'اعثر على الأزواج المتطابقة'}},
-  {id:'tictactoe',icon:'❌',name:{en:'Tic Tac Toe',ar:'إكس أو'},desc:{en:'Classic X and O',ar:'كلاسيكية X و O'}},
-  {id:'snake',icon:'🐍',name:{en:'Snake',ar:'الثعبان'},desc:{en:'Eat and grow',ar:'كل وكبر'}},
-  {id:'2048',icon:'🔢',name:{en:'2048',ar:'2048'},desc:{en:'Merge tiles to 2048',ar:'ادمج البلاطات'}},
-  {id:'guessnum',icon:'🔮',name:{en:'Guess the Number',ar:'خمّن الرقم'},desc:{en:'1 to 100',ar:'من 1 إلى 100'}},
-  {id:'rps',icon:'✊',name:{en:'Rock Paper Scissors',ar:'حجر ورقة مقص'},desc:{en:'Beat the computer',ar:'اهزم الكمبيوتر'}},
-  {id:'typing',icon:'⌨️',name:{en:'Typing Speed',ar:'سرعة الكتابة'},desc:{en:'Test your WPM',ar:'اختبر سرعتك'}},
-  {id:'mathquiz',icon:'🧮',name:{en:'Math Quiz',ar:'كويز رياضيات'},desc:{en:'Quick math challenges',ar:'تحديات رياضيات سريعة'}},
-  {id:'wordle',icon:'📝',name:{en:'Word Guess',ar:'خمّن الكلمة'},desc:{en:'5-letter word game',ar:'لعبة كلمات من 5 حروف'}},
-  {id:'reaction',icon:'⚡',name:{en:'Reaction Time',ar:'سرعة الرد'},desc:{en:'Test your reflexes',ar:'اختبر ردة فعلك'}},
-  {id:'colormatch',icon:'🎨',name:{en:'Color Match',ar:'تطابق الألوان'},desc:{en:'Click the right color',ar:'اضغط اللون الصحيح'}},
-  {id:'whackamole',icon:'🔨',name:{en:'Whack-a-Mole',ar:'اضرب الخلد'},desc:{en:'Click fast!',ar:'اضغط بسرعة!'}},
-  {id:'sudoku',icon:'🔢',name:{en:'Sudoku',ar:'سودوكو'},desc:{en:'Fill the 9×9 grid',ar:'املأ الشبكة 9×9'}},
-  {id:'hangman',icon:'🔤',name:{en:'Hangman',ar:'احزر الكلمة'},desc:{en:'Guess the hidden word',ar:'خمّن الكلمة المخفية'}}
+
+let gmGames = [];
+let gmPage = 1;
+let gmLoading = false;
+let gmCurrentCategory = '';
+let gmSearchTerm = '';
+
+const GM_CATEGORIES = [
+  'All','Action','Adventure','Puzzle','Racing','Sports',
+  'Shooting','Girls','Casual','IO','Multiplayer',
+  'Hypercasual','Clicker','Strategy','Quiz','Educational'
 ];
-function renderGames(){
-  const g=document.getElementById('gamesGrid');
-  g.style.display='grid';
-  document.getElementById('gameArea').style.display='none';
-  // Update high scores panel
-  const hsGames=[{id:'snake',n:T('Snake','الثعبان')},{id:'2048',n:'2048'},{id:'mathquiz',n:T('Math Quiz','كويز رياضيات')},{id:'reaction',n:T('Reaction Time','سرعة الرد')},{id:'typing',n:T('Typing Speed','سرعة الكتابة')},{id:'sudoku',n:'Sudoku'},{id:'hangman',n:T('Hangman','احزر الكلمة')}];
-  const hsRows=document.getElementById('hsRows');
-  if(hsRows){
-    const hasScores=hsGames.some(g=>getHS(g.id)>0);
-    hsRows.innerHTML=hasScores?hsGames.filter(g=>getHS(g.id)>0).map(g=>`<div class="hs-row"><span class="hs-game">${g.n}</span><span class="hs-val">${getHS(g.id)}</span></div>`).join(''):`<p style="font-size:.78rem;color:var(--text3)">${T('Play games to record scores!','العب ألعاباً لتسجيل نقاطك!')}</p>`;
+
+async function fetchGMGames(reset) {
+  if (gmLoading) return;
+  if (reset) { gmGames = []; gmPage = 1; }
+  gmLoading = true;
+
+  const grid = document.getElementById('gamesGrid');
+  const loadMoreBtn = document.getElementById('gmLoadMore');
+
+  if (reset) {
+    grid.style.display = 'block';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem"><div class="spinner" style="margin:0 auto 1rem"></div><p style="color:var(--text3)">Loading games...</p></div>';
   }
-  g.innerHTML=GAMES_LIST.map(game=>`
-    <div class="game-card" onclick="startGame('${game.id}')">
-      <div class="game-icon">${game.icon}</div>
-      <div class="game-name">${game.name[lang]}</div>
-      <div class="game-desc">${game.desc[lang]}</div>
-    </div>`).join('');
-}
-function startGame(id){
-  document.getElementById('gamesGrid').style.display='none';
-  const area=document.getElementById('gameArea');
-  area.style.display='block';
-  area.innerHTML=`<button class="back-btn" onclick="renderGames()" style="margin-bottom:1rem">← ${T('Back to Games','رجوع للألعاب')}</button><div id="gameInner"></div>`;
 
-  switch(id){
-    case 'memory': initMemoryGame(); break;
-    case 'tictactoe': initTicTacToe(); break;
-    case 'snake': initSnakeGame(); break;
-    case '2048': init2048(); break;
-    case 'guessnum': initGuessNum(); break;
-    case 'rps': initRPS(); break;
-    case 'typing': initTypingTest(); break;
-    case 'mathquiz': initMathQuiz(); break;
-    case 'wordle': initWordGuess(); break;
-    case 'reaction': initReactionTest(); break;
-    case 'colormatch': initColorMatch(); break;
-    case 'whackamole': initWhackAMole(); break;
-    case 'sudoku': initSudoku(); break;
-    case 'hangman': initHangman(); break;
-  }
-}
+  try {
+    let url = '/api/games?page=' + gmPage + '&num=50';
+    if (gmCurrentCategory) url += '&category=' + encodeURIComponent(gmCurrentCategory);
+    if (gmSearchTerm)      url += '&name='     + encodeURIComponent(gmSearchTerm);
 
-// === Memory Match ===
-function initMemoryGame(){
-  const emojis=['🎯','🎲','🎵','🎸','🌟','🍕','🎪','🚀','🌈','🎭','🐱','🦊','🌻','🎃','🍉','🦋'];
-  const pairs=emojis.slice(0,8);const cards=[...pairs,...pairs].sort(()=>Math.random()-.5);
-  let flipped=[],matched=0,moves=0;
-  const inner=document.getElementById('gameInner');
-  inner.innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🧠 ${T('Memory Match','لعبة الذاكرة')}</h3>
-    <div class="game-score"><div class="game-stat">${T('Moves','حركات')}: <span id="memMoves">0</span></div><div class="game-stat">${T('Pairs','أزواج')}: <span id="memPairs">0</span>/8</div></div>
-    <div class="game-board" id="memBoard" style="grid-template-columns:repeat(4,1fr);max-width:240px"></div>`;
-  const board=document.getElementById('memBoard');
-  cards.forEach((emoji,i)=>{
-    const cell=document.createElement('div');cell.className='game-cell';cell.dataset.idx=i;cell.dataset.emoji=emoji;cell.textContent='?';
-    cell.onclick=()=>{
-      if(flipped.length>=2||cell.classList.contains('revealed')||cell.classList.contains('matched'))return;
-      cell.textContent=emoji;cell.classList.add('revealed');flipped.push(cell);
-      if(flipped.length===2){moves++;document.getElementById('memMoves').textContent=moves;
-        if(flipped[0].dataset.emoji===flipped[1].dataset.emoji){flipped.forEach(c=>c.classList.add('matched'));matched++;document.getElementById('memPairs').textContent=matched;flipped=[];if(matched===8)setTimeout(()=>alert(T('🎉 You won in '+moves+' moves!','🎉 فزت في '+moves+' حركة!')),300);}
-        else{setTimeout(()=>{flipped.forEach(c=>{c.textContent='?';c.classList.remove('revealed');});flipped=[];},800);}
-      }
-    };board.appendChild(cell);
-  });
-}
+    const res  = await fetch(url);
+    const data = await res.json();
 
-// === Tic Tac Toe ===
-function initTicTacToe(){
-  let board=Array(9).fill(''),turn='X',over=false;
-  const inner=document.getElementById('gameInner');
-  const render=()=>{
-    inner.innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">❌ ${T('Tic Tac Toe','إكس أو')}</h3>
-      <div style="text-align:center;font-size:.85rem;margin-bottom:.5rem;font-weight:700;color:var(--accent)" id="tttMsg">${over?T('Game Over!','انتهت اللعبة!'):T("Turn: ","الدور: ")+turn}</div>
-      <div class="game-board" style="grid-template-columns:repeat(3,1fr);max-width:180px">${board.map((v,i)=>`<div class="game-cell${v?' revealed':''}" onclick="tttMove(${i})" style="font-size:1.3rem">${v}</div>`).join('')}</div>
-      <button class="btn-s" onclick="initTicTacToe()" style="margin-top:.8rem;max-width:180px;margin-left:auto;margin-right:auto">🔄 ${T('Reset','إعادة')}</button>`;
-  };
-  window.tttMove=(i)=>{
-    if(board[i]||over)return;board[i]=turn;
-    const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    if(wins.some(w=>w.every(x=>board[x]===turn))){over=true;render();document.getElementById('tttMsg').textContent=turn+T(' wins!',' فاز!');return;}
-    if(!board.includes('')){over=true;render();document.getElementById('tttMsg').textContent=T('Draw!','تعادل!');return;}
-    turn=turn==='X'?'O':'X';render();
-    if(turn==='O'&&!over){setTimeout(()=>{const empty=board.map((v,i)=>v===''?i:null).filter(v=>v!==null);const ai=empty[Math.floor(Math.random()*empty.length)];board[ai]='O';if(wins.some(w=>w.every(x=>board[x]==='O'))){over=true;render();document.getElementById('tttMsg').textContent='O'+T(' wins!',' فاز!');return;}turn='X';render();},400);}
-  };render();
-}
-
-// === Snake ===
-function initSnakeGame(){
-  const inner=document.getElementById('gameInner');
-  inner.innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🐍 ${T('Snake','الثعبان')}</h3>
-    <div class="game-score"><div class="game-stat">${T('Score','النقاط')}: <span id="snkScore">0</span></div></div>
-    <canvas id="snkCanvas" width="300" height="300" style="display:block;margin:0 auto;border:2px solid var(--border);border-radius:8px;background:#f0f0f0"></canvas>
-    <div style="text-align:center;margin-top:.5rem;font-size:.72rem;color:var(--text3)">${T('Arrow keys or swipe','مفاتيح الأسهم أو اسحب')}</div>`;
-  const cv=document.getElementById('snkCanvas'),ctx=cv.getContext('2d');
-  const sz=15,cols=20,rows=20;let snake=[{x:10,y:10}],food={x:5,y:5},dir={x:1,y:0},score=0,iv;
-  const draw=()=>{ctx.fillStyle='#f0f0f0';ctx.fillRect(0,0,300,300);ctx.fillStyle='#4f46e5';snake.forEach(s=>{ctx.fillRect(s.x*sz,s.y*sz,sz-1,sz-1);});ctx.fillStyle='#ef4444';ctx.fillRect(food.x*sz,food.y*sz,sz-1,sz-1);};
-  const move=()=>{const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.x>=cols||head.y<0||head.y>=rows||snake.some(s=>s.x===head.x&&s.y===head.y)){clearInterval(iv);const newRec=setHS('snake',score);alert(T('Game Over! Score: '+score+(newRec?' 🏆 New Record!':''),'انتهت اللعبة! النقاط: '+score+(newRec?' 🏆 رقم قياسي!':'')));return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score++;document.getElementById('snkScore').textContent=score;food={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)};}else{snake.pop();}draw();};
-  draw();iv=setInterval(move,150);
-  document.onkeydown=e=>{
-    const k=e.key.toLowerCase();
-    if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k))e.preventDefault();
-    if((k==='arrowup'||k==='w')&&dir.y!==1)dir={x:0,y:-1};
-    if((k==='arrowdown'||k==='s')&&dir.y!==-1)dir={x:0,y:1};
-    if((k==='arrowleft'||k==='a')&&dir.x!==1)dir={x:-1,y:0};
-    if((k==='arrowright'||k==='d')&&dir.x!==-1)dir={x:1,y:0};
-  };
-}
-
-// === 2048 ===
-function init2048(){
-  let grid=Array(4).fill(null).map(()=>Array(4).fill(0));let score2048=0;
-  const addRandom=()=>{const empty=[];grid.forEach((r,i)=>r.forEach((v,j)=>{if(!v)empty.push([i,j]);}));if(!empty.length)return;const[r,c]=empty[Math.floor(Math.random()*empty.length)];grid[r][c]=Math.random()<.9?2:4;};
-  addRandom();addRandom();
-  const render=()=>{document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🔢 2048</h3>
-    <div class="game-score"><div class="game-stat">${T('Score','النقاط')}: ${score2048}</div></div>
-    <div style="display:grid;grid-template-columns:repeat(4,65px);gap:4px;margin:0 auto;width:fit-content">${grid.flat().map(v=>`<div style="width:65px;height:65px;display:flex;align-items:center;justify-content:center;background:${v?'var(--accent-light)':'var(--bg)'};border:1.5px solid var(--border);border-radius:8px;font-size:${v>99?'.85rem':'1rem'};font-weight:800;color:${v>64?'var(--accent)':'var(--text)'}">${v||''}</div>`).join('')}</div>
-    <div style="text-align:center;margin-top:.5rem;font-size:.72rem;color:var(--text3)">${T('Arrow keys to move','مفاتيح الأسهم للتحريك')}</div>
-    <button class="btn-s" style="margin-top:.5rem" onclick="init2048()">🔄 ${T('Reset','إعادة')}</button>`;};
-  const slide=row=>{let a=row.filter(v=>v),merged=[];for(let i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;score2048+=a[i];a.splice(i+1,1);}}while(a.length<4)a.push(0);return a;};
-  const moveLeft=()=>{let moved=false;grid=grid.map(row=>{const n=slide([...row]);if(JSON.stringify(n)!==JSON.stringify(row))moved=true;return n;});return moved;};
-  const rotate=()=>{grid=grid[0].map((_,i)=>grid.map(r=>r[i]).reverse());};
-  document.onkeydown=e=>{let moved=false;const k=e.key.toLowerCase();
-    if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k))e.preventDefault();
-    if(k==='arrowleft'||k==='a'){moved=moveLeft();}
-    else if(k==='arrowright'||k==='d'){rotate();rotate();moved=moveLeft();rotate();rotate();}
-    else if(k==='arrowup'||k==='w'){rotate();rotate();rotate();moved=moveLeft();rotate();}
-    else if(k==='arrowdown'||k==='s'){rotate();moved=moveLeft();rotate();rotate();rotate();}
-    if(moved){addRandom();render();}};
-  render();
-}
-
-// === Guess Number ===
-function initGuessNum(){
-  const secret=Math.floor(Math.random()*100)+1;let attempts=0;
-  document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🔮 ${T('Guess the Number','خمّن الرقم')}</h3>
-    <p style="text-align:center;font-size:.82rem;color:var(--text3);margin-bottom:.8rem">${T('I\'m thinking of a number 1-100','أفكر في رقم من 1 إلى 100')}</p>
-    <div class="fg"><input class="fi" type="number" id="gnInp" min="1" max="100" placeholder="50" style="text-align:center;font-size:1.2rem;font-weight:800"></div>
-    <button class="btn-p" onclick="checkGuess()">🎯 ${T('Guess','خمّن')}</button>
-    <div id="gnMsg" style="text-align:center;margin-top:.8rem;font-size:.9rem;font-weight:700"></div>
-    <div id="gnHist" style="text-align:center;margin-top:.5rem;font-size:.78rem;color:var(--text3)"></div>`;
-  window.checkGuess=()=>{
-    const g=parseInt(document.getElementById('gnInp').value);if(isNaN(g))return;attempts++;
-    const msg=document.getElementById('gnMsg');const hist=document.getElementById('gnHist');
-    if(g===secret){msg.innerHTML=`🎉 ${T('Correct! '+attempts+' attempts','صحيح! '+attempts+' محاولة')}`;msg.style.color='var(--green)';}
-    else if(g<secret){msg.textContent='⬆️ '+T('Higher!','أعلى!');msg.style.color='var(--orange)';}
-    else{msg.textContent='⬇️ '+T('Lower!','أقل!');msg.style.color='var(--blue)';}
-    hist.textContent+=g+' → ';document.getElementById('gnInp').value='';document.getElementById('gnInp').focus();
-  };
-}
-
-// === Rock Paper Scissors ===
-function initRPS(){
-  let wins=0,losses=0,draws=0;
-  const render=(result='')=>{document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">✊ ${T('Rock Paper Scissors','حجر ورقة مقص')}</h3>
-    <div class="game-score"><div class="game-stat">✅ ${wins}</div><div class="game-stat">❌ ${losses}</div><div class="game-stat">🤝 ${draws}</div></div>
-    <div id="rpsResult" style="text-align:center;font-size:1rem;font-weight:700;margin:.8rem 0;min-height:2rem">${result}</div>
-    <div style="display:flex;gap:.6rem;justify-content:center">${[['🪨',T('Rock','حجر')],['📄',T('Paper','ورقة')],['✂️',T('Scissors','مقص')]].map(([e,n])=>`<button onclick="playRPS('${n}')" style="background:#fff;border:2px solid var(--border);border-radius:12px;padding:1rem 1.5rem;font-size:2rem;cursor:pointer;transition:all .18s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">${e}<div style="font-size:.7rem;font-weight:700;margin-top:.3rem">${n}</div></button>`).join('')}</div>`;};
-  window.playRPS=(choice)=>{
-    const opts=[T('Rock','حجر'),T('Paper','ورقة'),T('Scissors','مقص')];const emojis={'Rock':'🪨','Paper':'📄','Scissors':'✂️','حجر':'🪨','ورقة':'📄','مقص':'✂️'};
-    const ai=opts[Math.floor(Math.random()*3)];const c=choice,a=ai;
-    let r;if(c===a){draws++;r=`🤝 ${T('Draw!','تعادل!')} ${emojis[a]}`;}
-    else if((c===opts[0]&&a===opts[2])||(c===opts[1]&&a===opts[0])||(c===opts[2]&&a===opts[1])){wins++;r=`✅ ${T('You Win!','فزت!')} ${emojis[a]}`;}
-    else{losses++;r=`❌ ${T('You Lose!','خسرت!')} ${emojis[a]}`;}
-    render(r);
-  };render();
-}
-
-// === Typing Test ===
-function initTypingTest(){
-  const sentences=['The quick brown fox jumps over the lazy dog','Programming is the art of telling another human what one wants the computer to do','Technology is best when it brings people together','Innovation distinguishes between a leader and a follower','The only way to do great work is to love what you do'];
-  const text=sentences[Math.floor(Math.random()*sentences.length)];let startTime=null;
-  document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">⌨️ ${T('Typing Speed Test','اختبار سرعة الكتابة')}</h3>
-    <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:1rem;font-size:.92rem;line-height:1.8;margin-bottom:.8rem;font-family:monospace" id="typeTxt">${text}</div>
-    <textarea class="fta" id="typeInp" rows="3" placeholder="${T('Start typing...','ابدأ الكتابة...')}" oninput="checkTyping()"></textarea>
-    <div id="typeResult" style="text-align:center;margin-top:.8rem;font-size:.9rem;font-weight:700"></div>`;
-  window.checkTyping=()=>{
-    if(!startTime)startTime=Date.now();
-    const typed=document.getElementById('typeInp').value;
-    if(typed===text){
-      const secs=(Date.now()-startTime)/1000;const words=text.split(' ').length;const wpm=Math.round((words/secs)*60);
-      document.getElementById('typeResult').innerHTML=`🎉 ${T('Done!','تم!')} <span style="color:var(--accent)">${wpm} WPM</span> (${secs.toFixed(1)}s)`;
+    if (Array.isArray(data) && data.length > 0) {
+      gmGames = reset ? data : gmGames.concat(data);
+      gmPage++;
+      renderGMGrid();
+      if (loadMoreBtn) loadMoreBtn.style.display = data.length >= 50 ? 'block' : 'none';
+    } else {
+      if (reset) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:2rem">No games found.</p>';
+      if (loadMoreBtn) loadMoreBtn.style.display = 'none';
     }
-  };
+  } catch (e) {
+    if (reset) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:2rem">⚠️ Failed to load games. Please refresh.</p>';
+  }
+
+  gmLoading = false;
 }
 
-// === Math Quiz ===
-function initMathQuiz(){
-  let score=0,total=0;
-  const newQ=()=>{
-    const ops=['+','-','×'];const op=ops[Math.floor(Math.random()*3)];
-    let a=Math.floor(Math.random()*50)+1,b=Math.floor(Math.random()*20)+1,ans;
-    if(op==='+')ans=a+b;else if(op==='-'){if(a<b)[a,b]=[b,a];ans=a-b;}else{a=Math.floor(Math.random()*12)+1;b=Math.floor(Math.random()*12)+1;ans=a*b;}
-    document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🧮 ${T('Math Quiz','كويز رياضيات')}</h3>
-      <div class="game-score"><div class="game-stat">✅ ${score}/${total}</div></div>
-      <div style="text-align:center;font-size:2rem;font-weight:800;color:var(--accent);margin:1rem 0">${a} ${op} ${b} = ?</div>
-      <div class="fg"><input class="fi" type="number" id="mqInp" style="text-align:center;font-size:1.3rem;font-weight:800" autofocus></div>
-      <button class="btn-p" onclick="checkMath(${ans})">✅ ${T('Check','تحقق')}</button>
-      <div id="mqMsg" style="text-align:center;margin-top:.5rem;font-weight:700"></div>`;
-    document.getElementById('mqInp')?.focus();
-  };
-  window.checkMath=(ans)=>{total++;const g=parseInt(document.getElementById('mqInp').value);
-    if(g===ans){score++;document.getElementById('mqMsg').innerHTML=`<span style="color:var(--green)">✅ ${T('Correct!','صحيح!')}</span>`;setTimeout(newQ,800);}
-    else{document.getElementById('mqMsg').innerHTML=`<span style="color:var(--red)">❌ ${T('Wrong!','خطأ!')} = ${ans}</span>`;setTimeout(newQ,1500);}
-  };newQ();
+function renderGMGrid() {
+  const grid = document.getElementById('gamesGrid');
+  grid.style.display = 'grid';
+  grid.innerHTML = gmGames.map(function(game, i) {
+    var thumb = game.thumb || '';
+    var title = (game.title || 'Game').replace(/"/g, '&quot;');
+    var cat   = game.category || '';
+    var desc  = (game.description || '').replace(/"/g, '&quot;');
+    return '<div class="game-card gm-card" onclick="startGMGame(' + i + ')" style="padding:0;overflow:hidden;cursor:pointer;border-radius:12px">'
+      + '<div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#1a1a2e">'
+      +   '<img src="' + thumb + '" alt="' + title + '" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML=\'<div style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem&quot;>🎮</div>\'">'
+      +   (cat ? '<div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.65);color:#fff;font-size:.6rem;padding:2px 7px;border-radius:10px;font-weight:600">' + cat + '</div>' : '')
+      + '</div>'
+      + '<div style="padding:.5rem .65rem .65rem">'
+      +   '<div style="font-weight:700;font-size:.78rem;line-height:1.2;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + title + '</div>'
+      +   '<div style="font-size:.67rem;color:var(--text3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">' + (game.description || '') + '</div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
 }
 
-// === Word Guess ===
-function initWordGuess(){
-  const words=['APPLE','BRAIN','CLOUD','DRIVE','EARTH','FLAME','GRAPE','HEART','IMAGE','JUDGE','KNIFE','LIGHT','MUSIC','NERVE','OCEAN'];
-  const word=words[Math.floor(Math.random()*words.length)];let guesses=[],current='';
-  const render=()=>{
-    document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">📝 ${T('Word Guess','خمّن الكلمة')}</h3>
-      <p style="text-align:center;font-size:.78rem;color:var(--text3);margin-bottom:.5rem">${T('Guess the 5-letter word','خمّن الكلمة من 5 حروف')}</p>
-      ${guesses.map(g=>`<div style="display:flex;gap:4px;justify-content:center;margin-bottom:4px">${g.split('').map((c,i)=>{const color=c===word[i]?'var(--green)':word.includes(c)?'var(--orange)':'var(--text3)';return`<div style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:${c===word[i]?'var(--green-light)':word.includes(c)?'var(--orange-light)':'var(--bg)'};border:2px solid ${color};border-radius:6px;font-weight:800;font-size:.95rem">${c}</div>`;}).join('')}</div>`).join('')}
-      <div class="fg" style="margin-top:.8rem"><input class="fi" type="text" id="wgInp" maxlength="5" style="text-align:center;font-size:1.1rem;font-weight:800;text-transform:uppercase" placeholder="GUESS"></div>
-      <button class="btn-p" onclick="submitWordGuess()">🎯 ${T('Submit','إرسال')}</button>
-      <div id="wgMsg" style="text-align:center;margin-top:.5rem;font-weight:700"></div>`;
-  };
-  window.submitWordGuess=()=>{
-    const g=document.getElementById('wgInp').value.toUpperCase();
-    if(g.length!==5)return;guesses.push(g);
-    if(g===word){render();document.getElementById('wgMsg').innerHTML=`<span style="color:var(--green)">🎉 ${T('Correct!','صحيح!')}</span>`;return;}
-    if(guesses.length>=6){render();document.getElementById('wgMsg').innerHTML=`<span style="color:var(--red)">❌ ${T('The word was:','الكلمة كانت:')} ${word}</span>`;return;}
-    render();
-  };render();
+function startGMGame(idx) {
+  var game = gmGames[idx];
+  if (!game) return;
+
+  var grid      = document.getElementById('gamesGrid');
+  var area      = document.getElementById('gameArea');
+  var loadMore  = document.getElementById('gmLoadMore');
+  var cats      = document.getElementById('gmCatBar');
+  var search    = document.getElementById('gmSearchBar');
+  var hsPanel   = document.getElementById('mainHsPanel');
+
+  grid.style.display = 'none';
+  if (loadMore) loadMore.style.display = 'none';
+  if (cats)     cats.style.display     = 'none';
+  if (search)   search.style.display   = 'none';
+  if (hsPanel)  hsPanel.style.display  = 'none';
+  area.style.display = 'block';
+
+  var w   = game.width  || '800';
+  var h   = game.height || '600';
+  var ar  = w + '/' + h;
+
+  area.innerHTML = ''
+    + '<button class="back-btn" onclick="backToGMGames()" style="margin-bottom:1rem">← Back to Games</button>'
+    + '<div style="text-align:center">'
+    +   '<h3 style="margin-bottom:.6rem;font-size:1rem">' + (game.title || '') + '</h3>'
+    +   '<div style="position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:' + ar + ';background:#000;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.3)">'
+    +     '<iframe src="' + game.url + '" width="100%" height="100%" style="border:none;position:absolute;inset:0;width:100%;height:100%" scrolling="no" allowfullscreen allow="autoplay;fullscreen"></iframe>'
+    +   '</div>'
+    +   (game.description ? '<p style="font-size:.75rem;color:var(--text3);margin-top:.7rem;max-width:700px;margin-left:auto;margin-right:auto">' + game.description + '</p>' : '')
+    + '</div>';
 }
 
-// === Reaction Test ===
-function initReactionTest(){
-  document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">⚡ ${T('Reaction Time','سرعة الرد')}</h3>
-    <div id="rtBox" style="width:100%;height:250px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:1.1rem;font-weight:700;transition:background .2s" onclick="rtClick()">${T('Wait for green...','انتظر الأخضر...')}</div>
-    <div id="rtResult" style="text-align:center;margin-top:.8rem;font-size:.95rem;font-weight:700"></div>`;
-  let rtStart=0,rtReady=false;
-  const delay=Math.floor(Math.random()*4000)+1000;
-  setTimeout(()=>{const box=document.getElementById('rtBox');if(box){box.style.background='var(--green)';box.textContent=T('CLICK NOW!','اضغط الآن!');rtStart=Date.now();rtReady=true;}},delay);
-  window.rtClick=()=>{
-    if(!rtReady){document.getElementById('rtResult').innerHTML=`<span style="color:var(--red)">⚠️ ${T('Too early!','باكر!')}</span>`;return;}
-    const ms=Date.now()-rtStart;
-    document.getElementById('rtResult').innerHTML=`⚡ <span style="color:var(--accent)">${ms}ms</span>`;
-    document.getElementById('rtBox').textContent=`${ms}ms`;
-  };
+function backToGMGames() {
+  var grid     = document.getElementById('gamesGrid');
+  var area     = document.getElementById('gameArea');
+  var loadMore = document.getElementById('gmLoadMore');
+  var cats     = document.getElementById('gmCatBar');
+  var search   = document.getElementById('gmSearchBar');
+
+  area.style.display  = 'none';
+  grid.style.display  = 'grid';
+  if (gmPage > 2 && gmGames.length >= 50 && loadMore) loadMore.style.display = 'block';
+  if (cats)   cats.style.display   = '';
+  if (search) search.style.display = '';
 }
 
-// === Color Match ===
-function initColorMatch(){
-  const colors=[{n:'Red',h:'#ef4444'},{n:'Blue',h:'#3b82f6'},{n:'Green',h:'#22c55e'},{n:'Yellow',h:'#eab308'},{n:'Purple',h:'#8b5cf6'},{n:'Orange',h:'#f97316'}];
-  let score=0,round=0;
-  const newRound=()=>{
-    round++;const target=colors[Math.floor(Math.random()*colors.length)];const displayColor=colors[Math.floor(Math.random()*colors.length)];
-    document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🎨 ${T('Color Match','تطابق الألوان')}</h3>
-      <div class="game-score"><div class="game-stat">${T('Score','النقاط')}: ${score}</div><div class="game-stat">${T('Round','الجولة')}: ${round}</div></div>
-      <p style="text-align:center;font-size:.82rem;color:var(--text3);margin-bottom:.5rem">${T('Click the color that matches the TEXT, not the color shown','اضغط على اللون الذي يطابق النص، مش اللون المعروض')}</p>
-      <div style="text-align:center;font-size:2rem;font-weight:900;color:${displayColor.h};margin:1rem 0">${target.n}</div>
-      <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center">${colors.map(c=>`<button onclick="checkColor('${c.n}','${target.n}')" style="width:70px;height:70px;background:${c.h};border:3px solid transparent;border-radius:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='#111'" onmouseout="this.style.borderColor='transparent'"></button>`).join('')}</div>
-      <div id="cmMsg" style="text-align:center;margin-top:.8rem;font-weight:700"></div>`;
-  };
-  window.checkColor=(clicked,target)=>{
-    if(clicked===target){score++;document.getElementById('cmMsg').innerHTML=`<span style="color:var(--green)">✅</span>`;setTimeout(newRound,400);}
-    else{document.getElementById('cmMsg').innerHTML=`<span style="color:var(--red)">❌ ${T('Wrong!','خطأ!')}</span>`;setTimeout(newRound,800);}
-  };newRound();
+async function renderGames() {
+  // Hide legacy high-scores panel (not relevant for GameMonetize)
+  var hsPanel = document.getElementById('mainHsPanel');
+  if (hsPanel) hsPanel.style.display = 'none';
+
+  var area = document.getElementById('gameArea');
+  area.style.display = 'none';
+
+  var grid       = document.getElementById('gamesGrid');
+  var gridParent = grid.parentElement;
+
+  // ---- Search bar ----
+  if (!document.getElementById('gmSearchBar')) {
+    var searchBar = document.createElement('div');
+    searchBar.id = 'gmSearchBar';
+    searchBar.style.cssText = 'padding:.4rem 0 .2rem;display:flex;gap:.5rem;margin-bottom:.4rem';
+    searchBar.innerHTML = '<input type="text" id="gmSearchInput" placeholder="🔍 Search games..." '
+      + 'style="flex:1;padding:.48rem .85rem;border:1.5px solid var(--border);border-radius:9px;font-size:.82rem;background:var(--bg);color:var(--text);outline:none;font-family:var(--font)" '
+      + 'oninput="gmSearch(this.value)">';
+    gridParent.insertBefore(searchBar, grid);
+  }
+
+  // ---- Category bar ----
+  if (!document.getElementById('gmCatBar')) {
+    var catBar = document.createElement('div');
+    catBar.id = 'gmCatBar';
+    catBar.style.cssText = 'display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.85rem';
+    catBar.innerHTML = GM_CATEGORIES.map(function(cat) {
+      var isAll = (cat === 'All');
+      return '<button onclick="gmSetCategory(\'' + cat + '\')" data-cat="' + cat + '" class="gm-cat-btn" '
+        + 'style="padding:.25rem .75rem;border-radius:20px;border:1.5px solid var(--border);'
+        + 'background:' + (isAll ? 'var(--accent)' : 'var(--bg)') + ';'
+        + 'color:'       + (isAll ? '#fff'         : 'var(--text)') + ';'
+        + 'font-size:.72rem;cursor:pointer;font-weight:600;transition:.15s">' + cat + '</button>';
+    }).join('');
+    gridParent.insertBefore(catBar, grid);
+  }
+
+  // ---- Load-more button ----
+  if (!document.getElementById('gmLoadMore')) {
+    var btn = document.createElement('button');
+    btn.id        = 'gmLoadMore';
+    btn.className = 'btn-s';
+    btn.style.cssText = 'display:none;margin:1.2rem auto 0;max-width:220px;width:100%';
+    btn.textContent   = '⬇ Load More Games';
+    btn.onclick = function() { fetchGMGames(false); };
+    gridParent.appendChild(btn);
+  }
+
+  // Fetch only on first visit
+  if (gmGames.length === 0) {
+    await fetchGMGames(true);
+  } else {
+    var loadMore = document.getElementById('gmLoadMore');
+    if (loadMore && gmGames.length >= 50) loadMore.style.display = 'block';
+    renderGMGrid();
+  }
 }
 
-// === Whack-a-Mole ===
-function initWhackAMole(){
-  let score=0,timeLeft=30;
-  document.getElementById('gameInner').innerHTML=`<h3 style="text-align:center;margin-bottom:.5rem">🔨 ${T('Whack-a-Mole','اضرب الخلد')}</h3>
-    <div class="game-score"><div class="game-stat">${T('Score','النقاط')}: <span id="wamScore">0</span></div><div class="game-stat">⏱️ <span id="wamTime">30</span>s</div></div>
-    <div class="game-board" id="wamBoard" style="grid-template-columns:repeat(3,1fr);max-width:200px"></div>`;
-  const board=document.getElementById('wamBoard');
-  for(let i=0;i<9;i++){const cell=document.createElement('div');cell.className='game-cell';cell.id='wam'+i;cell.textContent='🕳️';cell.style.fontSize='1.5rem';cell.onclick=()=>{if(cell.textContent==='🐹'){score++;document.getElementById('wamScore').textContent=score;cell.textContent='🕳️';}};board.appendChild(cell);}
-  const showMole=()=>{document.querySelectorAll('#wamBoard .game-cell').forEach(c=>c.textContent='🕳️');const i=Math.floor(Math.random()*9);document.getElementById('wam'+i).textContent='🐹';};
-  const moleIv=setInterval(showMole,800);
-  const timerIv=setInterval(()=>{timeLeft--;document.getElementById('wamTime').textContent=timeLeft;if(timeLeft<=0){clearInterval(moleIv);clearInterval(timerIv);alert(T('Time up! Score: '+score,'انتهى الوقت! النقاط: '+score));}},1000);
+var gmSearchTimeout;
+function gmSearch(val) {
+  gmSearchTerm = val.trim();
+  clearTimeout(gmSearchTimeout);
+  gmSearchTimeout = setTimeout(function() { fetchGMGames(true); }, 500);
+}
+
+function gmSetCategory(cat) {
+  gmCurrentCategory = (cat === 'All') ? '' : cat;
+  document.querySelectorAll('.gm-cat-btn').forEach(function(btn) {
+    var active = (btn.dataset.cat === cat);
+    btn.style.background = active ? 'var(--accent)' : 'var(--bg)';
+    btn.style.color      = active ? '#fff'          : 'var(--text)';
+  });
+  fetchGMGames(true);
 }
 
 // ============================================================
