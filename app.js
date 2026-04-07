@@ -3960,50 +3960,54 @@ function goHome(){
 }
 
 // Init on app start
-document.addEventListener('DOMContentLoaded', function(){
-  renderSidebarTools();
-  renderHomeTools();
+(function(){
+  function _initUI(){
+    try{renderSidebarTools();}catch(e){}
+    try{renderHomeTools();}catch(e){}
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',_initUI);}
+  else{_initUI();}
+})();
 
-  // ── Restore radio bar across page navigation ──
+// ── Restore radio bar across ALL pages on navigation ──
+function rbRestoreFromStorage(){
   try{
     var _rbs=JSON.parse(localStorage.getItem('tbp_rb_state')||'null');
-    if(_rbs&&_rbs.url&&_rbs.name){
-      // Restore favourites first
-      rbFavs=JSON.parse(localStorage.getItem('tbp_rb_favs')||'[]');
-      // Set station reference
-      rbStation={url:_rbs.url,name:_rbs.name,country:_rbs.country||''};
-      // Update bar UI
-      var _rbBar=document.getElementById('radioBar');
-      var _rbName=document.getElementById('rbName');
-      var _rbVol=document.getElementById('rbVol');
-      var _rbBtn=document.getElementById('rbPlayPauseBtn');
-      if(_rbBar&&_rbName){
-        _rbName.textContent=_rbs.name;
-        var _rbLive=document.getElementById('rbLive');
-        if(_rbLive)_rbLive.textContent='Live'+(_rbs.country?' • '+_rbs.country:'');
-        if(_rbVol){_rbVol.value=_rbs.vol||0.8;}
-        rbUpdateHeart();
-        if(_rbs.playing){
-          // Auto-resume playback
-          var _a=rbGetAudio();
-          _a.src=sanitizeStreamUrl(_rbs.url);
-          _a.volume=parseFloat(_rbs.vol||0.8);
-          _a.play().catch(function(){});
-          _rbBar.classList.add('visible');
-          _rbBar.classList.remove('paused');
-          document.body.classList.add('radio-playing');
-          if(_rbBtn){_rbBtn.textContent='⏸';_rbBtn.title='Pause';}
-        } else {
-          // Show bar in paused state
-          _rbBar.classList.add('visible');
-          _rbBar.classList.add('paused');
-          document.body.classList.add('radio-playing');
-          if(_rbBtn){_rbBtn.textContent='▶';_rbBtn.title='Play';}
-        }
-      }
+    if(!_rbs||!_rbs.url||!_rbs.name) return;
+    rbStation={url:_rbs.url,name:_rbs.name,country:_rbs.country||''};
+    var _rbBar=document.getElementById('radioBar');
+    var _rbName=document.getElementById('rbName');
+    if(!_rbBar||!_rbName) return;
+    _rbName.textContent=_rbs.name;
+    var _rbLive=document.getElementById('rbLive');
+    if(_rbLive) _rbLive.textContent='Live'+(_rbs.country?' • '+_rbs.country:'');
+    var _rbVol=document.getElementById('rbVol');
+    if(_rbVol) _rbVol.value=_rbs.vol||0.8;
+    var _rbBtn=document.getElementById('rbPlayPauseBtn');
+    rbUpdateHeart();
+    if(_rbs.playing){
+      var _a=rbGetAudio();
+      _a.src=sanitizeStreamUrl(_rbs.url);
+      _a.volume=parseFloat(_rbs.vol||0.8);
+      _a.play().catch(function(){});
+      _rbBar.classList.add('visible');
+      _rbBar.classList.remove('paused');
+      document.body.classList.add('radio-playing');
+      if(_rbBtn){_rbBtn.textContent='⏸';_rbBtn.title='Pause';}
+    } else {
+      _rbBar.classList.add('visible');
+      _rbBar.classList.add('paused');
+      document.body.classList.add('radio-playing');
+      if(_rbBtn){_rbBtn.textContent='▶';_rbBtn.title='Play';}
     }
-  }catch(e){}
-});
+  }catch(e){console.error('Radio restore error:',e);}
+}
+// Run immediately if DOM ready, otherwise wait
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded', rbRestoreFromStorage);
+} else {
+  rbRestoreFromStorage();
+}
 // Also init after TOOLS is defined (runs after scripts)
 setTimeout(function(){
   renderSidebarTools();
