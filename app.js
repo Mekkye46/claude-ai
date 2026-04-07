@@ -1411,6 +1411,26 @@ function startGMGame(idx) {
   var game = gmGames[idx];
   if (!game) return;
 
+  var isMobile = window.innerWidth < 768;
+
+  if (isMobile) {
+    // Mobile: fullscreen overlay covering the entire screen
+    var overlay = document.createElement('div');
+    overlay.id = 'gmOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column';
+    overlay.innerHTML =
+      '<div style="display:flex;align-items:center;gap:.6rem;padding:.4rem .6rem;background:#111;flex-shrink:0">'
+    +   '<button onclick="closeGMOverlay()" style="background:#333;color:#fff;border:none;border-radius:8px;padding:.35rem .8rem;font-size:.85rem;cursor:pointer;font-weight:700">✕ Close</button>'
+    +   '<span style="color:#fff;font-size:.78rem;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + (game.title || '') + '</span>'
+    + '</div>'
+    + '<iframe src="' + game.url + '" style="flex:1;width:100%;border:none" scrolling="no" allowfullscreen mozallowfullscreen webkit-allowfullscreen allow="fullscreen *; autoplay"></iframe>';
+    document.body.appendChild(overlay);
+    // Lock scroll on body
+    document.body.style.overflow = 'hidden';
+    return;
+  }
+
+  // Desktop: existing behavior inside page
   var grid      = document.getElementById('gamesGrid');
   var area      = document.getElementById('gameArea');
   var loadMore  = document.getElementById('gmLoadMore');
@@ -1425,9 +1445,9 @@ function startGMGame(idx) {
   if (hsPanel)  hsPanel.style.display  = 'none';
   area.style.display = 'block';
 
-  var w   = game.width  || '800';
-  var h   = game.height || '600';
-  var ar  = w + '/' + h;
+  var w  = game.width  || '800';
+  var h  = game.height || '600';
+  var ar = w + '/' + h;
 
   area.innerHTML = ''
     + '<button class="back-btn" onclick="backToGMGames()" style="margin-bottom:1rem">← Back to Games</button>'
@@ -1438,6 +1458,12 @@ function startGMGame(idx) {
     +   '</div>'
     +   (game.description ? '<p style="font-size:.75rem;color:var(--text3);margin-top:.7rem;max-width:700px;margin-left:auto;margin-right:auto">' + game.description + '</p>' : '')
     + '</div>';
+}
+
+function closeGMOverlay() {
+  var overlay = document.getElementById('gmOverlay');
+  if (overlay) overlay.remove();
+  document.body.style.overflow = '';
 }
 
 function backToGMGames() {
