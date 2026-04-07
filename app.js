@@ -1362,25 +1362,37 @@ async function fetchGMGames(reset) {
     grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem"><div class="spinner" style="margin:0 auto 1rem"></div><p style="color:var(--text3)">Loading games...</p></div>';
   }
 
-  try {
-    let url = '/api/games?page=' + gmPage + '&num=50';
-    if (gmCurrentCategory) url += '&category=' + encodeURIComponent(gmCurrentCategory);
-    if (gmSearchTerm)      url += '&name='     + encodeURIComponent(gmSearchTerm);
+  // Build query params
+  var params = 'page=' + gmPage + '&num=50';
+  if (gmCurrentCategory) params += '&category=' + encodeURIComponent(gmCurrentCategory);
+  if (gmSearchTerm)      params += '&name='     + encodeURIComponent(gmSearchTerm);
 
-    const res  = await fetch(url);
-    const data = await res.json();
+  // Try 3 sources in order: 1) our serverless proxy, 2) direct, 3) CORS proxy
+  var sources = [
+    '/api/games?' + params,
+    'https://gamemonetize.com/feed.php?format=1&' + params,
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://gamemonetize.com/feed.php?format=1&' + params)
+  ];
 
-    if (Array.isArray(data) && data.length > 0) {
-      gmGames = reset ? data : gmGames.concat(data);
-      gmPage++;
-      renderGMGrid();
-      if (loadMoreBtn) loadMoreBtn.style.display = data.length >= 50 ? 'block' : 'none';
-    } else {
-      if (reset) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:2rem">No games found.</p>';
-      if (loadMoreBtn) loadMoreBtn.style.display = 'none';
-    }
-  } catch (e) {
-    if (reset) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:2rem">⚠️ Failed to load games. Please refresh.</p>';
+  var data = null;
+  for (var si = 0; si < sources.length; si++) {
+    try {
+      var r = await fetch(sources[si]);
+      if (!r.ok) continue;
+      var txt = await r.text();
+      var parsed = JSON.parse(txt);
+      if (Array.isArray(parsed) && parsed.length > 0) { data = parsed; break; }
+    } catch(e2) { /* try next source */ }
+  }
+
+  if (data && data.length > 0) {
+    gmGames = reset ? data : gmGames.concat(data);
+    gmPage++;
+    renderGMGrid();
+    if (loadMoreBtn) loadMoreBtn.style.display = data.length >= 50 ? 'block' : 'none';
+  } else {
+    if (reset) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text3);padding:2rem">⚠️ Could not load games. Please check your internet and refresh.</p>';
+    if (loadMoreBtn) loadMoreBtn.style.display = 'none';
   }
 
   gmLoading = false;
