@@ -290,9 +290,9 @@ const TOOLS=[
    name:{en:'Fancy Text Generator',ar:'مولد نصوص مزخرفة'},tags:{en:['Text','Fancy','Decoration'],ar:['نص','زخرفة','تزيين']},
    desc:{en:'Transform your text into fancy decorated fonts with special Unicode characters. Perfect for social media bios, usernames, and creative writing. Includes emoji library.',ar:'حوّل نصك لخطوط مزخرفة بأحرف يونيكود خاصة. مثالي لبايو السوشيال ميديا والأسماء والكتابة الإبداعية. يشمل مكتبة إيموجي.'}},
   {id:'tafqeet',cat:'smart',icon:'🔢',color:'#e0f2fe',
-   name:{en:'Number to Words',ar:'Number to Words'},tags:{en:['Numbers','Words','Convert','Languages'],ar:['Numbers','Words','Convert','Languages']},
-   desc:{en:'Convert any number into written words in 10 languages: Arabic, English, French, Spanish, Italian, Russian, Chinese, Japanese, Korean, and Hindi. Perfect for financial documents, invoices, and legal papers.',
-    ar:'Convert any number into written words in 10 languages: Arabic, English, French, Spanish, Italian, Russian, Chinese, Japanese, Korean, and Hindi. Perfect for financial documents, invoices, and legal papers.'}},
+   name:{en:'Number to Words',ar:'تفقيط الأرقام'},tags:{en:['Tafqeet','Numbers','Words','Arabic'],ar:['تفقيط','أرقام','كلمات','تحويل']},
+   desc:{en:'Convert any number to written words in 10 languages: Arabic, English, French, Spanish, Italian, Russian, Chinese, Japanese, Korean, and Hindi. Perfect for financial documents, invoices, and legal papers.',
+    ar:'حوّل أي رقم إلى كلمات بـ 10 لغات: العربية والإنجليزية والفرنسية والإسبانية والإيطالية والروسية والصينية واليابانية والكورية والهندية. مثالي للمستندات المالية والفواتير والأوراق القانونية.'}},
   // ===== IMAGES =====
   {id:'imgcompress',cat:'image',icon:'📦',color:'#fef3c7',
    name:{en:'Image Compressor',ar:'ضاغط الصور'},tags:{en:['Compress','Optimize','Size'],ar:['ضغط','تحسين']},
@@ -3139,9 +3139,9 @@ function buildUI(id){
     </div>`;
 
   if(id==='tafqeet') return `
-    <div class="info-note">💡 Type any number and it will instantly convert to words in 10 different languages</div>
-    <div class="fg" style="margin-top:.8rem"><label class="fl">Enter a number:</label>
-      <input class="fi" type="number" id="tafqeetInp" placeholder="e.g. 1200" min="0" max="999999999999" oninput="doTafqeet()" style="font-size:1.1rem;font-weight:700">
+    <div class="info-note" style="direction:rtl;text-align:left">💡 Type any number and it will instantly convert to words in 10 different languages </div>
+    <div class="fg" style="margin-top:.8rem"><label class="fl">${T('Enter a number:','أدخل الرقم:')}</label>
+      <input class="fi" type="number" id="tafqeetInp" placeholder="${T('e.g. 1200','مثال: 1200')}" min="0" max="999999999999" oninput="doTafqeet()" style="font-size:1.1rem;font-weight:700">
     </div>
     <div id="tafqeetResults" style="margin-top:1rem"></div>`;
 
@@ -4612,7 +4612,7 @@ function doTafqeet(){
   }).join('');
 }
 
-// --- Arabic ---
+// --- Arabic تفقيط ---
 function tafqeetAr(n){
   if(n===0)return 'صفر';
   var ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة',
