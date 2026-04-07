@@ -1,22 +1,22 @@
-// ToolBox Pro Max — Service Worker v2
-const CACHE_NAME = 'tbpm-v2';
+// ToolBox Pro Max — Service Worker v3
+const CACHE_NAME = 'tbpm-v3';
 const PRECACHE = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
   '/manifest.json',
-  '/favicon.ico',
-  '/logo-192.png',
-  '/logo-512.png'
+  '/favicon.ico'
 ];
 
-// Install: cache core assets
+// Install: cache core assets (ignore failures for individual files)
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => {
+      return Promise.allSettled(
+        PRECACHE.map(url => cache.add(url).catch(() => {}))
+      );
+    }).then(() => self.skipWaiting())
   );
 });
 
