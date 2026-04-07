@@ -155,13 +155,24 @@
   #maxiSidebar{position:absolute;height:100%;z-index:10;box-shadow:4px 0 20px rgba(0,0,0,.2)}
   #maxiSidebar.sb-hidden{transform:translateX(-100%)}
 }
+/* ── Mobile: close button & backdrop fix ── */
+#maxiSbCloseBtn{display:none}
+#maxiSbOverlay{display:none;position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.45);cursor:pointer}
+#maxiSbOverlay.active{display:block}
+@media(max-width:640px){
+  #maxiSbCloseBtn{display:flex;align-items:center;justify-content:center;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;width:30px;height:30px;font-size:1rem;line-height:1;cursor:pointer;color:var(--text2);transition:all .15s;flex-shrink:0}
+  #maxiSbCloseBtn:hover{background:var(--accent-light);border-color:#4285f4;color:#4285f4}
+}
 </style>
 
 <div id="maxiPage">
   <!-- SIDEBAR -->
   <div id="maxiSidebar">
     <div class="mx-sb-head">
-      <span style="font-size:.8rem;font-weight:800;color:var(--text)">💬 Chats</span>
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <button id="maxiSbCloseBtn" onclick="mxToggleSidebar()" title="Close">✕</button>
+        <span style="font-size:.8rem;font-weight:800;color:var(--text)">💬 Chats</span>
+      </div>
       <button class="mx-new-btn" onclick="mxNewChat()">✏️ New</button>
     </div>
     <div class="mx-srch">
@@ -173,6 +184,9 @@
       <button id="mxDlBtn" onclick="mxDownloadPDF()" style="width:100%;background:var(--accent-light);border:1.5px solid var(--accent-mid);color:var(--accent);border-radius:8px;padding:7px;font-size:.74rem;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:.4rem;transition:all .18s" onmouseover="this.style.background='var(--accent)';this.style.color='#fff'" onmouseout="this.style.background='var(--accent-light)';this.style.color='var(--accent)'">⬇️ Download Chat (PDF)</button>
     </div>
   </div>
+
+  <!-- Backdrop overlay: tap outside to close sidebar on mobile -->
+  <div id="maxiSbOverlay" onclick="mxToggleSidebar()"></div>
 
   <!-- MAIN -->
   <div id="maxiMain">
@@ -265,4 +279,32 @@
 
 <script src="/app.js"></script>
 <script>applyTheme();if(typeof showPage==="function")showPage("maxi");renderSBTools();initMaxi();renderSBTools();sbInitActive("maxi");</script>
+<script>
+/* ── Maxi mobile sidebar: overlay sync fix ── */
+window.addEventListener('load',function(){
+  var ov=document.getElementById('maxiSbOverlay');
+  if(!ov)return;
+  function syncOverlay(){
+    var sb=document.getElementById('maxiSidebar');
+    if(!sb)return;
+    if(window.innerWidth<=640){
+      ov.classList.toggle('active',!sb.classList.contains('sb-hidden'));
+    } else {
+      ov.classList.remove('active');
+    }
+  }
+  /* Wrap mxToggleSidebar to keep overlay in sync */
+  var _orig=window.mxToggleSidebar;
+  window.mxToggleSidebar=function(){
+    if(_orig)_orig();
+    setTimeout(syncOverlay,0);
+  };
+  /* Hide overlay when window resizes to desktop */
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>640)ov.classList.remove('active');
+  });
+  /* Sync on initial load */
+  syncOverlay();
+});
+</script>
 </body></html>
