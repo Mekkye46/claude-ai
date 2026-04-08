@@ -38,6 +38,52 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/styles.css">
+<style>
+/* HERO SLIDESHOW - inline to bypass CDN cache */
+.hero-slideshow{position:relative;border-radius:20px;overflow:hidden;margin-bottom:1.6rem;box-shadow:0 8px 32px rgba(66,133,244,.25)}
+.hero-slide{display:none !important;align-items:center;justify-content:space-between;padding:2rem 2.5rem;min-height:185px;position:relative;cursor:pointer;gap:1.5rem}
+.hero-slide::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px}
+.hero-slide.active{display:flex !important;animation:hssIn .45s ease}
+@keyframes hssIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.slide-maxi{background:linear-gradient(135deg,#667eea 0%,#4285f4 40%,#34a853 100%)}
+.slide-radio{background:linear-gradient(135deg,#f093fb 0%,#f5576c 50%,#fc6076 100%)}
+.slide-photos{background:linear-gradient(135deg,#0891b2 0%,#0ea5e9 45%,#8b5cf6 100%)}
+.slide-books{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 40%,#7c3aed 100%)}
+.slide-tools{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 40%,#ec4899 100%)}
+.slide-games{background:linear-gradient(135deg,#f59e0b 0%,#ef4444 45%,#dc2626 100%)}
+.slide-left{position:relative;z-index:1;flex:1}
+.slide-right{position:relative;z-index:1;flex-shrink:0;text-align:center}
+.slide-badge{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:20px;margin-bottom:.7rem;backdrop-filter:blur(8px)}
+.slide-title{font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:-.4px;line-height:1.2;margin-bottom:.45rem}
+.slide-sub{font-size:.85rem;color:rgba(255,255,255,.88);line-height:1.6;max-width:380px;margin-bottom:1rem}
+.slide-cta{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:none;border-radius:12px;padding:10px 22px;font-size:.86rem;font-weight:800;cursor:pointer;transition:all .2s;font-family:var(--font);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.slide-maxi .slide-cta{color:#4285f4}.slide-radio .slide-cta{color:#e11d5a}.slide-photos .slide-cta{color:#0891b2}.slide-books .slide-cta{color:#2563eb}.slide-tools .slide-cta{color:#4f46e5}.slide-games .slide-cta{color:#d97706}
+.slide-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.slide-note{font-size:.65rem;color:rgba(255,255,255,.7);margin-top:.5rem}
+.maxi-bot{font-size:5rem;line-height:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.2));animation:mhbFloat 3s ease-in-out infinite}
+@keyframes mhbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.maxi-chat-bubble{background:rgba(255,255,255,.9);color:#333;font-size:.75rem;font-weight:600;padding:6px 14px;border-radius:20px;margin-top:.5rem;box-shadow:0 4px 12px rgba(0,0,0,.1);display:inline-block}
+.flags-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;width:fit-content}
+.flag-item{font-size:1.8rem;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15);border-radius:10px;padding:.35rem;border:1px solid rgba(255,255,255,.25);transition:transform .2s;width:52px;height:52px}
+.flag-item:hover{transform:scale(1.1)}
+.photo-grid-vis{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;width:fit-content}
+.pg-item{width:60px;height:60px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 12px rgba(0,0,0,.15);border:2px solid rgba(255,255,255,.3)}
+.books-visual{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.book-shelf{display:flex;align-items:flex-end;gap:4px;height:120px}
+.book-spine{height:90%;border-radius:4px 8px 8px 4px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.95);font-size:.7rem;font-weight:800;writing-mode:vertical-rl;text-orientation:mixed;box-shadow:3px 3px 8px rgba(0,0,0,.25);transition:transform .2s;min-width:20px}
+.book-spine:hover{transform:translateY(-8px)}
+.book-shadow{width:90%;height:8px;background:rgba(0,0,0,.2);border-radius:50%;filter:blur(4px)}
+.tool-icons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;width:fit-content}
+.ti-item{font-size:1.4rem;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15);border-radius:10px;padding:.45rem;border:1px solid rgba(255,255,255,.25);transition:transform .2s;width:50px;height:50px}
+.ti-item:hover{transform:scale(1.1)}
+.slideshow-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:10}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);border:none;cursor:pointer;transition:all .3s;padding:0}
+.dot.active{width:22px;border-radius:4px;background:#fff}
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:50%;width:36px;height:36px;font-size:1.5rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;padding:0}
+.slide-arrow:hover{background:rgba(255,255,255,.35)}
+.slide-prev{left:12px}.slide-next{right:12px}
+@media(max-width:600px){.hero-slide{flex-direction:column !important;padding:1.5rem !important}.slide-right{display:none !important}.slide-title{font-size:1.3rem !important}}
+</style>
 </head><body>
 <nav id="mainNav">
   <div class="nav-logo" onclick="window.location='/'" style="display:flex;flex-direction:column;align-items:flex-start;cursor:pointer">
@@ -194,6 +240,24 @@
         </div>
       </div>
 
+      <!-- Slide 6: Games -->
+      <div class="hero-slide slide-games" onclick="showSection('games')">
+        <div class="slide-left">
+          <div class="slide-badge">🎮 Browser Games</div>
+          <div class="slide-title">Play Free Games<br>No Download Needed</div>
+          <div class="slide-sub">Enjoy fun browser games on mobile and desktop — action, puzzle, arcade and more. All free, instant play.</div>
+          <button class="slide-cta" onclick="event.stopPropagation();showSection('games')">🕹️ Play Now →</button>
+          <div class="slide-note">🎮 Mobile &amp; Desktop · Free · No Install</div>
+        </div>
+        <div class="slide-right">
+          <div class="tool-icons-grid">
+            <div class="ti-item">🏎️</div><div class="ti-item">⚽</div><div class="ti-item">🧩</div>
+            <div class="ti-item">🎯</div><div class="ti-item">👾</div><div class="ti-item">🏆</div>
+            <div class="ti-item">🃏</div><div class="ti-item">🎲</div><div class="ti-item">🚀</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Arrows -->
       <button class="slide-arrow slide-prev" onclick="event.stopPropagation();hssPrev()">&#8249;</button>
       <button class="slide-arrow slide-next" onclick="event.stopPropagation();hssNext()">&#8250;</button>
@@ -205,6 +269,7 @@
         <button class="dot" onclick="event.stopPropagation();hssGoto(2)"></button>
         <button class="dot" onclick="event.stopPropagation();hssGoto(3)"></button>
         <button class="dot" onclick="event.stopPropagation();hssGoto(4)"></button>
+        <button class="dot" onclick="event.stopPropagation();hssGoto(5)"></button>
       </div>
     </div>
 
