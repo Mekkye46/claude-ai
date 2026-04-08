@@ -1743,34 +1743,166 @@ function answerQuiz(selected,correct){
 // ============================================================
 // ===== FANCY TEXT GENERATOR =====
 // ============================================================
+function ftMapChars(str,up,lo){
+  return[...str].map(c=>{const i='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c);if(i>=0)return up[i]||c;const j='abcdefghijklmnopqrstuvwxyz'.indexOf(c);if(j>=0)return lo[j]||c;return c;}).join('');
+}
+const FT_BOLD_U='𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙'.split('');
+const FT_BOLD_L='𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳'.split('');
+const FT_SCRP_U='𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵'.split('');
+const FT_SCRP_L='𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏'.split('');
+const FT_BSCP_U='𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩'.split('');
+const FT_BSCP_L='𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃'.split('');
+const FT_FRAK_U='𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ'.split('');
+const FT_FRAK_L='𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷'.split('');
+const FT_BFRK_U='𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅'.split('');
+const FT_BFRK_L='𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟'.split('');
+const FT_DBL_U='𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ'.split('');
+const FT_DBL_L='𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫'.split('');
+const FT_SBI_U='𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡'.split('');
+const FT_SBI_L='𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻'.split('');
+const FT_MONO_U='𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉'.split('');
+const FT_MONO_L='𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣'.split('');
+const FT_FULL_U='ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ'.split('');
+const FT_FULL_L='ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ'.split('');
+const FT_SCAP_U='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const FT_SCAP_L='ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ'.split('');
+const FT_FLIP_U='∀qƆpƎℲפHIſʞ˥WNOdbQɹS┴∩ΛMXʎZ'.split('');
+const FT_FLIP_L='ɐqɔpǝɟƃɥıɾʞlɯnodbɹsʇnʌʍxʎz'.split('');
+const FT_BUBL_U='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ'.split('');
+const FT_BUBL_L='ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ'.split('');
 const FANCY_FONTS=[
-  {name:'Bold',fn:t=>[...t].map(c=>{const cp=c.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(cp+0x1D400-65);if(cp>=97&&cp<=122)return String.fromCodePoint(cp+0x1D41A-97);if(cp>=48&&cp<=57)return String.fromCodePoint(cp+0x1D7CE-48);return c;}).join('')},
-  {name:'Italic',fn:t=>[...t].map(c=>{const cp=c.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(cp+0x1D434-65);if(cp>=97&&cp<=122)return String.fromCodePoint(cp+0x1D44E-97);return c;}).join('')},
-  {name:'Monospace',fn:t=>[...t].map(c=>{const cp=c.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(cp+0x1D670-65);if(cp>=97&&cp<=122)return String.fromCodePoint(cp+0x1D68A-97);if(cp>=48&&cp<=57)return String.fromCodePoint(cp+0x1D7F6-48);return c;}).join('')},
-  {name:'Bubble',fn:t=>[...t].map(c=>{const cp=c.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(cp+0x24B6-65);if(cp>=97&&cp<=122)return String.fromCodePoint(cp+0x24D0-97);return c;}).join('')},
-  {name:'Square',fn:t=>[...t].map(c=>{const cp=c.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(cp+0x1F130-65);return c;}).join('')},
+  {name:'Bold',fn:t=>ftMapChars(t,FT_BOLD_U,FT_BOLD_L)},
+  {name:'Italic Script (𝒜)',fn:t=>ftMapChars(t,FT_SCRP_U,FT_SCRP_L)},
+  {name:'Bold Script (𝓐)',fn:t=>ftMapChars(t,FT_BSCP_U,FT_BSCP_L)},
+  {name:'Fraktur (𝔄)',fn:t=>ftMapChars(t,FT_FRAK_U,FT_FRAK_L)},
+  {name:'Bold Fraktur (𝕬)',fn:t=>ftMapChars(t,FT_BFRK_U,FT_BFRK_L)},
+  {name:'Double-struck (𝔸)',fn:t=>ftMapChars(t,FT_DBL_U,FT_DBL_L)},
+  {name:'Sans Italic (𝘈)',fn:t=>ftMapChars(t,FT_SBI_U,FT_SBI_L)},
+  {name:'Monospace (𝙰)',fn:t=>ftMapChars(t,FT_MONO_U,FT_MONO_L)},
+  {name:'Fullwidth (Ａ)',fn:t=>ftMapChars(t,FT_FULL_U,FT_FULL_L)},
+  {name:'Small Caps (ᴀ)',fn:t=>ftMapChars(t,FT_SCAP_U,FT_SCAP_L)},
+  {name:'Flipped (ɐ)',fn:t=>ftMapChars(t,FT_FLIP_U,FT_FLIP_L)},
+  {name:'Bubble ⓐ',fn:t=>ftMapChars(t,FT_BUBL_U,FT_BUBL_L)},
+  {name:'Square 🅰',fn:t=>[...t].map(c=>{const cp=c.codePointAt(0);if(cp>=65&&cp<=90)return String.fromCodePoint(cp+0x1F130-65);return c;}).join('')},
   {name:'Strikethrough',fn:t=>[...t].map(c=>c+'\u0336').join('')},
   {name:'Underline',fn:t=>[...t].map(c=>c+'\u0332').join('')},
-  {name:'Sparkles',fn:t=>'✨ '+t+' ✨'},
-  {name:'Stars',fn:t=>'★彡 '+t+' 彡★'},
-  {name:'Flowers',fn:t=>'❀ '+t+' ❀'},
-  {name:'Lightning',fn:t=>'⚡ '+t+' ⚡'},
-  {name:'Fire',fn:t=>'🔥 '+t+' 🔥'},
-  {name:'Hearts',fn:t=>'♥ '+t+' ♥'},
-  {name:'Arrows',fn:t=>'»»- '+t+' -««'},
-  {name:'Wave',fn:t=>'〰️ '+t+' 〰️'},
+  {name:'Sparkles ✨',fn:t=>'✨ '+t+' ✨'},
+  {name:'Stars ★',fn:t=>'★彡 '+t+' 彡★'},
+  {name:'Flowers ❀',fn:t=>'❀ '+t+' ❀'},
+  {name:'Lightning ⚡',fn:t=>'⚡ '+t+' ⚡'},
+  {name:'Fire 🔥',fn:t=>'🔥 '+t+' 🔥'},
+  {name:'Hearts ♥',fn:t=>'♥ '+t+' ♥'},
+  {name:'Arrows »»',fn:t=>'»»- '+t+' -««'},
+  {name:'Wave 〰️',fn:t=>'〰️ '+t+' 〰️'},
 ];
+const FT_TEMPLATES=[
+  {label:'꧁꧂ نادر ١',fn:t=>'꧁'+t+'꧂'},
+  {label:'༺༻ نادر ٢',fn:t=>'༺'+t+'༻'},
+  {label:'𓆩𓆪 فرعوني',fn:t=>'𓆩'+t+'𓆪'},
+  {label:'𓂀 فرعوني ٢',fn:t=>'𓂀 '+t+' 𓂀'},
+  {label:'𓁹 فرعوني ٣',fn:t=>'𓁹'+t+'𓁹'},
+  {label:'𖤐 غامق',fn:t=>'𖤐'+t+'𖤐'},
+  {label:'𖦹 ستايل',fn:t=>'𖦹 '+t+' 𖦹'},
+  {label:'⟡ هندسي',fn:t=>'⟡'+t+'⟡'},
+  {label:'⸙ نادر',fn:t=>'⸙ '+t+' ⸙'},
+  {label:'ঔৣ هندي',fn:t=>'ঔৣ'+t+'ঔৣ'},
+  {label:'꙰ سلافي',fn:t=>'꙰ '+t+' ꙰'},
+  {label:'♛ ملكي ١',fn:t=>'♛ '+t+' ♛'},
+  {label:'♔꧂ ملكي ٢',fn:t=>'꧁♔'+t+'♔꧂'},
+  {label:'⚜ نبيل',fn:t=>'⚜ '+t+' ⚜'},
+  {label:'✦ لامع',fn:t=>'✦ '+t+' ✦'},
+  {label:'❖ معيّن',fn:t=>'❖ '+t+' ❖'},
+  {label:'❂ شمسي',fn:t=>'❂ '+t+' ❂'},
+  {label:'『』 ياباني',fn:t=>'『'+t+'』'},
+  {label:'【】 صيني',fn:t=>'【'+t+'】'},
+  {label:'《》 كلاسيك',fn:t=>'《'+t+'》'},
+  {label:'彡 تدفق',fn:t=>'彡 '+t+' 彡'},
+  {label:'ツ ابتسامة',fn:t=>'ツ '+t+' ツ'},
+  {label:'✿ زهري',fn:t=>'✿ '+t+' ✿'},
+  {label:'ღ قلبي',fn:t=>'ღ '+t+' ღ'},
+  {label:'۞ إسلامي',fn:t=>'۞ '+t+' ۞'},
+  {label:'⚔ محارب',fn:t=>'⚔ '+t+' ⚔'},
+  {label:'꧁༺༻꧂ مركّب ١',fn:t=>'꧁༺'+t+'༻꧂'},
+  {label:'𓆩⟡𓆪 مركّب ٢',fn:t=>'𓆩⟡'+t+'⟡𓆪'},
+  {label:'✦꧁꧂✦ مركّب ٣',fn:t=>'꧁✦ '+t+' ✦꧂'},
+  {label:'♔✧✧♔ ملكي',fn:t=>'꧁♔✧'+t+'✧♔꧂'},
+  {label:'𓂀༺༻𓂀 فرعوني+',fn:t=>'༺ 𓂀 '+t+' 𓂀 ༻'},
+  {label:'『✿✿』 زهري',fn:t=>'『✿'+t+'✿』'},
+  {label:'𓆩✦✦𓆪 لامع',fn:t=>'𓆩✦'+t+'✦𓆪'},
+  {label:'꧁𖤐𖤐꧂ غامق',fn:t=>'꧁𖤐'+t+'𖤐꧂'},
+];
+const FT_SYMBOLS={
+  'رموز نادرة':['꧁','꧂','༺','༻','𓆩','𓆪','𖤐','𖦹','𖣔','𖣘','𖤍','𖡼','⟡','⟢','⟣','⟠','⧫','⧪','⧬','⧭','⸙','⸸','꙰','ঔৣ','୨୧','𐙚','ৎ','ꗃ','ꙮ'],
+  'رموز 𖥀 النادرة':['𖣐','𖣠','𖣯','𖤓','𖤝','𖤣','𖤥','𖤩','𖤬','𖤭','𖤮','𖤯','𖤰','𖤱','𖤲','𖤳','𖤴','𖤵','𖤶','𖤷','𖤸','𖤹','𖤺','𖤻','𖤼','𖤽','𖤾','𖤿','𖥀','𖥁','𖥂','𖥃','𖥄','𖥅','𖥆','𖥇','𖥈','𖥉','𖥊','𖥋','𖥌','𖥍','𖥎','𖥏','𖥐','𖥑','𖥒','𖥓'],
+  'هيروغليفية':['𓁹','𓂀','𓃭','𓅓','𓆣','𓆃','𓆑','𓇳','𓈖','𓉔','𓊃','𓊪','𓋴','𓌳','𓍯','𓎛','𓏏','𓐍','𓋹','𓊽','𓐠','𓍿','𓎼','𓇯','𓃀','𓄿','𓅱','𓆓','𓇌','𓃠','𓃰','𓄂','𓅭','𓆇','𓇋','𓈙','𓉐','𓊖','𓋔','𓌻','𓍑','𓎡','𓏲','𓐓','𓆩','𓆪'],
+  'ملكية ونجوم':['♛','♚','♔','👑','☬','⚜','⚔','✠','✟','✞','☩','⛨','⛧','⛥','⍟','⎈','✦','✧','✩','✪','✫','✬','✭','✮','✯','✰','❖','❂','✵','✶','✷','✸','✹','✺','✻','✼','✽','✾','❈','❉','❊'],
+  'زخارف وأقواس':['꧁','꧂','༺','༻','⟡','⟢','⟣','⟠','⧫','⧪','⧬','⧭','『','』','【','】','《','》','〖','〗','〘','〙','〚','〛','〈','〉','〔','〕','｢','｣','﴾','﴿'],
+  'عربية وإسلامية':['﷽','ﷺ','ﷻ','ﷲ','۞','۝','۩','ٱ','⸙','❁','❀','✿','✧','✦','☪','☾','☽','﴾','﴿','۵','ء','آ','أ','إ'],
+  'يابانية وصينية':['ゞ','ゝ','ヽ','ヾ','ー','〆','〇','ツ','シ','ジ','の','さ','ま','め','ゆ','ら','わ','ん','彡','氵','灬','爫','朶','艹','忄','夂','刂','冂','匚','卄','々','ㄨ','๛','๏'],
+  'زهور وقلوب':['❀','✿','❁','❃','❋','❊','❉','❥','❣','♥','♡','ღ','❤','💕','❤️‍🔥','💞','💓','💗','💖','💝'],
+  'حروف مقلوبة':['ɐ','q','ɔ','p','ǝ','ɟ','ƃ','ɥ','ı','ɾ','ʞ','l','ɯ','n','o','d','b','ɹ','s','ʇ','n','ʌ','ʍ','x','ʎ','z'],
+  'ستايل قديم':['Ⱥ','Ƀ','Ƈ','Đ','Ɇ','₣','Ǥ','Ħ','Ɨ','J','₭','Ł','₥','₦','Ø','₱','Q','Ɽ','Ş','₮','Ʉ','V','₩','X','Ɏ','Ż'],
+  'حروف حادة':['Λ','ɓ','Ƈ','Đ','Ξ','Ŧ','Ġ','Ħ','Ϊ','Ĵ','Ҡ','Ł','Μ','Ň','Ø','Ƥ','Ω','Ř','Ş','Ŧ','Ц','V','Ш','Ҳ','Ϋ','Ž'],
+  'يوزرنيم':['Δ','β','¢','đ','ε','ƒ','g','ħ','ί','ј','ķ','ℓ','м','и','σ','ρ','զ','я','ѕ','т','υ','ν','ω','χ','у','z'],
+  'حروف نادرة':['ℬ','ℰ','ℱ','ℋ','ℐ','ℒ','ℳ','ℛ','ℭ','ℊ','ℓ','ℴ','℘','ℑ','ℜ','ℨ','ℌ','ℍ','℞','℗','℠','™'],
+  'حروف صغيرة نادرة':['ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ꜰ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','s','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'],
+};
+let ftActiveTab='styles';
+function ftSwitchTab(t,el){
+  ftActiveTab=t;
+  document.querySelectorAll('.ft-tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.ft-panel').forEach(p=>p.style.display='none');
+  const p=document.getElementById('ftp-'+t);
+  if(p)p.style.display='block';
+  if(t==='styles')generateFancy();
+  else if(t==='templates')renderFTTemplates();
+  else if(t==='symbols')renderFTSymbols();
+}
 function generateFancy(){
-  const text=document.getElementById('fancyInp')?.value||'ToolBox Pro';
+  const text=document.getElementById('fancyInp')?.value||'';
   const r=document.getElementById('fancyResults');
   if(!r)return;
+  if(!text){r.innerHTML=`<div style="color:var(--text3);font-size:.85rem;padding:.5rem">${T('Type text above to see styles…','اكتب نصاً بالأعلى لترى الأنماط…')}</div>`;return;}
   r.innerHTML=FANCY_FONTS.map(f=>{
     const result=f.fn(text);
+    const safe=result.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n');
     return `<div style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem">
-      <div><div style="font-size:.68rem;color:var(--text3);font-weight:700;margin-bottom:2px">${f.name}</div><div style="font-size:.9rem">${result}</div></div>
-      <button onclick="navigator.clipboard.writeText('${result.replace(/'/g,"\\'")}');this.textContent='✅';setTimeout(()=>this.textContent='📋',1000)" style="background:var(--accent-light);border:1px solid var(--accent-mid);color:var(--accent);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:.75rem;font-weight:700;flex-shrink:0">📋</button>
+      <div style="flex:1;min-width:0"><div style="font-size:.68rem;color:var(--text3);font-weight:700;margin-bottom:2px">${f.name}</div><div style="font-size:.9rem;word-break:break-all">${result}</div></div>
+      <button onclick="navigator.clipboard.writeText('${safe}');this.textContent='✅';setTimeout(()=>this.textContent='📋',1000)" style="background:var(--accent-light);border:1px solid var(--accent-mid);color:var(--accent);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:.75rem;font-weight:700;flex-shrink:0">📋</button>
     </div>`;
   }).join('');
+}
+function renderFTTemplates(){
+  const text=document.getElementById('fancyInp')?.value||'نصّك';
+  const r=document.getElementById('fancyTplResults');
+  if(!r)return;
+  r.innerHTML=FT_TEMPLATES.map(tmpl=>{
+    const result=tmpl.fn(text);
+    const safe=result.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n');
+    return `<div style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+      <div style="flex:1;min-width:0"><div style="font-size:.68rem;color:var(--text3);font-weight:700;margin-bottom:2px">${tmpl.label}</div><div style="font-size:1rem;word-break:break-all;text-align:center">${result}</div></div>
+      <button onclick="navigator.clipboard.writeText('${safe}');this.textContent='✅';setTimeout(()=>this.textContent='📋',1000)" style="background:var(--accent-light);border:1px solid var(--accent-mid);color:var(--accent);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:.75rem;font-weight:700;flex-shrink:0">📋</button>
+    </div>`;
+  }).join('');
+}
+function renderFTSymbols(){
+  const r=document.getElementById('fancySymResults');
+  if(!r)return;
+  r.innerHTML=Object.entries(FT_SYMBOLS).map(([cat,syms])=>`
+    <div style="margin-bottom:1rem">
+      <div style="font-size:.72rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;border-right:3px solid var(--accent);padding-right:6px">${cat}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        ${syms.map(s=>`<button onclick="ftCopySymbol('${s.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}',this)" title="${s}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 9px;cursor:pointer;font-size:1.05rem;color:var(--text);transition:all .15s;min-width:34px;text-align:center">${s}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function ftCopySymbol(sym,btn){
+  navigator.clipboard.writeText(sym);
+  const prev=btn.style.background;
+  btn.style.background='var(--accent-light)';
+  btn.style.borderColor='var(--accent)';
+  setTimeout(()=>{btn.style.background=prev;btn.style.borderColor='var(--border)';},700);
 }
 function loadEmojiLib(){
   const emojis='😀😃😄😁😆😅🤣😂🙂😉😊😇🥰😍🤩😘😗😚😋😛😜🤪😝🤑🤗🤭🤫🤔🤐🤨😐😑😶😏😒🙄😬🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳😎🤓🧐😕😟🙁☹️😮😯😲😳🥺😦😧😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬💀☠️💩🤡👹👺👻👽👾🤖💋💯💢💥💫💦💨🕳️💭💤👍👎👊✊🤛🤜🤞✌️🤟🤘👌🤌🤏👈👉👆👇☝️✋🤚🖐️🖖👋🤙💪🦾🖕✍️🙏🦶🦵🦿💄💍💎🐶🐱🐭🐹🐰🦊🐻🐼🐻‍❄️🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐒🐔🐧🐦🐤🐣🐥🦆🦅🦉🦇🐺🐗🐴🦄🐝🪲🐛🦋🐌🐞🐜🪳🦗🦂🐍🦎🦖🦕❤️🧡💛💚💙💜🖤🤍🤎💔❤️‍🔥💕💞💓💗💖💝⭐🌟✨⚡☀️🌈🌙☁️🔥🌊';
@@ -2633,7 +2765,7 @@ function openToolPage(id){
   if(id==='qrcode')updateQRF();
   if(id==='invoice')initInvoice();
   if(id==='useragent')detectUA();
-  if(id==='fancytext'){setTimeout(generateFancy,50);setTimeout(loadEmojiLib,100);}
+  if(id==='fancytext'){ftActiveTab='styles';setTimeout(generateFancy,50);setTimeout(renderFTSymbols,60);}
   if(id==='tafqeet'){setTimeout(doTafqeet,50);}
 }
 
@@ -3091,11 +3223,19 @@ function buildUI(id){
 
   if(id==='fancytext') return `
     <div class="fg"><label class="fl">${T('Enter your text:','أدخل نصك:')}</label>
-      <input class="fi" type="text" id="fancyInp" placeholder="${T('Type something...','اكتب حاجة...')}" value="ToolBox Pro" oninput="generateFancy()">
+      <input class="fi" type="text" id="fancyInp" placeholder="${T('Type your text here…','اكتب نصّك هنا…')}" oninput="generateFancy();renderFTTemplates()">
     </div>
-    <div id="fancyResults" style="margin-top:1rem"></div>
-    <div style="margin-top:1.2rem"><label class="fl">${T('Emoji Library:','مكتبة الإيموجي:')}</label>
-      <div id="emojiLib" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem;max-height:200px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.9rem;margin-bottom:.7rem">
+      <button class="ft-tab active" onclick="ftSwitchTab('styles',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--accent-light);color:var(--accent);cursor:pointer;font-size:.8rem;font-weight:700">✨ ${T('Text Styles','أنماط النص')}</button>
+      <button class="ft-tab" onclick="ftSwitchTab('templates',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">🗂️ ${T('Templates','قوالب جاهزة')}</button>
+      <button class="ft-tab" onclick="ftSwitchTab('symbols',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">🔮 ${T('Rare Symbols','رموز نادرة')}</button>
+      <button class="ft-tab" onclick="ftSwitchTab('emoji',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">😀 ${T('Emoji','إيموجي')}</button>
+    </div>
+    <div id="ftp-styles" class="ft-panel"><div id="fancyResults"></div></div>
+    <div id="ftp-templates" class="ft-panel" style="display:none"><div id="fancyTplResults"></div></div>
+    <div id="ftp-symbols" class="ft-panel" style="display:none"><div id="fancySymResults"></div></div>
+    <div id="ftp-emoji" class="ft-panel" style="display:none">
+      <div id="emojiLib" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem;max-height:260px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px"></div>
     </div>`;
 
   if(id==='tafqeet') return `
