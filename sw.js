@@ -1,5 +1,5 @@
-// ToolBox Pro Max — Service Worker v3
-const CACHE_NAME = 'tbpm-v3';
+// ToolBox Pro Max — Service Worker v4
+const CACHE_NAME = 'tbpm-v4';
 const PRECACHE = [
   '/',
   '/index.html',
