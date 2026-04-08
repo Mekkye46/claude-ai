@@ -2,6 +2,36 @@
 // ToolBox Pro Max - Full App Script v5
 // ==========================================
 
+// ==========================================
+// PWA INSTALL LOGIC
+// ==========================================
+var _pwaPrompt = null;
+
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  _pwaPrompt = e;
+  var btn = document.getElementById('installAppBtn');
+  if (btn) btn.classList.add('visible');
+});
+
+window.addEventListener('appinstalled', function() {
+  _pwaPrompt = null;
+  var btn = document.getElementById('installAppBtn');
+  if (btn) btn.classList.remove('visible');
+});
+
+function triggerInstall() {
+  if (!_pwaPrompt) return;
+  _pwaPrompt.prompt();
+  _pwaPrompt.userChoice.then(function(result) {
+    if (result.outcome === 'accepted') {
+      var btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.remove('visible');
+    }
+    _pwaPrompt = null;
+  });
+}
+
 // Translation helper - English ONLY
 const T = (en, ar) => en;
 
