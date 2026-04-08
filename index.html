@@ -93,19 +93,118 @@
 <div id="appContent"><div class="page active" id="page-home">
   <div class="home-wrap">
 
-    <!-- ① MAXI HERO BANNER -->
-    <div class="maxi-hero-banner" onclick="showSection('maxi')">
-      <div class="mhb-left">
-        <div class="mhb-badge">✨ New · AI Assistant</div>
-        <div class="mhb-title">Meet Maxi — Your AI<br>built into ToolBox</div>
-        <div class="mhb-sub">Chat, ask, code, create — Maxi remembers your conversations and keeps them 100% private on your device.</div>
-        <button class="mhb-cta" onclick="event.stopPropagation();showSection('maxi')">🤖 Chat with Maxi →</button>
-        <div class="mhb-privacy">🔒 Stored only on your device · Never on our servers · Free forever</div>
+    <!-- ① HERO SLIDESHOW -->
+    <div class="hero-slideshow" id="heroSlideshow">
+
+      <!-- Slide 1: Maxi AI -->
+      <div class="hero-slide slide-maxi active" onclick="showSection('maxi')">
+        <div class="slide-left">
+          <div class="slide-badge">✨ New · AI Assistant</div>
+          <div class="slide-title">Meet Maxi — Your AI<br>built into ToolBox</div>
+          <div class="slide-sub">Chat, ask, code, create — Maxi remembers your conversations and keeps them 100% private on your device.</div>
+          <button class="slide-cta" onclick="event.stopPropagation();showSection('maxi')">🤖 Chat with Maxi →</button>
+          <div class="slide-note">🔒 Stored only on your device · Never on our servers · Free forever</div>
+        </div>
+        <div class="slide-right">
+          <div class="maxi-bot">🤖</div>
+          <div style="color:rgba(255,255,255,.8);font-size:.72rem;font-weight:700;margin-top:.4rem">I'm Maxi!</div>
+          <div class="maxi-chat-bubble">How can I help you today?</div>
+        </div>
       </div>
-      <div class="mhb-right">
-        <div class="mhb-avatar">🤖</div>
-        <div style="color:rgba(255,255,255,.8);font-size:.72rem;font-weight:700;margin-top:.4rem">I'm Maxi!</div>
-        <div style="color:rgba(255,255,255,.6);font-size:.65rem">How can I help you today?</div>
+
+      <!-- Slide 2: Radio -->
+      <div class="hero-slide slide-radio" onclick="showSection('radio')">
+        <div class="slide-left">
+          <div class="slide-badge">🎵 Live Streaming</div>
+          <div class="slide-title">Global Radio<br>30+ Countries Live</div>
+          <div class="slide-sub">Listen to live radio stations from around the world. News, music, culture — all free, no signup needed.</div>
+          <button class="slide-cta" onclick="event.stopPropagation();showSection('radio')">📻 Listen Now →</button>
+          <div class="slide-note">🌍 Worldwide · Free · No Signup</div>
+        </div>
+        <div class="slide-right">
+          <div class="flags-grid">
+            <span class="flag-item">🇺🇸</span><span class="flag-item">🇬🇧</span><span class="flag-item">🇫🇷</span>
+            <span class="flag-item">🇩🇪</span><span class="flag-item">🇪🇬</span><span class="flag-item">🇯🇵</span>
+            <span class="flag-item">🇧🇷</span><span class="flag-item">🇮🇳</span><span class="flag-item">🇦🇺</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Photos -->
+      <div class="hero-slide slide-photos" onclick="showSection('photos')">
+        <div class="slide-left">
+          <div class="slide-badge">📸 HD Quality</div>
+          <div class="slide-title">Photo Library<br>Millions of Images</div>
+          <div class="slide-sub">Browse and download high-quality HD photos powered by Pixabay. Free for personal and commercial use.</div>
+          <button class="slide-cta" onclick="event.stopPropagation();showSection('photos')">🖼️ Browse Photos →</button>
+          <div class="slide-note">✅ Free to use · HD Quality · No Attribution</div>
+        </div>
+        <div class="slide-right">
+          <div class="photo-grid-vis">
+            <div class="pg-item" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)">🌿</div>
+            <div class="pg-item" style="background:linear-gradient(135deg,#f6d365,#fda085)">🌅</div>
+            <div class="pg-item" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">🌸</div>
+            <div class="pg-item" style="background:linear-gradient(135deg,#89f7fe,#66a6ff)">🌊</div>
+            <div class="pg-item" style="background:linear-gradient(135deg,#fddb92,#d1fdff)">🏙️</div>
+            <div class="pg-item" style="background:linear-gradient(135deg,#96fbc4,#f9f586)">🦋</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Books -->
+      <div class="hero-slide slide-books" onclick="showSection('books')">
+        <div class="slide-left">
+          <div class="slide-badge">📖 Digital Library</div>
+          <div class="slide-title">Millions of Books<br>Free to Read</div>
+          <div class="slide-sub">Explore a vast digital library with millions of free books. Fiction, science, history, and more — all at your fingertips.</div>
+          <button class="slide-cta" onclick="event.stopPropagation();showSection('books')">📚 Explore Books →</button>
+          <div class="slide-note">📖 Millions of titles · Free Access · Open Library</div>
+        </div>
+        <div class="slide-right">
+          <div class="books-visual">
+            <div class="book-shelf">
+              <div class="book-spine" style="background:linear-gradient(180deg,#ff6b6b,#ee5a24);width:28px">N</div>
+              <div class="book-spine" style="background:linear-gradient(180deg,#feca57,#ff9f43);width:22px">F</div>
+              <div class="book-spine" style="background:linear-gradient(180deg,#48dbfb,#0abde3);width:32px">S</div>
+              <div class="book-spine" style="background:linear-gradient(180deg,#ff9ff3,#f368e0);width:25px">H</div>
+              <div class="book-spine" style="background:linear-gradient(180deg,#54a0ff,#2e86de);width:20px">T</div>
+              <div class="book-spine" style="background:linear-gradient(180deg,#5f27cd,#341f97);width:30px">P</div>
+              <div class="book-spine" style="background:linear-gradient(180deg,#00d2d3,#01aaa4);width:24px">M</div>
+            </div>
+            <div class="book-shadow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Tools -->
+      <div class="hero-slide slide-tools" onclick="showSection('tools')">
+        <div class="slide-left">
+          <div class="slide-badge">⚡ 30+ Free Tools</div>
+          <div class="slide-title">All Tools<br>Free &amp; No Signup</div>
+          <div class="slide-sub">PDF converter, QR generator, image tools, password generator, and many more — all free, instant, and private.</div>
+          <button class="slide-cta" onclick="event.stopPropagation();showSection('tools')">🛠️ Explore Tools →</button>
+          <div class="slide-note">⚡ Instant · Free · Private · No Account Needed</div>
+        </div>
+        <div class="slide-right">
+          <div class="tool-icons-grid">
+            <div class="ti-item">📄</div><div class="ti-item">🔗</div><div class="ti-item">🔒</div>
+            <div class="ti-item">🖼️</div><div class="ti-item">📊</div><div class="ti-item">🌐</div>
+            <div class="ti-item">📝</div><div class="ti-item">🎨</div><div class="ti-item">⬇️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrows -->
+      <button class="slide-arrow slide-prev" onclick="event.stopPropagation();hssPrev()">&#8249;</button>
+      <button class="slide-arrow slide-next" onclick="event.stopPropagation();hssNext()">&#8250;</button>
+
+      <!-- Dots -->
+      <div class="slideshow-dots">
+        <button class="dot active" onclick="event.stopPropagation();hssGoto(0)"></button>
+        <button class="dot" onclick="event.stopPropagation();hssGoto(1)"></button>
+        <button class="dot" onclick="event.stopPropagation();hssGoto(2)"></button>
+        <button class="dot" onclick="event.stopPropagation();hssGoto(3)"></button>
+        <button class="dot" onclick="event.stopPropagation();hssGoto(4)"></button>
       </div>
     </div>
 
@@ -275,6 +374,35 @@
       }
     });
   };
+})();
+</script>
+<!-- Hero Slideshow Script -->
+<script>
+(function(){
+  var slides = document.querySelectorAll('.hero-slide');
+  var dots   = document.querySelectorAll('.slideshow-dots .dot');
+  var cur = 0, timer;
+
+  function goTo(n){
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+  }
+  window.hssNext = function(){ goTo(cur+1); };
+  window.hssPrev = function(){ goTo(cur-1); };
+  window.hssGoto = function(n){ goTo(n); };
+
+  function start(){ timer = setInterval(window.hssNext, 4500); }
+  function stop(){ clearInterval(timer); }
+
+  var ss = document.getElementById('heroSlideshow');
+  if(ss){
+    ss.addEventListener('mouseenter', stop);
+    ss.addEventListener('mouseleave', start);
+    start();
+  }
 })();
 </script>
 </body></html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
