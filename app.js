@@ -1875,7 +1875,7 @@ function generateFancy(){
   }).join('');
 }
 function renderFTTemplates(){
-  const text=document.getElementById('fancyInp')?.value||'نصّك';
+  const text=document.getElementById('fancyInp')?.value||'yourtext';
   const r=document.getElementById('fancyTplResults');
   if(!r)return;
   r.innerHTML=FT_TEMPLATES.map(tmpl=>{
