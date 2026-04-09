@@ -1898,11 +1898,22 @@ function renderFTSymbols(){
     </div>`).join('');
 }
 function ftCopySymbol(sym,btn){
-  navigator.clipboard.writeText(sym);
+  const inp=document.getElementById('fancyInp');
+  if(inp){
+    const start=inp.selectionStart||inp.value.length;
+    const end=inp.selectionEnd||inp.value.length;
+    inp.value=inp.value.substring(0,start)+sym+inp.value.substring(end);
+    inp.selectionStart=inp.selectionEnd=start+sym.length;
+    inp.focus();
+    generateFancy();
+    renderFTTemplates();
+  } else {
+    navigator.clipboard.writeText(sym);
+  }
   const prev=btn.style.background;
   btn.style.background='var(--accent-light)';
   btn.style.borderColor='var(--accent)';
-  setTimeout(()=>{btn.style.background=prev;btn.style.borderColor='var(--border)';},700);
+  setTimeout(()=>{btn.style.background=prev;btn.style.borderColor='var(--border)';},500);
 }
 function loadEmojiLib(){
   const emojis='😀😃😄😁😆😅🤣😂🙂😉😊😇🥰😍🤩😘😗😚😋😛😜🤪😝🤑🤗🤭🤫🤔🤐🤨😐😑😶😏😒🙄😬🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳😎🤓🧐😕😟🙁☹️😮😯😲😳🥺😦😧😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬💀☠️💩🤡👹👺👻👽👾🤖💋💯💢💥💫💦💨🕳️💭💤👍👎👊✊🤛🤜🤞✌️🤟🤘👌🤌🤏👈👉👆👇☝️✋🤚🖐️🖖👋🤙💪🦾🖕✍️🙏🦶🦵🦿💄💍💎🐶🐱🐭🐹🐰🦊🐻🐼🐻‍❄️🐨🐯🦁🐮🐷🐸🐵🙈🙉🙊🐒🐔🐧🐦🐤🐣🐥🦆🦅🦉🦇🐺🐗🐴🦄🐝🪲🐛🦋🐌🐞🐜🪳🦗🦂🐍🦎🦖🦕❤️🧡💛💚💙💜🖤🤍🤎💔❤️‍🔥💕💞💓💗💖💝⭐🌟✨⚡☀️🌈🌙☁️🔥🌊';
