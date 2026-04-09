@@ -1796,40 +1796,40 @@ const FANCY_FONTS=[
   {name:'Wave 〰️',fn:t=>'〰️ '+t+' 〰️'},
 ];
 const FT_TEMPLATES=[
-  {label:'꧁꧂ نادر ١',fn:t=>'꧁'+t+'꧂'},
-  {label:'༺༻ نادر ٢',fn:t=>'༺'+t+'༻'},
-  {label:'𓆩𓆪 فرعوني',fn:t=>'𓆩'+t+'𓆪'},
-  {label:'𓂀 فرعوني ٢',fn:t=>'𓂀 '+t+' 𓂀'},
-  {label:'𓁹 فرعوني ٣',fn:t=>'𓁹'+t+'𓁹'},
-  {label:'𖤐 غامق',fn:t=>'𖤐'+t+'𖤐'},
-  {label:'𖦹 ستايل',fn:t=>'𖦹 '+t+' 𖦹'},
-  {label:'⟡ هندسي',fn:t=>'⟡'+t+'⟡'},
-  {label:'⸙ نادر',fn:t=>'⸙ '+t+' ⸙'},
-  {label:'ঔৣ هندي',fn:t=>'ঔৣ'+t+'ঔৣ'},
-  {label:'꙰ سلافي',fn:t=>'꙰ '+t+' ꙰'},
-  {label:'♛ ملكي ١',fn:t=>'♛ '+t+' ♛'},
-  {label:'♔꧂ ملكي ٢',fn:t=>'꧁♔'+t+'♔꧂'},
-  {label:'⚜ نبيل',fn:t=>'⚜ '+t+' ⚜'},
-  {label:'✦ لامع',fn:t=>'✦ '+t+' ✦'},
-  {label:'❖ معيّن',fn:t=>'❖ '+t+' ❖'},
-  {label:'❂ شمسي',fn:t=>'❂ '+t+' ❂'},
-  {label:'『』 ياباني',fn:t=>'『'+t+'』'},
-  {label:'【】 صيني',fn:t=>'【'+t+'】'},
-  {label:'《》 كلاسيك',fn:t=>'《'+t+'》'},
-  {label:'彡 تدفق',fn:t=>'彡 '+t+' 彡'},
-  {label:'ツ ابتسامة',fn:t=>'ツ '+t+' ツ'},
-  {label:'✿ زهري',fn:t=>'✿ '+t+' ✿'},
-  {label:'ღ قلبي',fn:t=>'ღ '+t+' ღ'},
-  {label:'۞ إسلامي',fn:t=>'۞ '+t+' ۞'},
-  {label:'⚔ محارب',fn:t=>'⚔ '+t+' ⚔'},
-  {label:'꧁༺༻꧂ مركّب ١',fn:t=>'꧁༺'+t+'༻꧂'},
-  {label:'𓆩⟡𓆪 مركّب ٢',fn:t=>'𓆩⟡'+t+'⟡𓆪'},
-  {label:'✦꧁꧂✦ مركّب ٣',fn:t=>'꧁✦ '+t+' ✦꧂'},
-  {label:'♔✧✧♔ ملكي',fn:t=>'꧁♔✧'+t+'✧♔꧂'},
-  {label:'𓂀༺༻𓂀 فرعوني+',fn:t=>'༺ 𓂀 '+t+' 𓂀 ༻'},
-  {label:'『✿✿』 زهري',fn:t=>'『✿'+t+'✿』'},
-  {label:'𓆩✦✦𓆪 لامع',fn:t=>'𓆩✦'+t+'✦𓆪'},
-  {label:'꧁𖤐𖤐꧂ غامق',fn:t=>'꧁𖤐'+t+'𖤐꧂'},
+  {label:'꧁꧂ Rare 1',fn:t=>'꧁'+t+'꧂'},
+  {label:'༺༻ Rare 2',fn:t=>'༺'+t+'༻'},
+  {label:'𓆩𓆪 Pharaoh 1',fn:t=>'𓆩'+t+'𓆪'},
+  {label:'𓂀 Pharaoh 2',fn:t=>'𓂀 '+t+' 𓂀'},
+  {label:'𓁹 Pharaoh 3',fn:t=>'𓁹'+t+'𓁹'},
+  {label:'𖤐 Dark',fn:t=>'𖤐'+t+'𖤐'},
+  {label:'𖦹 Style',fn:t=>'𖦹 '+t+' 𖦹'},
+  {label:'⟡ Geometric',fn:t=>'⟡'+t+'⟡'},
+  {label:'⸙ Ancient',fn:t=>'⸙ '+t+' ⸙'},
+  {label:'ঔৣ Bengali',fn:t=>'ঔৣ'+t+'ঔৣ'},
+  {label:'꙰ Slavic',fn:t=>'꙰ '+t+' ꙰'},
+  {label:'♛ Royal 1',fn:t=>'♛ '+t+' ♛'},
+  {label:'♔ Royal 2',fn:t=>'꧁♔'+t+'♔꧂'},
+  {label:'⚜ Noble',fn:t=>'⚜ '+t+' ⚜'},
+  {label:'✦ Shiny',fn:t=>'✦ '+t+' ✦'},
+  {label:'❖ Diamond',fn:t=>'❖ '+t+' ❖'},
+  {label:'❂ Solar',fn:t=>'❂ '+t+' ❂'},
+  {label:'『』 Japanese',fn:t=>'『'+t+'』'},
+  {label:'【】 Chinese',fn:t=>'【'+t+'】'},
+  {label:'《》 Classic',fn:t=>'《'+t+'》'},
+  {label:'彡 Flow',fn:t=>'彡 '+t+' 彡'},
+  {label:'ツ Smile',fn:t=>'ツ '+t+' ツ'},
+  {label:'✿ Floral',fn:t=>'✿ '+t+' ✿'},
+  {label:'ღ Lovely',fn:t=>'ღ '+t+' ღ'},
+  {label:'۞ Islamic',fn:t=>'۞ '+t+' ۞'},
+  {label:'⚔ Warrior',fn:t=>'⚔ '+t+' ⚔'},
+  {label:'꧁༺༻꧂ Combo 1',fn:t=>'꧁༺'+t+'༻꧂'},
+  {label:'𓆩⟡𓆪 Combo 2',fn:t=>'𓆩⟡'+t+'⟡𓆪'},
+  {label:'✦꧁꧂ Combo 3',fn:t=>'꧁✦ '+t+' ✦꧂'},
+  {label:'♔✧ Royal Combo',fn:t=>'꧁♔✧'+t+'✧♔꧂'},
+  {label:'𓂀༺༻ Pharaoh+',fn:t=>'༺ 𓂀 '+t+' 𓂀 ༻'},
+  {label:'『✿』 Floral Box',fn:t=>'『✿'+t+'✿』'},
+  {label:'𓆩✦𓆪 Shiny Rare',fn:t=>'𓆩✦'+t+'✦𓆪'},
+  {label:'꧁𖤐꧂ Dark Rare',fn:t=>'꧁𖤐'+t+'𖤐꧂'},
 ];
 const FT_SYMBOLS={
   'Rare Symbols':['꧁','꧂','༺','༻','𓆩','𓆪','𖤐','𖦹','𖣔','𖣘','𖤍','𖡼','⟡','⟢','⟣','⟠','⧫','⧪','⧬','⧭','⸙','⸸','꙰','ঔৣ','୨୧','𐙚','ৎ','ꗃ','ꙮ'],
@@ -3235,13 +3235,13 @@ function buildUI(id){
 
   if(id==='fancytext') return `
     <div class="fg"><label class="fl">${T('Enter your text:','أدخل نصك:')}</label>
-      <input class="fi" type="text" id="fancyInp" placeholder="${T('Type your text here…','اكتب نصّك هنا…')}" oninput="generateFancy();renderFTTemplates()">
+      <input class="fi" type="text" id="fancyInp" placeholder="Type your text here…" oninput="generateFancy();renderFTTemplates()">
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.9rem;margin-bottom:.7rem">
-      <button class="ft-tab active" onclick="ftSwitchTab('styles',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--accent-light);color:var(--accent);cursor:pointer;font-size:.8rem;font-weight:700">✨ ${T('Text Styles','أنماط النص')}</button>
-      <button class="ft-tab" onclick="ftSwitchTab('templates',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">🗂️ ${T('Templates','قوالب جاهزة')}</button>
-      <button class="ft-tab" onclick="ftSwitchTab('symbols',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">🔮 ${T('Rare Symbols','رموز نادرة')}</button>
-      <button class="ft-tab" onclick="ftSwitchTab('emoji',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">😀 ${T('Emoji','إيموجي')}</button>
+      <button class="ft-tab active" onclick="ftSwitchTab('styles',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--accent-light);color:var(--accent);cursor:pointer;font-size:.8rem;font-weight:700">✨ Text Styles</button>
+      <button class="ft-tab" onclick="ftSwitchTab('templates',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">🗂️ Templates</button>
+      <button class="ft-tab" onclick="ftSwitchTab('symbols',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">🔮 Rare Symbols</button>
+      <button class="ft-tab" onclick="ftSwitchTab('emoji',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.8rem;font-weight:700">😀 Emoji</button>
     </div>
     <div id="ftp-styles" class="ft-panel"><div id="fancyResults"></div></div>
     <div id="ftp-templates" class="ft-panel" style="display:none"><div id="fancyTplResults"></div></div>
