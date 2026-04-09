@@ -3235,7 +3235,7 @@ function buildUI(id){
 
   if(id==='fancytext') return `
     <div class="fg"><label class="fl">${T('Enter your text:','أدخل نصك:')}</label>
-      <input class="fi" type="text" id="fancyInp" placeholder="Type your text here…" oninput="generateFancy();renderFTTemplates()">
+      <input class="fi" type="text" id="fancyInp" placeholder="yourtext" oninput="generateFancy();renderFTTemplates()">
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:.9rem;margin-bottom:.7rem">
       <button class="ft-tab active" onclick="ftSwitchTab('styles',this)" style="padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--accent-light);color:var(--accent);cursor:pointer;font-size:.8rem;font-weight:700">✨ Text Styles</button>
