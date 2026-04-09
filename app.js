@@ -1858,6 +1858,7 @@ function ftSwitchTab(t,el){
   if(t==='styles')generateFancy();
   else if(t==='templates')renderFTTemplates();
   else if(t==='symbols')renderFTSymbols();
+  else if(t==='emoji')loadEmojiLib();
 }
 function generateFancy(){
   const text=document.getElementById('fancyInp')?.value||'';
