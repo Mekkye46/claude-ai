@@ -867,24 +867,6 @@ a.sb-item{text-decoration:none;}
 #appLayout.sidebar-collapsed #tbSidebar .sb-section-lbl,
 #appLayout.sidebar-collapsed #tbSidebar #sbToolsList,
 #appLayout.sidebar-collapsed #tbSidebar input { display:none; }
-
-/* ===== SEO Description Box ===== */
-.seo-desc-box {
-  display: block;
-  box-sizing: border-box;
-  width: min(820px, calc(100% - 230px - 3rem));
-  margin: 2.5rem 0 1.5rem calc(230px + max(1rem, (100% - 230px - 820px) / 2));
-  padding: 1.75rem 2rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  font-size: .93rem;
-  color: #374151;
-  line-height: 1.9;
-  direction: ltr;
-  text-align: left;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
-}
 body.sidebar-collapsed .seo-desc-box {
   width: min(820px, calc(100% - 3rem));
   margin: 2.5rem auto 1.5rem;
