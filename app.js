@@ -284,6 +284,41 @@ window.addEventListener('hashchange',handleHash);
 // so hash defaults to 'home' and wipes out the correct page content.
 window.addEventListener('load',()=>{if(location.hash)setTimeout(handleHash,100);});
 
+// ===== TOOL SLUG MAPPING → standalone SEO pages =====
+const TOOL_SLUGS={
+  'pdf2txt':'pdf-to-text',
+  'word2pdf':'word-to-pdf',
+  'qrcode':'qr-code-generator',
+  'wifiqr':'wifi-qr-code',
+  'ipinfo':'ip-address-info',
+  'useragent':'user-agent-detector',
+  'ytmp3':'youtube-to-mp3',
+  'yttrending':'youtube-trending-tags',
+  'ytinfo':'youtube-video-info',
+  'ytthumbnail':'youtube-thumbnail-downloader',
+  'fancytext':'fancy-text-generator',
+  'tafqeet':'number-to-words',
+  'imgcompress':'image-compressor',
+  'imgconvert':'image-converter',
+  'svg2png':'svg-to-png',
+  'imgcolor':'image-color-analyzer',
+  'passgen':'password-generator',
+  'passcheck':'password-strength-checker',
+  'base64':'base64-encoder-decoder',
+  'jsonformat':'json-formatter',
+  'htmlbeautify':'html-css-beautifier',
+  'uagenerate':'random-user-agent',
+  'invoice':'invoice-generator',
+  'currency':'currency-converter',
+  'weather':'weather-lookup',
+  'wordcount':'word-counter',
+  'bmi':'bmi-calculator',
+  'worldclock':'world-clock',
+  'colorpicker':'color-picker',
+  'prayertimes':'prayer-times',
+  'hijridate':'hijri-date-converter'
+};
+
 // ===== TOOLS DATA =====
 const TOOLS=[
   // ===== TOP TOOLS (User Priority) =====
@@ -416,8 +451,10 @@ function renderTools(f,s){
     var iconDiv=document.createElement('div');iconDiv.className='t-icon-w';iconDiv.style.background=t.color;iconDiv.textContent=t.icon;
     var nameDiv=document.createElement('div');nameDiv.className='t-name';nameDiv.textContent=t.name[lang];
     var descDiv=document.createElement('div');descDiv.className='t-desc';descDiv.textContent=t.desc[lang];
-    var openBtn=document.createElement('button');openBtn.className='t-open';openBtn.textContent=lang==='en'?'Open →':'افتح ←';
-    openBtn.onclick=function(){location.hash='tool-'+favId;};
+    var openBtn=document.createElement('a');openBtn.className='t-open';openBtn.textContent=lang==='en'?'Open →':'افتح ←';
+    var _slug=TOOL_SLUGS[favId];
+    openBtn.href=_slug?'/tools/'+_slug:'#tool-'+favId;
+    if(!_slug){openBtn.onclick=function(e){e.preventDefault();location.hash='tool-'+favId;};}
     card.appendChild(favBtn);card.appendChild(iconDiv);card.appendChild(nameDiv);card.appendChild(descDiv);card.appendChild(openBtn);
     grid.appendChild(card);
   });
@@ -2717,8 +2754,10 @@ function renderToolsPage(){
     var iconEl=document.createElement('div'); iconEl.className='t-icon-w'; iconEl.style.background=t.color; iconEl.textContent=t.icon;
     var nameEl=document.createElement('div'); nameEl.className='t-name'; nameEl.textContent=t.name[lang];
     var descEl=document.createElement('div'); descEl.className='t-desc'; descEl.textContent=t.desc[lang];
-    var openEl=document.createElement('button'); openEl.className='t-open'; openEl.textContent=lang==='en'?'Open →':'افتح ←';
-    openEl.onclick=function(){location.hash='tool-'+favId;};
+    var openEl=document.createElement('a'); openEl.className='t-open'; openEl.textContent=lang==='en'?'Open →':'افتح ←';
+    var _s=TOOL_SLUGS[favId];
+    openEl.href=_s?'/tools/'+_s:'#tool-'+favId;
+    if(!_s){openEl.onclick=function(e){e.preventDefault();location.hash='tool-'+favId;};}
     card.appendChild(favBtnEl); card.appendChild(iconEl); card.appendChild(nameEl); card.appendChild(descEl); card.appendChild(openEl);
     grid.appendChild(card);
   });
