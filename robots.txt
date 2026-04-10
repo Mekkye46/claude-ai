@@ -1,4 +1,15 @@
 User-agent: *
 Allow: /
 
+# Block admin or private paths (add if needed)
+Disallow: /api/
+
+# Crawl delay for aggressive bots
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+# Sitemap location
 Sitemap: https://www.toolboxpromax.com/sitemap.xml

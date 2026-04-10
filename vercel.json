@@ -9,7 +9,8 @@
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" }
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" },
+        { "key": "X-DNS-Prefetch-Control", "value": "on" }
       ]
     },
     {
@@ -37,7 +38,26 @@
       ]
     },
     {
-      "source": "/(.*\\.html|/|/tools|/converter|/radio|/games|/photos|/books|/cv|/islam|/maxi|/about|/contact)",
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" },
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(.*\\.html|/|/tools|/converter|/radio|/games|/photos|/books|/cv|/islam|/maxi|/about|/contact|/donate|/privacy|/terms)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }
+      ]
+    },
+    {
+      "source": "/tools/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }
       ]
@@ -58,6 +78,37 @@
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/donate", "destination": "/donate.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" }
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/tools/pdf-to-text", "destination": "/tools/pdf-to-text.html" },
+    { "source": "/tools/word-to-pdf", "destination": "/tools/word-to-pdf.html" },
+    { "source": "/tools/qr-code-generator", "destination": "/tools/qr-code-generator.html" },
+    { "source": "/tools/wifi-qr-code", "destination": "/tools/wifi-qr-code.html" },
+    { "source": "/tools/password-generator", "destination": "/tools/password-generator.html" },
+    { "source": "/tools/password-strength-checker", "destination": "/tools/password-strength-checker.html" },
+    { "source": "/tools/image-compressor", "destination": "/tools/image-compressor.html" },
+    { "source": "/tools/image-converter", "destination": "/tools/image-converter.html" },
+    { "source": "/tools/svg-to-png", "destination": "/tools/svg-to-png.html" },
+    { "source": "/tools/image-color-analyzer", "destination": "/tools/image-color-analyzer.html" },
+    { "source": "/tools/base64-encoder-decoder", "destination": "/tools/base64-encoder-decoder.html" },
+    { "source": "/tools/json-formatter", "destination": "/tools/json-formatter.html" },
+    { "source": "/tools/html-css-beautifier", "destination": "/tools/html-css-beautifier.html" },
+    { "source": "/tools/ip-address-info", "destination": "/tools/ip-address-info.html" },
+    { "source": "/tools/user-agent-detector", "destination": "/tools/user-agent-detector.html" },
+    { "source": "/tools/random-user-agent", "destination": "/tools/random-user-agent.html" },
+    { "source": "/tools/invoice-generator", "destination": "/tools/invoice-generator.html" },
+    { "source": "/tools/currency-converter", "destination": "/tools/currency-converter.html" },
+    { "source": "/tools/weather-lookup", "destination": "/tools/weather-lookup.html" },
+    { "source": "/tools/word-counter", "destination": "/tools/word-counter.html" },
+    { "source": "/tools/bmi-calculator", "destination": "/tools/bmi-calculator.html" },
+    { "source": "/tools/number-to-words", "destination": "/tools/number-to-words.html" },
+    { "source": "/tools/world-clock", "destination": "/tools/world-clock.html" },
+    { "source": "/tools/youtube-video-info", "destination": "/tools/youtube-video-info.html" },
+    { "source": "/tools/youtube-thumbnail-downloader", "destination": "/tools/youtube-thumbnail-downloader.html" },
+    { "source": "/tools/youtube-to-mp3", "destination": "/tools/youtube-to-mp3.html" },
+    { "source": "/tools/youtube-trending-tags", "destination": "/tools/youtube-trending-tags.html" },
+    { "source": "/tools/fancy-text-generator", "destination": "/tools/fancy-text-generator.html" },
+    { "source": "/tools/color-picker", "destination": "/tools/color-picker.html" },
+    { "source": "/tools/prayer-times", "destination": "/tools/prayer-times.html" },
+    { "source": "/tools/hijri-date-converter", "destination": "/tools/hijri-date-converter.html" }
   ]
 }
