@@ -92,71 +92,54 @@
 </div>
 <div id="appContent"><div class="page active" id="page-terms">
   <div class="static-page">
-    <div class="lang-switcher-pp" style="text-align:center;margin-bottom:1.2rem;display:flex;gap:.5rem;justify-content:center">
-      <button onclick="setToSLang('en')" id="tos-en-btn" style="padding:6px 18px;border-radius:20px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:.78rem">English</button>
-      <button onclick="setToSLang('ar')" id="tos-ar-btn" style="padding:6px 18px;border-radius:20px;border:1.5px solid var(--border);backgrx-width:800px;margin:0 auto">
-        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:.3rem">Terms of Service</h2>
-        <p style="color:var(--text3);font-size:.78rem;margin-bottom:1.5rem">Last updated: April 2026 · toolboxpromax.com</p>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">1. Acceptance of Terms</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">By accessing and using <strong>toolboxpromax.com</strong>, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our website.</p>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">2. Use of Services</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">ToolBox Pro Max provides free online tools for personal and commercial use. You agree to use these tools only for lawful purposes. You must not use the service to:</p>
-          <ul style="font-size:.83rem;line-height:1.75;color:var(--text2);padding-left:1.2rem;margin-top:.4rem">
-            <li>Violate any applicable laws or regulations</li>
-            <li>Process or distribute illegal, harmful, or offensive content</li>
-            <li>Attempt to disrupt or damage the website</li>
-            <li>Engage in any form of automated scraping or abuse</li>
-          </ul>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">3. Intellectual Property</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">All content, design, and code on toolboxpromax.com is the property of ToolBox Pro Max unless otherwise stated. You may not copy, reproduce, or redistribute any part of our website without prior written permission.</p>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">4. Disclaimer of Warranties</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">Our tools are provided "as is" without any warranty of any kind. We do not guarantee that the service will be uninterrupted, error-free, or produce results of a specific quality. Use our tools at your own risk.</p>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">5. Limitation of Liability</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">ToolBox Pro Max shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of, or inability to use, our services. We are not responsible for any data loss occurring during file processing.</p>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">6. Advertising</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">Our website is supported by Google AdSense advertising. Ads displayed on our site are managed by Google and are subject to Google's advertising policies. We are not responsible for the content of third-party advertisements.</p>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">7. Changes to Terms</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">We reserve the right to modify these terms at any time. Continued use of the website after changes constitutes your acceptance of the updated terms.</p>
-        </div>
-        <div class="txt-card" style="margin-bottom:1rem">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">9. Third-Party Services &amp; Attributions</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2);margin-bottom:.7rem">ToolBox Pro Max uses the following third-party services. By using our website, you also agree to their respective terms where applicable:</p>
-          <ul style="font-size:.83rem;line-height:1.9;color:var(--text2);padding-left:1.2rem">
-            <li><strong>CloudConvert</strong> — File conversion. Files processed via their API. <a href="https://cloudconvert.com/terms" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>Pixabay</strong> — Stock photos &amp; videos. Content under Pixabay License. <a href="https://pixabay.com/service/terms/" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>Radio Browser (radio-browser.info)</strong> — Radio station directory API. <a href="https://www.radio-browser.info" target="_blank" style="color:var(--accent)">Website</a></li>
-            <li><strong>Aladhan API</strong> — Islamic prayer times. <a href="https://aladhan.com/terms-and-conditions" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>Project Gutenberg</strong> — English public domain books. <a href="https://www.gutenberg.org/policy/terms_of_use.html" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>Internet Archive (archive.org)</strong> — Arabic &amp; Islamic digital books. <a href="https://archive.org/about/terms.php" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>ExchangeRate-API</strong> — Currency data. <a href="https://www.exchangerate-api.com/terms" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>ipapi.co</strong> — IP geolocation for prayer times. <a href="https://ipapi.co/privacy/" target="_blank" style="color:var(--accent)">Privacy</a></li>
-            <li><strong>NASA APOD API</strong> — Public domain astronomy content. <a href="https://api.nasa.gov" target="_blank" style="color:var(--accent)">api.nasa.gov</a></li>
-            <li><strong>Unsplash / Picsum</strong> — Free random images. <a href="https://unsplash.com/terms" target="_blank" style="color:var(--accent)">Terms</a></li>
-            <li><strong>Google Fonts</strong> — Typography (Plus Jakarta Sans, Cairo). <a href="https://fonts.google.com/about" target="_blank" style="color:var(--accent)">About</a></li>
-            <li><strong>Open-Source Libraries</strong> — QRCode.js, Mammoth.js, html2pdf.js, PDF.js, docx.js, FileSaver.js (MIT/Apache Licenses)</li>
-          </ul>
-          <p style="font-size:.78rem;line-height:1.75;color:var(--text3);margin-top:.7rem;font-style:italic">We are not responsible for the content, availability, or practices of these third-party services. Their use is governed by their own terms and privacy policies.</p>
-        </div>
-        <div class="txt-card">
-          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">10. Governing Law</h3>
-          <p style="font-size:.83rem;line-height:1.75;color:var(--text2)">These terms are governed by the laws of the Arab Republic of Egypt. Any disputes arising from these terms shall be resolved under Egyptian jurisdiction.</p>
-        </div>
+    <!-- Terms of Service / SEO Section -->
+    <div class="seo-section" style="margin-top:0">
+      <div class="seo-card">
+        <h2 class="seo-title t" data-en="Terms of Service" style="font-size:1.6rem">شروط الخدمة</h2>
+        <p class="seo-text t" data-en="Last updated: August 2026 · toolboxpromax.com" style="margin-bottom:2rem;color:var(--text3)">آخر تحديث: أغسطس 2026 · toolboxpromax.com</p>
+
+        <h3 class="seo-title t" data-en="1. Acceptance of Terms">1. قبول الشروط</h3>
+        <p class="seo-text t" data-en="By accessing and using toolboxpromax.com, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our website.">من خلال الوصول إلى موقع toolboxpromax.com واستخدامه، فإنك توافق على الالتزام بشروط الخدمة هذه. إذا كنت لا توافق على هذه الشروط، يرجى عدم استخدام موقعنا.</p>
+
+        <h3 class="seo-title t" data-en="2. Use of Services">2. استخدام الخدمات</h3>
+        <p class="seo-text t" data-en="ToolBox Pro Max provides free online tools for personal and commercial use. You agree to use these tools only for lawful purposes. You must not use the service to:">يوفر ToolBox Pro Max أدوات مجانية عبر الإنترنت للاستخدام الشخصي والتجاري. أنت توافق على استخدام هذه الأدوات للأغراض القانونية فقط. يجب عليك عدم استخدام الخدمة من أجل:</p>
+        <ul class="seo-text t" data-en="<li>Violate any applicable laws or regulations</li><li>Process or distribute illegal, harmful, or offensive content</li><li>Attempt to disrupt or damage the website</li><li>Engage in any form of automated scraping or abuse</li>" style="padding-left:1.5rem"><li>انتهاك أي قوانين أو لوائح معمول بها</li><li>معالجة أو توزيع محتوى غير قانوني أو ضار أو مسيء</li><li>محاولة تعطيل أو إتلاف الموقع الإلكتروني</li><li>الانخراط في أي شكل من أشكال الكشط الآلي (Scraping) أو الإساءة</li></ul>
+
+        <h3 class="seo-title t" data-en="3. Intellectual Property">3. الملكية الفكرية</h3>
+        <p class="seo-text t" data-en="All content, design, and code on toolboxpromax.com is the property of ToolBox Pro Max unless otherwise stated. You may not copy, reproduce, or redistribute any part of our website without prior written permission.">جميع المحتويات والتصميمات والأكواد البرمجية الموجودة على toolboxpromax.com هي ملك لـ ToolBox Pro Max ما لم ينص على خلاف ذلك. لا يجوز لك نسخ أو إعادة إنتاج أو إعادة توزيع أي جزء من موقعنا دون إذن كتابي مسبق.</p>
+
+        <h3 class="seo-title t" data-en="4. Disclaimer of Warranties">4. إخلاء المسؤولية عن الضمانات</h3>
+        <p class="seo-text t" data-en="Our tools are provided 'as is' without any warranty of any kind. We do not guarantee that the service will be uninterrupted, error-free, or produce results of a specific quality. Use our tools at your own risk.">يتم توفير أدواتنا 'كما هي' دون أي ضمان من أي نوع. نحن لا نضمن أن الخدمة ستكون دون انقطاع، أو خالية من الأخطاء، أو أنها ستنتج نتائج بجودة محددة. استخدامك لأدواتنا يقع على مسؤوليتك الشخصية وحدك.</p>
+
+        <h3 class="seo-title t" data-en="5. Limitation of Liability">5. حدود المسؤولية</h3>
+        <p class="seo-text t" data-en="ToolBox Pro Max shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of, or inability to use, our services. We are not responsible for any data loss occurring during file processing.">لا تتحمل ToolBox Pro Max بأي حال من الأحوال المسؤولية عن أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية ناتجة عن استخدامك، أو عدم قدرتك على استخدام خدماتنا. نحن لسنا مسؤولين عن أي فقدان للبيانات قد يحدث أثناء معالجة الملفات.</p>
+
+        <h3 class="seo-title t" data-en="6. Advertising">6. الإعلانات</h3>
+        <p class="seo-text t" data-en="Our website is supported by Google AdSense advertising. Ads displayed on our site are managed by Google and are subject to Google's advertising policies. We are not responsible for the content of third-party advertisements.">موقعنا مدعوم بإعلانات Google AdSense. تدير Google الإعلانات المعروضة على موقعنا وتخضع لسياسات إعلانات Google. نحن لسنا مسؤولين عن محتوى إعلانات الجهات الخارجية.</p>
+
+        <h3 class="seo-title t" data-en="7. Changes to Terms">7. التغييرات على الشروط</h3>
+        <p class="seo-text t" data-en="We reserve the right to modify these terms at any time. Continued use of the website after changes constitutes your acceptance of the updated terms.">نحن نحتفظ بالحق في تعديل هذه الشروط في أي وقت. إن استمرارك في استخدام الموقع بعد إجراء أي تغييرات يُعد بمثابة موافقة منك على الشروط المحدثة.</p>
+
+        <h3 class="seo-title t" data-en="8. Third-Party Services & Attributions">8. خدمات وأدوات الطرف الثالث</h3>
+        <p class="seo-text t" data-en="ToolBox Pro Max uses several third-party APIs and services. By using our website, you also agree to their respective terms where applicable:">يستخدم ToolBox Pro Max العديد من واجهات برمجة التطبيقات (APIs) وخدمات الطرف الثالث. باستخدامك لموقعنا، فإنك توافق أيضاً على شروطهم الخاصة حيثما ينطبق ذلك:</p>
+        <ul class="seo-text" style="padding-left:1.5rem;line-height:2">
+          <li><strong>CloudConvert</strong> — <a href="https://cloudconvert.com/terms" target="_blank" style="color:var(--accent)">Terms</a></li>
+          <li><strong>Pixabay</strong> — <a href="https://pixabay.com/service/terms/" target="_blank" style="color:var(--accent)">Terms</a></li>
+          <li><strong>Radio Browser</strong> — <a href="https://www.radio-browser.info" target="_blank" style="color:var(--accent)">Website</a></li>
+          <li><strong>Aladhan API</strong> — <a href="https://aladhan.com/terms-and-conditions" target="_blank" style="color:var(--accent)">Terms</a></li>
+          <li><strong>Project Gutenberg</strong> — English public domain books. <a href="https://www.gutenberg.org/policy/terms_of_use.html" target="_blank" style="color:var(--accent)">Terms</a></li>
+          <li><strong>Internet Archive (archive.org)</strong> — Arabic & Islamic digital books. <a href="https://archive.org/about/terms.php" target="_blank" style="color:var(--accent)">Terms</a></li>
+          <li><strong>ExchangeRate-API</strong> — <a href="https://www.exchangerate-api.com/terms" target="_blank" style="color:var(--accent)">Terms</a></li>
+          <li><strong>NASA APOD API</strong> — <a href="https://api.nasa.gov" target="_blank" style="color:var(--accent)">Terms</a></li>
+        </ul>
+
+        <h3 class="seo-title t" data-en="9. Governing Law">9. القانون الحاكم</h3>
+        <p class="seo-text t" data-en="These terms are governed by the laws of the Arab Republic of Egypt. Any disputes arising from these terms shall be resolved under Egyptian jurisdiction.">تخضع هذه الشروط لقوانين جمهورية مصر العربية. وأي نزاعات تنشأ عن هذه الشروط سيتم حلها ضمن الولاية القضائية المصرية.</p>
+        
       </div>
     </div>
-    </div></div><!-- /appLayout -->
+  </div>
+</div>
 <!-- ===== GLOBAL RADIO BAR ===== -->
 <div id="radioBar">
   <div class="rb-cover">

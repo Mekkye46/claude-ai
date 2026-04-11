@@ -122,12 +122,40 @@
         <button onclick="navigator.clipboard?.writeText('EG860002055505550001000009146').then(()=>alert('IBAN copied!'))" class="don-btn card">📋 Copy IBAN</button>
       </div>
     </div>
-    <div class="don-impact">
-      <h3 class="t" data-en="Where does your donation go?">Where does your donation go?</h3>
-      <div class="imp-row"><div class="imp-icon">🖥️</div><div class="imp-txt"><strong class="t" data-en="Domain &amp; Hosting">Domain &amp; Hosting</strong> — Keeping ToolBox Pro Max online and fast 24/7.</div></div>
-      <div class="imp-row"><div class="imp-icon">🛠️</div><div class="imp-txt"><strong class="t" data-en="New Tools">New Tools</strong> — Building more free tools for everyone.</div></div>
-      <div class="imp-row"><div class="imp-icon">⚡</div><div class="imp-txt"><strong class="t" data-en="Improvements">Improvements</strong> — Better speed, features, and user experience.</div></div>
-      <div class="don-note t" data-en="🙏 Every donation — big or small — is deeply appreciated. Thank you for keeping this project alive!">🙏 Every donation — big or small — is deeply appreciated. Thank you for keeping this project alive!</div>
+    <!-- SEO Section / Impact & FAQ -->
+    <div class="seo-section">
+      <div class="seo-card">
+        <h3 class="seo-title t" data-en="Where does your donation go?">أين تذهب تبرعاتك؟ 💡</h3>
+        <p class="seo-text t" data-en="ToolBox Pro Max is a labor of love, but running it isn't completely free. Your generous support helps us cover:">موقع ToolBox Pro Max هو مشروع نابع من الشغف، ولكن تشغيله ليس مجانياً بالكامل. دعمك السخي يساعدنا في تغطية:</p>
+        <div class="faq-accordion" style="margin-bottom:1.5rem">
+          <div class="faq-item">
+            <div class="faq-question" style="cursor:default"><span class="t" data-en="🖥️ Servers & Hosting">🖥️ الخوادم والاستضافة</span></div>
+            <div class="faq-answer-inner t" data-en="Keeping ToolBox Pro Max online, fast, and stable 24/7.">الحفاظ على الموقع متاحاً وسريعاً ومستقراً على مدار الساعة.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" style="cursor:default"><span class="t" data-en="🛠️ New Tools Development">🛠️ تطوير أدوات جديدة</span></div>
+            <div class="faq-answer-inner t" data-en="Researching and building more advanced free tools for everyone.">رحلة البحث وبناء أدوات مجانية أكثر تقدماً لخدمة الجميع.</div>
+          </div>
+        </div>
+        
+        <div class="don-note t" data-en="🙏 Every donation — big or small — is deeply appreciated. Thank you!" style="margin-bottom:2rem">🙏 كل تبرع — سواء كان كبيراً أم صغيراً — هو محل تقدير عميق. شكراً لك!</div>
+
+        <h3 class="seo-title t" data-en="Frequently Asked Questions (Donations)" style="font-size:1.15rem">الأسئلة الشائعة (الدعم والتبرع) 💬</h3>
+        <div class="faq-accordion">
+          <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question"><span class="t" data-en="Why do you need donations if there are ads?">لماذا تحتاجون للتبرعات إذا كان هناك إعلانات؟</span><div class="faq-icon">+</div></div>
+            <div class="faq-answer"><div class="faq-answer-inner t" data-en="We intentionally use non-intrusive, light ads to keep the website clean and fast. These ads barely cover the basic server costs. Donations give us the freedom to keep the site ad-light and invest time in creating entirely new tools.">نحن نستخدم عمداً إعلانات خفيفة وغير مزعجة للحفاظ على الموقع نظيفاً وسريعاً. هذه الإعلانات بالكاد تغطي التكاليف الأساسية للخوادم. التبرعات تمنحنا الحرية لإبقاء الإعلانات قليلة وتتيح لنا استثمار وقتنا في برمجة أدوات جديدة كلياً.</div></div>
+          </div>
+          <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question"><span class="t" data-en="Are the transactions secure?">هل معاملات التبرع آمنة؟</span><div class="faq-icon">+</div></div>
+            <div class="faq-answer"><div class="faq-answer-inner t" data-en="Yes. We do not process any payments directly on our website. All transactions are securely handled by official third-party platforms like PayPal or your local bank's secure app (e.g., InstaPay). We never see your financial details.">نعم، بكل تأكيد. نحن لا نقوم بمعالجة أي مدفوعات مباشرة على موقعنا. تتم معالجة جميع المعاملات بشكل آمن بواسطة منصات رسمية تابعة لجهات خارجية مثل PayPal أو التطبيق الآمن للبنك المحلي الخاص بك (مثل InstaPay). نحن لا نطلع أبداً على تفاصيلك المالية.</div></div>
+          </div>
+          <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question"><span class="t" data-en="Can I sponsor a specific tool?">هل يمكنني رعاية أداة معينة؟</span><div class="faq-icon">+</div></div>
+            <div class="faq-answer"><div class="faq-answer-inner t" data-en="Yes! If you represent a company and want to sponsor a tool (e.g., adding a 'Sponsored by Your Brand' badge), please reach out to us via the Contact page to discuss details.">نعم! إذا كنت تمثل شركة وترغب في رعاية أداة ما (على سبيل المثال، إضافة شارة 'برعاية علامتك التجارية')، يرجى التواصل معنا عبر صفحة 'اتصل بنا' لمناقشة التفاصيل.</div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
