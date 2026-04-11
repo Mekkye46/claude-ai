@@ -93,254 +93,83 @@
 .slide-prev{left:12px}.slide-next{right:12px}
 @media(max-width:600px){.hero-slide{flex-direction:column !important;padding:1.5rem !important}.slide-right{display:none !important}.slide-title{font-size:1.3rem !important}}
 </style>
-</head><body>
-<nav id="mainNav">
-  <div class="nav-logo" onclick="window.location='/'" style="display:flex;flex-direction:column;align-items:flex-start;cursor:pointer">
-    <span>🛠️ ToolBox Pro Max</span>
-    <span style="font-size:.52rem;font-weight:700;background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px">BETA</span>
-  </div>
-  <div class="nav-primary">
-    <a class="nav-btn active" href="/">Home</a>
-    <a class="nav-btn" href="/about">About</a>
-    <a class="nav-btn" href="/contact">Contact</a>
-    <a class="nav-btn donate-btn" href="/donate">❤️ Donate</a>
-    <button class="nav-btn install-app-btn" id="installAppBtn" onclick="triggerInstall()">⬇️ Download App</button>
+<body>
+  <aside id="sidebar">
+    <div class="side-logo" onclick="window.location='/'">🛠️ ToolBox Pro Max</div>
     
-  </div>
-</nav>
-<div class="nav-sections-bar" id="navSectionsBar">
-  <div class="nav-sections-inner">
-    <a class="sec-btn sec-btn-alltools" href="/tools">🛠️ All Tools</a>
-    <a class="sec-btn" href="/converter">🔄 Converter</a>
-    <a class="sec-btn" href="/radio">📻 Radio</a>
-    <a class="sec-btn" href="/photos">🖼️ Photos</a>
-    <a class="sec-btn" href="/books">📚 Books</a>
-    <a class="sec-btn" href="/cv">💼 CV</a>
-    <a class="sec-btn" href="/games">🎮 Games</a>
-    <a class="sec-btn" href="/islam">🕌 Islamic</a>
-    <a class="sec-btn" href="/maxi" style="background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-color:transparent;font-weight:800">🤖 Maxi AI</a>
-  </div>
-</div>
-<button class="sb-toggle" id="sbToggleBtn" onclick="toggleSidebar()" title="Toggle sidebar">◀</button>
-<div id="appLayout">
-<div id="tbSidebar">
-  <div style="padding:.7rem .7rem .4rem"><div style="position:relative">
-    <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--text3)">🔍</span>
-    <input type="text" placeholder="Search tools..." id="sbSearch" oninput="sbSearchTools()" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:6px 8px 6px 28px;font-size:.75rem;background:var(--bg);color:var(--text);outline:none;font-family:var(--font)">
-  </div></div>
-  <div style="padding:.4rem 0">
-  <a class="sb-item  active" id="sbi-home" href="/"><div class="sb-item-icon">🏠</div>Home</a>
-  <a class="sb-item" id="sbi-converter" href="/converter"><div class="sb-item-icon">🔄</div>Converter</a>
-  <a class="sb-item" id="sbi-radio" href="/radio"><div class="sb-item-icon">📻</div>Radio</a>
-  <a class="sb-item" id="sbi-photos" href="/photos"><div class="sb-item-icon">🖼️</div>Photos</a>
-  <a class="sb-item" id="sbi-books" href="/books"><div class="sb-item-icon">📚</div>Books</a>
-  <a class="sb-item" id="sbi-islam" href="/islam"><div class="sb-item-icon">🕌</div>Islamic</a>
-  <a class="sb-item" id="sbi-games" href="/games"><div class="sb-item-icon">🎮</div>Games</a>
-  <a class="sb-item" id="sbi-cvbuilder" href="/cv"><div class="sb-item-icon">💼</div>CV Builder</a>
-  <a class="sb-item" id="sbi-maxi" href="/maxi" style="background:linear-gradient(135deg,rgba(66,133,244,.12),rgba(52,168,83,.12));color:#4285f4"><div class="sb-item-icon" style="background:linear-gradient(135deg,#4285f4,#34a853);color:#fff">🤖</div>Maxi AI</a>
-  </div>
-  <div class="sb-divider"></div>
-  <div class="sb-section-lbl">ALL TOOLS</div>
-  <div id="sbToolsList"></div>
-</div>
-<div id="appContent"><div class="page active" id="page-home">
-  <div class="home-wrap">
+    <nav class="side-nav">
+      <a href="/" class="side-item active">🏠 Home Center</a>
+      <a href="/converter" class="side-item">🔄 Converter Lab</a>
+      <a href="/radio" class="side-item">📻 Global Radio</a>
+      <a href="/photos" class="side-item">🖼️ Photo Studio</a>
+      <a href="/books" class="side-item">📚 Digital Library</a>
+      <a href="/islam" class="side-item">🕌 Islamic Hub</a>
+      <a href="/games" class="side-item">🎮 Browser Games</a>
+      <a href="/cv" class="side-item">💼 CV Builder</a>
+      <a href="/maxi" class="side-item" style="background: rgba(0, 128, 255, 0.08); color: var(--brand-blue); font-weight: 800; margin-top: 1rem;">🤖 Maxi AI Assistant</a>
+    </nav>
 
-    <!-- ① HERO SLIDESHOW -->
-    <div class="hero-slideshow" id="heroSlideshow">
+    <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border);">
+      <a href="/donate" class="side-item" style="color: var(--brand-blue)">❤️ Support Us</a>
+      <a href="/about" class="side-item">ℹ️ About System</a>
+      <a href="/contact" class="side-item">📧 Contact Us</a>
+    </div>
+  </aside>
 
-      <!-- Slide 1: Maxi AI -->
-      <div class="hero-slide slide-maxi active" onclick="showSection('maxi')">
-        <div class="slide-left">
-          <div class="slide-badge">✨ New · AI Assistant</div>
-          <div class="slide-title">Meet Maxi — Your AI<br>built into ToolBox</div>
-          <div class="slide-sub">Chat, ask, code, create — Maxi remembers your conversations and keeps them 100% private on your device.</div>
-          <button class="slide-cta" onclick="event.stopPropagation();showSection('maxi')">🤖 Chat with Maxi →</button>
-          <div class="slide-note">🔒 Stored only on your device · Never on our servers · Free forever</div>
+  <main id="mainContent">
+    <div class="page active" id="page-home">
+      <section class="apple-hero">
+        <span class="badge" style="display: inline-block; background: var(--accent-light); color: var(--brand-blue); padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; margin-bottom: 1.5rem;">V2.0 PRO MAX</span>
+        <h1>Clean. Powerful. <br><span>Fully Yours.</span></h1>
+        <p class="hero-sub">Experience the most advanced utility suite, refined with Apple's signature precision and professional performance.</p>
+        
+        <div class="apple-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search for tools like 'PDF to Word' or 'QR Code'..." id="homeSearch" oninput="sbSearchTools()">
         </div>
-        <div class="slide-right">
-          <div class="maxi-bot">🤖</div>
-          <div style="color:rgba(255,255,255,.8);font-size:.72rem;font-weight:700;margin-top:.4rem">I'm Maxi!</div>
-          <div class="maxi-chat-bubble">How can I help you today?</div>
-        </div>
-      </div>
+      </section>
 
-      <!-- Slide 2: Radio -->
-      <div class="hero-slide slide-radio" onclick="showSection('radio')">
-        <div class="slide-left">
-          <div class="slide-badge">🎵 Live Streaming</div>
-          <div class="slide-title">Global Radio<br>30+ Countries Live</div>
-          <div class="slide-sub">Listen to live radio stations from around the world. News, music, culture — all free, no signup needed.</div>
-          <button class="slide-cta" onclick="event.stopPropagation();showSection('radio')">📻 Listen Now →</button>
-          <div class="slide-note">🌍 Worldwide · Free · No Signup</div>
-        </div>
-        <div class="slide-right">
-          <div class="flags-grid">
-            <span class="flag-item">🇺🇸</span><span class="flag-item">🇬🇧</span><span class="flag-item">🇫🇷</span>
-            <span class="flag-item">🇩🇪</span><span class="flag-item">🇪🇬</span><span class="flag-item">🇯🇵</span>
-            <span class="flag-item">🇧🇷</span><span class="flag-item">🇮🇳</span><span class="flag-item">🇦🇺</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 3: Photos -->
-      <div class="hero-slide slide-photos" onclick="showSection('photos')">
-        <div class="slide-left">
-          <div class="slide-badge">📸 HD Quality</div>
-          <div class="slide-title">Photo Library<br>Millions of Images</div>
-          <div class="slide-sub">Browse and download high-quality HD photos powered by Pixabay. Free for personal and commercial use.</div>
-          <button class="slide-cta" onclick="event.stopPropagation();showSection('photos')">🖼️ Browse Photos →</button>
-          <div class="slide-note">✅ Free to use · HD Quality · No Attribution</div>
-        </div>
-        <div class="slide-right">
-          <div class="photo-grid-vis">
-            <div class="pg-item" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)">🌿</div>
-            <div class="pg-item" style="background:linear-gradient(135deg,#f6d365,#fda085)">🌅</div>
-            <div class="pg-item" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">🌸</div>
-            <div class="pg-item" style="background:linear-gradient(135deg,#89f7fe,#66a6ff)">🌊</div>
-            <div class="pg-item" style="background:linear-gradient(135deg,#fddb92,#d1fdff)">🏙️</div>
-            <div class="pg-item" style="background:linear-gradient(135deg,#96fbc4,#f9f586)">🦋</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 4: Books -->
-      <div class="hero-slide slide-books" onclick="showSection('books')">
-        <div class="slide-left">
-          <div class="slide-badge">📖 Digital Library</div>
-          <div class="slide-title">Millions of Books<br>Free to Read</div>
-          <div class="slide-sub">Explore a vast digital library with millions of free books. Fiction, science, history, and more — all at your fingertips.</div>
-          <button class="slide-cta" onclick="event.stopPropagation();showSection('books')">📚 Explore Books →</button>
-          <div class="slide-note">📖 Millions of titles · Free Access · Open Library</div>
-        </div>
-        <div class="slide-right">
-          <div class="books-visual">
-            <div class="book-shelf">
-              <div class="book-spine" style="background:linear-gradient(180deg,#ff6b6b,#ee5a24);width:28px">N</div>
-              <div class="book-spine" style="background:linear-gradient(180deg,#feca57,#ff9f43);width:22px">F</div>
-              <div class="book-spine" style="background:linear-gradient(180deg,#48dbfb,#0abde3);width:32px">S</div>
-              <div class="book-spine" style="background:linear-gradient(180deg,#ff9ff3,#f368e0);width:25px">H</div>
-              <div class="book-spine" style="background:linear-gradient(180deg,#54a0ff,#2e86de);width:20px">T</div>
-              <div class="book-spine" style="background:linear-gradient(180deg,#5f27cd,#341f97);width:30px">P</div>
-              <div class="book-spine" style="background:linear-gradient(180deg,#00d2d3,#01aaa4);width:24px">M</div>
-            </div>
-            <div class="book-shadow"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 5: Tools -->
-      <div class="hero-slide slide-tools" onclick="showSection('tools')">
-        <div class="slide-left">
-          <div class="slide-badge">⚡ 30+ Free Tools</div>
-          <div class="slide-title">All Tools<br>Free &amp; No Signup</div>
-          <div class="slide-sub">PDF converter, QR generator, image tools, password generator, and many more — all free, instant, and private.</div>
-          <button class="slide-cta" onclick="event.stopPropagation();showSection('tools')">🛠️ Explore Tools →</button>
-          <div class="slide-note">⚡ Instant · Free · Private · No Account Needed</div>
-        </div>
-        <div class="slide-right">
-          <div class="tool-icons-grid">
-            <div class="ti-item">📄</div><div class="ti-item">🔗</div><div class="ti-item">🔒</div>
-            <div class="ti-item">🖼️</div><div class="ti-item">📊</div><div class="ti-item">🌐</div>
-            <div class="ti-item">📝</div><div class="ti-item">🎨</div><div class="ti-item">⬇️</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 6: Games -->
-      <div class="hero-slide slide-games" onclick="showSection('games')">
-        <div class="slide-left">
-          <div class="slide-badge">🎮 Browser Games</div>
-          <div class="slide-title">Play Free Games<br>No Download Needed</div>
-          <div class="slide-sub">Enjoy fun browser games on mobile and desktop — action, puzzle, arcade and more. All free, instant play.</div>
-          <button class="slide-cta" onclick="event.stopPropagation();showSection('games')">🕹️ Play Now →</button>
-          <div class="slide-note">🎮 Mobile &amp; Desktop · Free · No Install</div>
-        </div>
-        <div class="slide-right">
-          <div class="tool-icons-grid">
-            <div class="ti-item">🏎️</div><div class="ti-item">⚽</div><div class="ti-item">🧩</div>
-            <div class="ti-item">🎯</div><div class="ti-item">👾</div><div class="ti-item">🏆</div>
-            <div class="ti-item">🃏</div><div class="ti-item">🎲</div><div class="ti-item">🚀</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Arrows -->
-      <button class="slide-arrow slide-prev" onclick="event.stopPropagation();hssPrev()">&#8249;</button>
-      <button class="slide-arrow slide-next" onclick="event.stopPropagation();hssNext()">&#8250;</button>
-
-      <!-- Dots -->
-      <div class="slideshow-dots">
-        <button class="dot active" onclick="event.stopPropagation();hssGoto(0)"></button>
-        <button class="dot" onclick="event.stopPropagation();hssGoto(1)"></button>
-        <button class="dot" onclick="event.stopPropagation();hssGoto(2)"></button>
-        <button class="dot" onclick="event.stopPropagation();hssGoto(3)"></button>
-        <button class="dot" onclick="event.stopPropagation();hssGoto(4)"></button>
-        <button class="dot" onclick="event.stopPropagation();hssGoto(5)"></button>
+      <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 2rem; letter-spacing: -0.5px;">Featured Power Tools</h2>
+      
+      <div class="apple-grid">
+        <a href="/converter" class="apple-card">
+          <div class="apple-card-icon">🔄</div>
+          <h3>Converter Lab</h3>
+          <p>Process PDFs and documents with studio-grade precision on any device.</p>
+        </a>
+        <a href="/maxi" class="apple-card">
+          <div class="apple-card-icon">🤖</div>
+          <h3>Maxi AI Assistant</h3>
+          <p>The companion you trust, now faster and more intuitive within the new interface.</p>
+        </a>
+        <a href="/photos" class="apple-card">
+          <div class="apple-card-icon">🖼️</div>
+          <h3>Image Optimizer</h3>
+          <p>Professional compression and color analysis without quality loss.</p>
+        </a>
+        <a href="/radio" class="apple-card">
+          <div class="apple-card-icon">📻</div>
+          <h3>Global Radio</h3>
+          <p>Listen to 30,000+ live stations from around the world in high-fidelity.</p>
+        </a>
+        <a href="/cv" class="apple-card">
+          <div class="apple-card-icon">💼</div>
+          <h3>CV Studio</h3>
+          <p>Create board-ready resumes with modern ATS-compliant layouts.</p>
+        </a>
+        <a href="/islam" class="apple-card">
+          <div class="apple-card-icon">🕌</div>
+          <h3>Islamic Corner</h3>
+          <p>Prayer times, Quran radio, and Hijri conversion in one place.</p>
+        </a>
       </div>
     </div>
 
-    <!-- ② EXPLORE SECTIONS -->
-    <div class="sections-title">🧭 Explore Sections</div>
-    <div class="sections-grid-new">
-      <div class="sec-card-new" onclick="showSection('tools')" style="--sec-card-color:#4f46e5;--sec-card-bg:#ede9fe">
-        <div class="sec-card-icon">🛠️</div>
-        <div class="sec-card-name">All Tools</div>
-        <div class="sec-card-desc">30+ free tools</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('converter')" style="--sec-card-color:#7c3aed;--sec-card-bg:#ede9fe">
-        <div class="sec-card-icon">🔄</div>
-        <div class="sec-card-name">Converter</div>
-        <div class="sec-card-desc">200+ formats</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('radio')" style="--sec-card-color:#ec4899;--sec-card-bg:#fce7f3">
-        <div class="sec-card-icon">📻</div>
-        <div class="sec-card-name">Global Radio</div>
-        <div class="sec-card-desc">30+ countries live</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('photos')" style="--sec-card-color:#0891b2;--sec-card-bg:#cffafe">
-        <div class="sec-card-icon">🖼️</div>
-        <div class="sec-card-name">Photo Library</div>
-        <div class="sec-card-desc">Pixabay HD</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('books')" style="--sec-card-color:#2563eb;--sec-card-bg:#dbeafe">
-        <div class="sec-card-icon">📚</div>
-        <div class="sec-card-name">Digital Library</div>
-        <div class="sec-card-desc">Millions of books</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('cvbuilder')" style="--sec-card-color:#059669;--sec-card-bg:#d1fae5">
-        <div class="sec-card-icon">💼</div>
-        <div class="sec-card-name">CV Builder</div>
-        <div class="sec-card-desc">ATS-friendly</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('games')" style="--sec-card-color:#f59e0b;--sec-card-bg:#fef3c7">
-        <div class="sec-card-icon">🎮</div>
-        <div class="sec-card-name">Games</div>
-        <div class="sec-card-desc">browser Mobile &amp; Desktop&nbsp; games</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('islam')" style="--sec-card-color:#065f46;--sec-card-bg:#d1fae5">
-        <div class="sec-card-icon">🕌</div>
-        <div class="sec-card-name">Islamic Corner</div>
-        <div class="sec-card-desc">Prayer & Quran</div>
-      </div>
-      <div class="sec-card-new" onclick="showSection('maxi')" style="--sec-card-color:#4285f4;--sec-card-bg:#e8f0fe;background:linear-gradient(135deg,rgba(66,133,244,.08),rgba(52,168,83,.08))">
-        <div class="sec-card-icon" style="background:linear-gradient(135deg,#4285f4,#34a853);color:#fff">🤖</div>
-        <div class="sec-card-name" style="background:linear-gradient(135deg,#4285f4,#34a853);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Maxi AI</div>
-        <div class="sec-card-desc">Your AI assistant</div>
-      </div>
+    <!-- Container for AJAX tool loading -->
+    <div class="page" id="page-tool">
+      <div class="tool-page" id="toolPageInner"></div>
     </div>
-
-
-  </div>
-</div><!-- /page-home -->
-  <!-- TOOL PAGE -->
-  <div class="page" id="page-tool">
-    <div class="tool-page" id="toolPageInner"></div>
-  </div>
-
-  <!-- ABOUT -->
-
-</div></div><!-- /appLayout -->
+  </main>
 <!-- ===== GLOBAL RADIO BAR ===== -->
 <div id="radioBar">
   <div class="rb-cover">
@@ -375,7 +204,16 @@
   <div class="ft-links"></div>
   <div style="color:var(--text3);font-size:.68rem;margin-top:.3rem">© 2026 ToolBox Pro Max — Free online tools for everyone</div>
 </footer>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <nav id="mobileNav">
+    <a href="/" class="mob-item active"><i>🏠</i><span>Home</span></a>
+    <a href="/converter" class="mob-item"><i>🔄</i><span>Convert</span></a>
+    <a href="/radio" class="mob-item"><i>📻</i><span>Radio</span></a>
+    <a href="/maxi" class="mob-item"><i>🤖</i><span>AI</span></a>
+    <a href="/tools" class="mob-item"><i>🛠️</i><span>Tools</span></a>
+  </nav>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

@@ -39,56 +39,32 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/styles.css">
 </head><body>
-<nav id="mainNav">
-  <div class="nav-logo" onclick="window.location='/'" style="display:flex;flex-direction:column;align-items:flex-start;cursor:pointer">
-    <span>🛠️ ToolBox Pro Max</span>
-    <span style="font-size:.52rem;font-weight:700;background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px">BETA</span>
-  </div>
-  <div class="nav-primary">
-    <a class="nav-btn active" href="/">Home</a>
-    <a class="nav-btn" href="/about">About</a>
-    <a class="nav-btn" href="/contact">Contact</a>
-    <a class="nav-btn donate-btn" href="/donate">❤️ Donate</a>
-    <button class="nav-btn install-app-btn" id="installAppBtn" onclick="triggerInstall()">⬇️ Download App</button>
+<body>
+  <aside id="sidebar">
+    <div class="side-logo" onclick="window.location='/'">🛠️ ToolBox Pro Max</div>
     
-  </div>
-</nav>
-<div class="nav-sections-bar" id="navSectionsBar">
-  <div class="nav-sections-inner">
-    <a class="sec-btn sec-btn-alltools" href="/tools">🛠️ All Tools</a>
-    <a class="sec-btn" href="/converter">🔄 Converter</a>
-    <a class="sec-btn" href="/radio">📻 Radio</a>
-    <a class="sec-btn" href="/photos">🖼️ Photos</a>
-    <a class="sec-btn" href="/books">📚 Books</a>
-    <a class="sec-btn" href="/cv">💼 CV</a>
-    <a class="sec-btn" href="/games">🎮 Games</a>
-    <a class="sec-btn" href="/islam">🕌 Islamic</a>
-    <a class="sec-btn" href="/maxi" style="background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-color:transparent;font-weight:800">🤖 Maxi AI</a>
-  </div>
-</div>
-<button class="sb-toggle" id="sbToggleBtn" onclick="toggleSidebar()" title="Toggle sidebar">◀</button>
-<div id="appLayout">
-<div id="tbSidebar">
-  <div style="padding:.7rem .7rem .4rem"><div style="position:relative">
-    <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--text3)">🔍</span>
-    <input type="text" placeholder="Search tools..." id="sbSearch" oninput="sbSearchTools()" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:6px 8px 6px 28px;font-size:.75rem;background:var(--bg);color:var(--text);outline:none;font-family:var(--font)">
-  </div></div>
-  <div style="padding:.4rem 0">
-  <a class="sb-item  active" id="sbi-home" href="/"><div class="sb-item-icon">🏠</div>Home</a>
-  <a class="sb-item" id="sbi-converter" href="/converter"><div class="sb-item-icon">🔄</div>Converter</a>
-  <a class="sb-item" id="sbi-radio" href="/radio"><div class="sb-item-icon">📻</div>Radio</a>
-  <a class="sb-item" id="sbi-photos" href="/photos"><div class="sb-item-icon">🖼️</div>Photos</a>
-  <a class="sb-item" id="sbi-books" href="/books"><div class="sb-item-icon">📚</div>Books</a>
-  <a class="sb-item" id="sbi-islam" href="/islam"><div class="sb-item-icon">🕌</div>Islamic</a>
-  <a class="sb-item" id="sbi-games" href="/games"><div class="sb-item-icon">🎮</div>Games</a>
-  <a class="sb-item" id="sbi-cvbuilder" href="/cv"><div class="sb-item-icon">💼</div>CV Builder</a>
-  <a class="sb-item" id="sbi-maxi" href="/maxi" style="background:linear-gradient(135deg,rgba(66,133,244,.12),rgba(52,168,83,.12));color:#4285f4"><div class="sb-item-icon" style="background:linear-gradient(135deg,#4285f4,#34a853);color:#fff">🤖</div>Maxi AI</a>
-  </div>
-  <div class="sb-divider"></div>
-  <div class="sb-section-lbl">ALL TOOLS</div>
-  <div id="sbToolsList"></div>
-</div>
-<div id="appContent"><div class="page active" id="page-privacy">
+    <nav class="side-nav">
+      <a href="/" class="side-item">🏠 Home Center</a>
+      <a href="/converter" class="side-item">🔄 Converter Lab</a>
+      <a href="/radio" class="side-item">📻 Global Radio</a>
+      <a href="/photos" class="side-item">🖼️ Photo Studio</a>
+      <a href="/books" class="side-item">📚 Digital Library</a>
+      <a href="/islam" class="side-item">🕌 Islamic Hub</a>
+      <a href="/games" class="side-item">🎮 Browser Games</a>
+      <a href="/cv" class="side-item">💼 CV Builder</a>
+      <a href="/maxi" class="side-item">🤖 Maxi AI Assistant</a>
+    </nav>
+
+    <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border);">
+      <a href="/donate" class="side-item">❤️ Support Us</a>
+      <a href="/about" class="side-item">ℹ️ About System</a>
+      <a href="/contact" class="side-item">📧 Contact Us</a>
+    </div>
+  </aside>
+
+  <main id="mainContent" style="padding: 0; max-width: none; background: #fff;">
+    <div class="page active" id="page-privacy">
+
   <div class="static-page">
     <!-- Privacy Policy / SEO Section -->
     <div class="seo-section" style="margin-top:0">
@@ -219,4 +195,11 @@
   };
 })();
 </script>
-</body></html>
+  <nav id="mobileNav">
+    <a href="/" class="mob-item"><i>🏠</i><span>Home</span></a>
+    <a href="/converter" class="mob-item"><i>🔄</i><span>Convert</span></a>
+    <a href="/radio" class="mob-item"><i>📻</i><span>Radio</span></a>
+    <a href="/maxi" class="mob-item"><i>🤖</i><span>AI</span></a>
+    <a href="/tools" class="mob-item"><i>🛠️</i><span>Tools</span></a>
+  </nav>
+</body></html>
