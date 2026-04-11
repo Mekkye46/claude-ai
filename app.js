@@ -108,11 +108,19 @@ function renderSBTools(){
   if(!list||typeof TOOLS==='undefined') return;
   list.innerHTML=TOOLS.map(function(t){
     var name=t.name&&t.name.en?t.name.en:(typeof t.name==='string'?t.name:'Tool');
-    return '<a class="sb-item" href="#" onclick="event.preventDefault();openTool(\''+t.id+'\')">'
+    var slug='';
+    if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[t.id]) slug='/tools/'+TOOL_SLUGS[t.id];
+    var _href=slug?slug:'/tools#'+t.id;
+    var _onclick=slug?'':' onclick="event.preventDefault();openTool(\''+t.id+'\')"';
+    return '<a class="sb-item" href="'+_href+'"'+_onclick+'>'
       +'<div class="sb-item-icon">'+t.icon+'</div><span>'+name+'</span></a>';
   }).join('');
 }
 function openTool(id){
+  if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[id]) {
+    window.location.href = '/tools/' + TOOL_SLUGS[id];
+    return;
+  }
   if(document.getElementById('toolPageInner')){
     if(typeof openToolPage==='function') openToolPage(id);
     showPage('tool');
@@ -4690,9 +4698,14 @@ renderSBTools = function() {
   var list = document.getElementById('sbToolsList');
   if (!list || typeof TOOLS === 'undefined') return;
   list.innerHTML = TOOLS.map(function(t) {
-    return '<a class="sb-item" href="#" onclick="event.preventDefault();openTool(\'' + t.id + '\')">'
+    var name=t.name&&t.name.en?t.name.en:(typeof t.name==='string'?t.name:'Tool');
+    var slug='';
+    if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[t.id]) slug='/tools/'+TOOL_SLUGS[t.id];
+    var _href=slug?slug:'/tools#'+t.id;
+    var _onclick=slug?'':' onclick="event.preventDefault();openTool(\''+t.id+'\')"';
+    return '<a class="sb-item" href="'+_href+'"'+_onclick+'>'
       + '<div class="sb-item-icon">' + t.icon + '</div>'
-      + '<span>' + (t.name && t.name.en ? t.name.en : t.name) + '</span></a>';
+      + '<span>' + name + '</span></a>';
   }).join('');
 };
 
