@@ -83,6 +83,7 @@ body {
 /* ===== NEW APP LAYOUT (Apple Style) ===== */
 #sidebar {
   width: 270px;
+  min-width: 270px;
   background: var(--surface);
   backdrop-filter: var(--sidebar-blur);
   -webkit-backdrop-filter: var(--sidebar-blur);
@@ -95,14 +96,27 @@ body {
   flex-direction: column;
   z-index: 100;
   transition: transform 0.3s ease;
+  flex-shrink: 0;
 }
 
+/* mainContent must be flex column so footer stays at bottom */
 #mainContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* The scrollable inner wrapper inside main */
+#mainContent > .page,
+#mainContent > #page-home {
   flex: 1;
   padding: 4rem 5rem;
   max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
-  position: relative;
+  box-sizing: border-box;
 }
 
 /* Sidebar Logo */

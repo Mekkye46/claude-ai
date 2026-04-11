@@ -4091,26 +4091,36 @@ function homeFilterCat(cat, btn){
 }
 
 function renderHomeTools(){
-  var q = ((document.getElementById('homeToolSearch')||{}).value||'').toLowerCase();
+  var q = ((document.getElementById('homeToolSearch')||{}).value||'').toLowerCase().trim();
   var list = TOOLS;
   if(homeCurCat !== 'all') list = list.filter(function(t){return t.cat === homeCurCat;});
   if(q) list = list.filter(function(t){
-    return t.name[lang].toLowerCase().includes(q) || t.tags[lang].join(' ').toLowerCase().includes(q);
+    var name = t.name && t.name.en ? t.name.en.toLowerCase() : '';
+    var desc = t.desc && t.desc.en ? t.desc.en.toLowerCase() : '';
+    var tags = t.tags && t.tags.en ? t.tags.en.join(' ').toLowerCase() : '';
+    return name.includes(q) || desc.includes(q) || tags.includes(q);
   });
   var cnt = document.getElementById('homeToolCount');
-  if(cnt) cnt.textContent = list.length + ' tools';
+  if(cnt) cnt.textContent = list.length + (list.length === 1 ? ' tool' : ' tools');
   var grid = document.getElementById('homeToolsGrid');
   if(!grid) return;
   if(!list.length){
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">No tools found.</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3)"><div style="font-size:3rem;margin-bottom:1rem">🔍</div><div style="font-weight:700">No tools found</div><div style="font-size:0.85rem;opacity:0.7">Try a different search term</div></div>';
     return;
   }
+  // Build URL - always use the slug-based page if available
+  var isLocal = window.location.protocol === 'file:';
   grid.innerHTML = list.map(function(t){
-    return '<a href="/tools#'+t.id+'" class="apple-card" onclick="event.preventDefault(); openTool(\''+t.id+'\')">'
-      +'<div class="apple-card-icon" style="color: '+(t.color||'var(--brand-blue)')+'; background: var(--accent-light);">' + t.icon + '</div>'
-      +'<h3 style="margin-bottom: 0px; font-weight: 700; font-size: 1.05rem;">' + t.name[lang] + '</h3>'
-      +'<p style="font-size: 0.85rem; color: var(--text3); margin: 0; line-height: 1.5;">' + t.desc[lang] + '</p>'
-      +'</a>';
+    var slug = (typeof TOOL_SLUGS !== 'undefined' && TOOL_SLUGS[t.id]) ? TOOL_SLUGS[t.id] : null;
+    var href = slug ? (isLocal ? 'tools/' + slug + '.html' : '/tools/' + slug) : ('#' + t.id);
+    var iconBg = t.color ? t.color : 'var(--accent-light)';
+    return '<a href="' + href + '" class="apple-card" style="text-decoration:none;">'
+      + '<div class="apple-card-icon" style="background:' + iconBg + '; font-style:normal; font-weight:700;">' + t.icon + '</div>'
+      + '<div>'
+      + '<h3 style="margin:0 0 6px; font-weight:700; font-size:1rem; color:var(--text);">' + (t.name && t.name.en ? t.name.en : t.name) + '</h3>'
+      + '<p style="font-size:0.8rem; color:var(--text3); margin:0; line-height:1.5; display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + (t.desc && t.desc.en ? t.desc.en : '') + '</p>'
+      + '</div>'
+      + '</a>';
   }).join('');
 }
 
@@ -4154,25 +4164,35 @@ function rbRestoreFromStorage(){
     if(!_rbBar||!_rbName) return;
     _rbName.textContent=_rbs.name;
     var _rbLive=document.getElementById('rbLive');
-    if(_rbLive) _rbLive.textContent='Live'+(_rbs.country?' • '+_rbs.country:'');
+    if(_rbLive) _rbLive.textContent='Live'+(_rbs.country?' \u2022 '+_rbs.country:'');
     var _rbVol=document.getElementById('rbVol');
     if(_rbVol) _rbVol.value=_rbs.vol||0.8;
     var _rbBtn=document.getElementById('rbPlayPauseBtn');
     rbUpdateHeart();
-    if(_rbs.playing){
+    
+    // MOBILE FIX: On radio page, don't auto-play (radio page has its own player)
+    // Only show bar in paused state so user can click to resume
+    var isRadioPage = window.location.pathname.indexOf('/radio') > -1 || 
+                      window.location.href.indexOf('radio.html') > -1;
+    
+    if(_rbs.playing && !isRadioPage){
+      // Check if audio is already playing (singleton check)
       var _a=rbGetAudio();
-      _a.src=sanitizeStreamUrl(_rbs.url);
-      _a.volume=parseFloat(_rbs.vol||0.8);
-      _a.play().catch(function(){});
+      if(!_a.src || _a.paused){
+        _a.src=sanitizeStreamUrl(_rbs.url);
+        _a.volume=parseFloat(_rbs.vol||0.8);
+        _a.play().catch(function(){});
+      }
       _rbBar.classList.add('visible');
       _rbBar.classList.remove('paused');
       document.body.classList.add('radio-playing');
-      if(_rbBtn){_rbBtn.textContent='⏸';_rbBtn.title='Pause';}
+      if(_rbBtn){_rbBtn.textContent='\u23f8';_rbBtn.title='Pause';}
     } else {
+      // Show bar as paused (let user manually tap play)
       _rbBar.classList.add('visible');
       _rbBar.classList.add('paused');
       document.body.classList.add('radio-playing');
-      if(_rbBtn){_rbBtn.textContent='▶';_rbBtn.title='Play';}
+      if(_rbBtn){_rbBtn.textContent='\u25b6';_rbBtn.title='Play';}
     }
   }catch(e){console.error('Radio restore error:',e);}
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P27E4LK5FT"></script>
@@ -41,6 +41,29 @@
 </style>
 </head>
 <body>
+
+<aside id="sidebar">
+  <div class="side-logo" onclick="window.location='/'">ðŸ› ï¸ ToolBox Pro Max</div>
+  <nav class="side-nav">
+    <a href="/" class="side-item">ðŸ  Home Center</a>
+    <a href="/converter" class="side-item">ðŸ”„ Converter Lab</a>
+    <a href="/radio" class="side-item">ðŸ“» Global Radio</a>
+    <a href="/photos" class="side-item">ðŸ–¼ï¸ Photo Studio</a>
+    <a href="/books" class="side-item">ðŸ“š Digital Library</a>
+    <a href="/islam" class="side-item">ðŸ•Œ Islamic Hub</a>
+    <a href="/games" class="side-item">ðŸŽ® Browser Games</a>
+    <a href="/cv" class="side-item">ðŸ’¼ CV Builder</a>
+    <a href="/maxi" class="side-item">ðŸ¤– Maxi AI Assistant</a>
+    <a href="/tools" class="side-item active">ðŸ› ï¸ All Tools</a>
+  </nav>
+  <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border);">
+    <a href="/donate" class="side-item" style="color: var(--brand-blue)">â¤ï¸ Support Us</a>
+    <a href="/about" class="side-item">â„¹ï¸ About System</a>
+    <a href="/contact" class="side-item">ðŸ“§ Contact Us</a>
+  </div>
+</aside>
+
+<main id="mainContent">
 <nav id="mainNav">
   <div class="nav-logo" onclick="window.location='/'" style="display:flex;flex-direction:column;align-items:flex-start;cursor:pointer">
     <span>🛠️ ToolBox Pro Max</span>
@@ -107,4 +130,30 @@
     if(c && typeof buildUI==='function') c.innerHTML=buildUI('wifiqr');
   });
 </script>
+
+<!-- Global Radio Bar -->
+<div id="radioBar">
+  <div class="rb-cover">
+    &#x1F4FB;
+    <div class="rb-eq"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="rb-info">
+    <div class="rb-name" id="rbName">Select a station</div>
+    <div class="rb-live">
+      <div class="rb-dot"></div>
+      <span class="rb-live-txt" id="rbLive">Live</span>
+      <span class="rb-paused-txt">Paused</span>
+    </div>
+  </div>
+  <button class="rb-btn rb-play-btn" id="rbPlayPauseBtn" onclick="rbTogglePause()" title="Pause">&#x23F8;</button>
+  <button class="rb-btn rb-close-btn" onclick="rbCloseBar()" title="Close">&#x2715;</button>
+</div>
+
+<nav id="mobileNav">
+  <a href="/" class="mob-item"><i>&#x1F3E0;</i><span>Home</span></a>
+  <a href="/converter" class="mob-item"><i>&#x1F504;</i><span>Convert</span></a>
+  <a href="/radio" class="mob-item"><i>&#x1F4FB;</i><span>Radio</span></a>
+  <a href="/maxi" class="mob-item"><i>&#x1F916;</i><span>AI</span></a>
+  <a href="/tools" class="mob-item active"><i>&#x1F6E0;&#xFE0F;</i><span>Tools</span></a>
+</nav>
 </body></html>

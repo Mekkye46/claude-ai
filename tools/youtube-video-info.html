@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P27E4LK5FT"></script>
@@ -24,6 +24,29 @@
 <style>.sp-wrap{max-width:820px;margin:0 auto;padding:1.5rem 1rem 3rem;width:100%}.sp-bc{font-size:.75rem;color:var(--text3);display:flex;align-items:center;gap:.35rem;margin-bottom:1rem;flex-wrap:wrap}.sp-bc a{color:var(--accent);text-decoration:none}.sp-bc a:hover{text-decoration:underline}.sp-hero{background:linear-gradient(135deg,#dc2626,#991b1b);border-radius:16px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;color:#fff;display:flex;align-items:center;gap:1rem}.sp-hero-icon{font-size:2.5rem;line-height:1;flex-shrink:0}.sp-hero h1{font-size:1.3rem;font-weight:800;margin:0 0 .25rem}.sp-hero p{font-size:.85rem;opacity:.9;margin:0}.sp-tool-box{background:var(--card);border-radius:16px;border:1.5px solid var(--border);padding:1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}.sp-seo{background:var(--card);border-radius:16px;border:1.5px solid var(--border);padding:1.5rem}.sp-seo h2{font-size:1rem;font-weight:700;margin:0 0 .5rem;color:var(--text)}.sp-seo h3{font-size:.88rem;font-weight:700;color:var(--text);margin:1rem 0 .3rem}.sp-seo p,.sp-seo li{font-size:.84rem;line-height:1.7;color:var(--text2)}.sp-seo ul{padding-left:1.25rem;margin:.35rem 0}.sp-seo li{margin-bottom:.25rem}.sp-divider{border:none;border-top:1.5px solid var(--border);margin:1.2rem 0}</style>
 </head>
 <body>
+
+<aside id="sidebar">
+  <div class="side-logo" onclick="window.location='/'">ðŸ› ï¸ ToolBox Pro Max</div>
+  <nav class="side-nav">
+    <a href="/" class="side-item">ðŸ  Home Center</a>
+    <a href="/converter" class="side-item">ðŸ”„ Converter Lab</a>
+    <a href="/radio" class="side-item">ðŸ“» Global Radio</a>
+    <a href="/photos" class="side-item">ðŸ–¼ï¸ Photo Studio</a>
+    <a href="/books" class="side-item">ðŸ“š Digital Library</a>
+    <a href="/islam" class="side-item">ðŸ•Œ Islamic Hub</a>
+    <a href="/games" class="side-item">ðŸŽ® Browser Games</a>
+    <a href="/cv" class="side-item">ðŸ’¼ CV Builder</a>
+    <a href="/maxi" class="side-item">ðŸ¤– Maxi AI Assistant</a>
+    <a href="/tools" class="side-item active">ðŸ› ï¸ All Tools</a>
+  </nav>
+  <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border);">
+    <a href="/donate" class="side-item" style="color: var(--brand-blue)">â¤ï¸ Support Us</a>
+    <a href="/about" class="side-item">â„¹ï¸ About System</a>
+    <a href="/contact" class="side-item">ðŸ“§ Contact Us</a>
+  </div>
+</aside>
+
+<main id="mainContent">
 <nav id="mainNav">
   <div class="nav-logo" onclick="window.location='/'" style="display:flex;flex-direction:column;align-items:flex-start;cursor:pointer"><span>🛠️ ToolBox Pro Max</span><span style="font-size:.52rem;font-weight:700;background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px">BETA</span></div>
   <div class="nav-primary"><a class="nav-btn" href="/">Home</a><a class="nav-btn" href="/about">About</a><a class="nav-btn" href="/contact">Contact</a><a class="nav-btn donate-btn" href="/donate">❤️ Donate</a></div>
@@ -57,4 +80,30 @@
     if(c && typeof buildUI==='function') c.innerHTML=buildUI('ytinfo');
   });
 </script>
+
+<!-- Global Radio Bar -->
+<div id="radioBar">
+  <div class="rb-cover">
+    &#x1F4FB;
+    <div class="rb-eq"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="rb-info">
+    <div class="rb-name" id="rbName">Select a station</div>
+    <div class="rb-live">
+      <div class="rb-dot"></div>
+      <span class="rb-live-txt" id="rbLive">Live</span>
+      <span class="rb-paused-txt">Paused</span>
+    </div>
+  </div>
+  <button class="rb-btn rb-play-btn" id="rbPlayPauseBtn" onclick="rbTogglePause()" title="Pause">&#x23F8;</button>
+  <button class="rb-btn rb-close-btn" onclick="rbCloseBar()" title="Close">&#x2715;</button>
+</div>
+
+<nav id="mobileNav">
+  <a href="/" class="mob-item"><i>&#x1F3E0;</i><span>Home</span></a>
+  <a href="/converter" class="mob-item"><i>&#x1F504;</i><span>Convert</span></a>
+  <a href="/radio" class="mob-item"><i>&#x1F4FB;</i><span>Radio</span></a>
+  <a href="/maxi" class="mob-item"><i>&#x1F916;</i><span>AI</span></a>
+  <a href="/tools" class="mob-item active"><i>&#x1F6E0;&#xFE0F;</i><span>Tools</span></a>
+</nav>
 </body></html>
