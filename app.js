@@ -653,6 +653,7 @@ function downloadInvoice(){
 // ===== HELPERS =====
 function cpR(id,okId){const el=document.getElementById(id);if(!el)return;navigator.clipboard.writeText(el.textContent).catch(()=>{});showOk(okId);}
 function showOk(id){const m=document.getElementById(id);if(m){m.style.display='block';setTimeout(()=>m.style.display='none',2000);}}
+function toggleFAQ(el) { el.classList.toggle('active'); }
 // emailjs.init moved to library onload callback (see head loader script)
 try{if(typeof emailjs!=='undefined')emailjs.init('tbdSQNqaggT6kq8wo');}catch(e){}
 function sendMsg(){
