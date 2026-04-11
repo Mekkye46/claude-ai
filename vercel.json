@@ -53,7 +53,7 @@
     {
       "source": "/(.*\\.html|/|/tools|/converter|/radio|/games|/photos|/books|/cv|/islam|/maxi|/about|/contact|/donate|/privacy|/terms)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
     },
     {
