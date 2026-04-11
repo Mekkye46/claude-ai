@@ -118,14 +118,14 @@
 
   <main id="mainContent">
     <div class="page active" id="page-home">
-      <section class="apple-hero" style="margin-bottom: 2rem; text-align: center;">
-        <span class="badge" style="display: inline-block; background: var(--accent-light); color: var(--brand-blue); padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; margin-bottom: 1.5rem;">V2.0 PRO MAX</span>
-        <h1 style="font-size: 3.5rem; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 0.8rem;">Clean. Powerful. <br><span style="color: var(--brand-blue);">Fully Yours.</span></h1>
-        <p class="hero-sub" style="font-size: 1.15rem; color: var(--text3); max-width: 600px; margin: 0 auto 2rem;">Experience the most advanced utility suite, refined with Apple's signature precision and professional performance.</p>
+      <section class="apple-hero" style="margin-bottom: 2.5rem; text-align: center;">
+        <span class="badge" style="display: inline-block; background: var(--accent-light); color: var(--brand-blue); padding: 4px 14px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: 0.5px;">V2.0 PRO MAX</span>
+        <h1 style="font-size: 3.8rem; font-weight: 800; letter-spacing: -2px; line-height: 1.05; margin-bottom: 1rem;">Clean. Powerful. <br><span style="color: var(--brand-blue);">Fully Yours.</span></h1>
+        <p class="hero-sub" style="font-size: 1.2rem; color: var(--text3); max-width: 650px; margin: 0 auto 2.5rem; line-height: 1.6;">Experience the most advanced utility suite, refined with Apple's signature precision and professional performance.</p>
         
-        <div class="apple-search" style="max-width: 650px; margin: 0 auto; position: relative;">
-          <span class="search-icon" style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🔍</span>
-          <input type="text" placeholder="Search for tools, features, or converters..." id="homeToolSearch" oninput="renderHomeTools()" style="width: 100%; padding: 1.2rem 1.5rem 1.2rem 3.5rem; border-radius: 20px; border: 1px solid var(--border); font-size: 1.1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); font-family: var(--font); outline: none; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+        <div class="apple-search" style="max-width: 700px; margin: 0 auto; position: relative; z-index: 10;">
+          <span class="search-icon" style="position: absolute; left: 1.4rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; pointer-events: none; opacity: 0.6;">🔍</span>
+          <input type="text" placeholder="Search 50+ tools, features, or converters..." id="homeToolSearch" oninput="renderHomeTools()" style="width: 100%; padding: 1.3rem 1.6rem 1.3rem 3.8rem; border-radius: 22px; border: 1px solid var(--border); font-size: 1.15rem; box-shadow: 0 15px 40px rgba(0,0,0,0.06); font-family: var(--font); outline: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);">
         </div>
       </section>
 
@@ -180,12 +180,13 @@
         </div>
       </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; margin-top: 2.5rem;">
-        <h2 style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; margin: 0;">All Power Tools</h2>
-        <span id="homeToolCount" style="font-size: 0.85rem; font-weight: 700; color: var(--text3); background: var(--bg); padding: 4px 10px; border-radius: 20px;">0 tools</span>
+      <!-- Main Tools Area -->
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; margin-top: 3.5rem;">
+        <h2 style="font-size: 1.8rem; font-weight: 800; letter-spacing: -0.8px; margin: 0; color: var(--text);">Professional Toolkit</h2>
+        <span id="homeToolCount" style="font-size: 0.85rem; font-weight: 700; color: var(--brand-blue); background: var(--accent-light); padding: 5px 14px; border-radius: 20px;">0 tools available</span>
       </div>
-      
-      <div id="homeToolCats" style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 1rem; scrollbar-width: none;">
+
+      <div id="homeToolCats" style="display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 1.2rem; margin-bottom: 1.5rem; scrollbar-width: none; -ms-overflow-style: none;">
         <button class="cat-tab active" onclick="homeFilterCat('all', this)">✦ All Tools</button>
         <button class="cat-tab" onclick="homeFilterCat('converter', this)">🔄 Converters</button>
         <button class="cat-tab" onclick="homeFilterCat('pdf', this)">📄 PDF Tools</button>
@@ -193,18 +194,23 @@
         <button class="cat-tab" onclick="homeFilterCat('text', this)">📝 Text & Data</button>
         <button class="cat-tab" onclick="homeFilterCat('dev', this)">💻 Developer</button>
         <button class="cat-tab" onclick="homeFilterCat('islam', this)">🕌 Islamic</button>
+        <button class="cat-tab" onclick="homeFilterCat('fun', this)">🎮 Games</button>
       </div>
 
-      <div class="apple-grid" id="homeToolsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
-        <!-- Tools will be rendered here by app.js -->
-        <div style="text-align: center; grid-column: 1/-1; padding: 2rem; color: var(--text3);">Loading tools...</div>
+      <div class="apple-grid" id="homeToolsGrid">
+        <!-- Tools dynamically injected by app.js -->
       </div>
-    </div>
 
-      <!-- Footer goes INSIDE main content so flex layout doesn't put it side by side -->
-      <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text3);">
-        <div class="ft-logo" style="font-size: 1rem; font-weight: 800; color: var(--brand-blue); margin-bottom: 0.5rem;">🛠️ ToolBox Pro Max</div>
-        <div style="font-size: 0.8rem; opacity: 0.8;">© 2026 ToolBox Pro Max — Free online tools for everyone</div>
+      <!-- FOOTER: Now correctly placed inside main container -->
+      <footer style="margin-top: 6rem; padding: 4rem 0 2rem; border-top: 1px solid var(--border); text-align: center;">
+        <div class="ft-logo" style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(135deg, var(--brand-blue), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🛠️ ToolBox Pro Max</div>
+        <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+          <a href="/about" style="color: var(--text3); text-decoration: none; font-size: 0.85rem; font-weight: 600;">About</a>
+          <a href="/privacy" style="color: var(--text3); text-decoration: none; font-size: 0.85rem; font-weight: 600;">Privacy</a>
+          <a href="/terms" style="color: var(--text3); text-decoration: none; font-size: 0.85rem; font-weight: 600;">Terms</a>
+          <a href="/contact" style="color: var(--text3); text-decoration: none; font-size: 0.85rem; font-weight: 600;">Contact</a>
+        </div>
+        <div style="color: var(--text3); font-size: 0.75rem; font-weight: 500; opacity: 0.7;">© 2026 ToolBox Pro Max — Powered by Mekkye46 AI. All rights reserved.</div>
       </footer>
     </div>
 
