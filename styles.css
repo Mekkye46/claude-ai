@@ -327,8 +327,8 @@ body {
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:.9rem;transition:all .3s}
 .tools-grid.view-small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem}
 .tools-grid.view-list{grid-template-columns:1fr;gap:.4rem}
-.tool-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:1.2rem;transition:all .22s;cursor:pointer;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all 0.4s cubic-bezier(0.165,0.84,0.44,1);cursor:pointer;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:0.3rem;}
+.tool-card:hover{border-color:var(--brand-blue);transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.06);}
 .tools-grid.view-small .tool-card{padding:.8rem;text-align:center}
 .tools-grid.view-small .t-icon-w{margin:0 auto .5rem}
 .tools-grid.view-small .t-desc{display:none}

@@ -4106,14 +4106,11 @@ function renderHomeTools(){
     return;
   }
   grid.innerHTML = list.map(function(t){
-    return '<div class="tool-card-new" onclick="openTool(\''+t.id+'\')">'
-      +'<div class="tcn-icon" style="background:'+t.color+'">'+t.icon+'</div>'
-      +'<div style="flex:1;min-width:0">'
-      +'<div class="tcn-name">'+t.name[lang]+'</div>'
-      +'<div class="tcn-desc">'+t.desc[lang]+'</div>'
-      +'</div>'
-      +'<span class="tcn-arrow">›</span>'
-      +'</div>';
+    return '<a href="/tools#'+t.id+'" class="apple-card" onclick="event.preventDefault(); openTool(\''+t.id+'\')">'
+      +'<div class="apple-card-icon" style="color: '+(t.color||'var(--brand-blue)')+'; background: var(--accent-light);">' + t.icon + '</div>'
+      +'<h3 style="margin-bottom: 0px; font-weight: 700; font-size: 1.05rem;">' + t.name[lang] + '</h3>'
+      +'<p style="font-size: 0.85rem; color: var(--text3); margin: 0; line-height: 1.5;">' + t.desc[lang] + '</p>'
+      +'</a>';
   }).join('');
 }
 
@@ -4499,33 +4496,35 @@ function dlQR(containerId){
   a.click();
 }
 
-// ===== SLIDESHOW =====
-let slideIdx=0,slideTimer=null;
-const SLIDES_COUNT=6;
-function initSlideshow(){
-  const dots=document.getElementById('slideDots');
-  if(!dots)return;
-  dots.innerHTML='';
-  for(let i=0;i<SLIDES_COUNT;i++){
-    const d=document.createElement('button');
-    d.className='s-dot'+(i===0?' active':'');
-    d.setAttribute('aria-label','Slide '+(i+1));
-    d.onclick=()=>goSlide(i);
-    dots.appendChild(d);
-  }
-  startSlideTimer();
+// ===== NEW APPLE SLIDESHOW LOGIC =====
+let hssSlideIdx = 0;
+let hssSlideTimer = null;
+const hssCount = 3;
+
+function hssGoto(n) {
+  hssSlideIdx = ((n % hssCount) + hssCount) % hssCount;
+  
+  const slides = document.querySelectorAll('#heroSlideshow .hero-slide');
+  if(slides.length === 0) return;
+  
+  slides.forEach((s, i) => s.classList.toggle('active', i === hssSlideIdx));
+  
+  const dots = document.querySelectorAll('#slideDots .dot');
+  dots.forEach((d, i) => d.classList.toggle('active', i === hssSlideIdx));
+  
+  clearInterval(hssSlideTimer);
+  hssSlideTimer = setInterval(() => hssGoto(hssSlideIdx + 1), 5000);
 }
-function goSlide(n){
-  slideIdx=((n%SLIDES_COUNT)+SLIDES_COUNT)%SLIDES_COUNT;
-  const t=document.getElementById('slideTrack');
-  if(t)t.style.transform=`translateX(-${slideIdx*100}%)`;
-  document.querySelectorAll('.s-dot').forEach((d,i)=>d.classList.toggle('active',i===slideIdx));
-  clearInterval(slideTimer);
-  startSlideTimer();
-}
-function slidePrev(){goSlide(slideIdx-1);}
-function slideNext(){goSlide(slideIdx+1);}
-function startSlideTimer(){slideTimer=setInterval(()=>goSlide(slideIdx+1),4500);}
+
+function hssPrev() { hssGoto(hssSlideIdx - 1); }
+function hssNext() { hssGoto(hssSlideIdx + 1); }
+
+window.hssGoto = hssGoto;
+window.hssPrev = hssPrev;
+window.hssNext = hssNext;
+
+window.addEventListener('load', () => { setTimeout(() => hssGoto(0), 100); });
+
 // Touch support for slideshow
 (function(){
   let sx=0,sy=0;
@@ -4535,11 +4534,10 @@ function startSlideTimer(){slideTimer=setInterval(()=>goSlide(slideIdx+1),4500);
     const dy=e.changedTouches[0].clientY-sy;
     if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){
       const wrap=document.getElementById('heroSlideshow');
-      if(wrap&&wrap.contains(e.target)){dx>0?slidePrev():slideNext();}
+      if(wrap&&wrap.contains(e.target)){dx>0?hssPrev():hssNext();}
     }
   },{passive:true});
 })();
-window.addEventListener('load',()=>{setTimeout(initSlideshow,200);});
 
 // ===== HIGH SCORES SYSTEM =====
 function getHS(gameId){return parseInt(localStorage.getItem('hs_'+gameId)||'0');}

@@ -118,51 +118,94 @@
 
   <main id="mainContent">
     <div class="page active" id="page-home">
-      <section class="apple-hero">
+      <section class="apple-hero" style="margin-bottom: 2rem; text-align: center;">
         <span class="badge" style="display: inline-block; background: var(--accent-light); color: var(--brand-blue); padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; margin-bottom: 1.5rem;">V2.0 PRO MAX</span>
-        <h1>Clean. Powerful. <br><span>Fully Yours.</span></h1>
-        <p class="hero-sub">Experience the most advanced utility suite, refined with Apple's signature precision and professional performance.</p>
+        <h1 style="font-size: 3.5rem; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 0.8rem;">Clean. Powerful. <br><span style="color: var(--brand-blue);">Fully Yours.</span></h1>
+        <p class="hero-sub" style="font-size: 1.15rem; color: var(--text3); max-width: 600px; margin: 0 auto 2rem;">Experience the most advanced utility suite, refined with Apple's signature precision and professional performance.</p>
         
-        <div class="apple-search">
-          <span class="search-icon">🔍</span>
-          <input type="text" placeholder="Search for tools like 'PDF to Word' or 'QR Code'..." id="homeSearch" oninput="sbSearchTools()">
+        <div class="apple-search" style="max-width: 650px; margin: 0 auto; position: relative;">
+          <span class="search-icon" style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🔍</span>
+          <input type="text" placeholder="Search for tools, features, or converters..." id="homeToolSearch" oninput="renderHomeTools()" style="width: 100%; padding: 1.2rem 1.5rem 1.2rem 3.5rem; border-radius: 20px; border: 1px solid var(--border); font-size: 1.1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); font-family: var(--font); outline: none; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
         </div>
       </section>
 
-      <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 2rem; letter-spacing: -0.5px;">Featured Power Tools</h2>
-      
-      <div class="apple-grid">
-        <a href="/converter" class="apple-card">
-          <div class="apple-card-icon">🔄</div>
-          <h3>Converter Lab</h3>
-          <p>Process PDFs and documents with studio-grade precision on any device.</p>
-        </a>
-        <a href="/maxi" class="apple-card">
-          <div class="apple-card-icon">🤖</div>
-          <h3>Maxi AI Assistant</h3>
-          <p>The companion you trust, now faster and more intuitive within the new interface.</p>
-        </a>
-        <a href="/photos" class="apple-card">
-          <div class="apple-card-icon">🖼️</div>
-          <h3>Image Optimizer</h3>
-          <p>Professional compression and color analysis without quality loss.</p>
-        </a>
-        <a href="/radio" class="apple-card">
-          <div class="apple-card-icon">📻</div>
-          <h3>Global Radio</h3>
-          <p>Listen to 30,000+ live stations from around the world in high-fidelity.</p>
-        </a>
-        <a href="/cv" class="apple-card">
-          <div class="apple-card-icon">💼</div>
-          <h3>CV Studio</h3>
-          <p>Create board-ready resumes with modern ATS-compliant layouts.</p>
-        </a>
-        <a href="/islam" class="apple-card">
-          <div class="apple-card-icon">🕌</div>
-          <h3>Islamic Corner</h3>
-          <p>Prayer times, Quran radio, and Hijri conversion in one place.</p>
-        </a>
+      <!-- Slideshow -->
+      <div id="heroSlideshow" class="hero-slideshow" onclick="window.location.href='/maxi'">
+        <div class="hero-slide slide-maxi active">
+          <div class="slide-left">
+            <div class="slide-badge">✨ NEW IN V2.0</div>
+            <div class="slide-title">Meet Maxi AI</div>
+            <div class="slide-sub">Your intelligent assistant is now faster and deeply integrated. Chat naturally, solve coding problems, or generate content instantly.</div>
+            <button class="slide-cta" onclick="event.stopPropagation();window.location.href='/maxi'">Try Maxi AI →</button>
+          </div>
+          <div class="slide-right">
+            <div class="maxi-bot">🤖</div>
+            <div class="maxi-chat-bubble">Hello! How can I help you today?</div>
+          </div>
+        </div>
+        <div class="hero-slide slide-radio" onclick="window.location.href='/radio'">
+          <div class="slide-left">
+            <div class="slide-badge">📻 LIVE NOW</div>
+            <div class="slide-title">Global Radio Pro</div>
+            <div class="slide-sub">Tune into over 30,000 live stations worldwide. Crystal clear audio, background playback, and favorite saving.</div>
+            <button class="slide-cta" onclick="event.stopPropagation();window.location.href='/radio'">Start Listening →</button>
+          </div>
+          <div class="slide-right">
+            <div class="flags-grid">
+              <div class="flag-item">🇪🇬</div><div class="flag-item">🇺🇸</div><div class="flag-item">🇬🇧</div>
+              <div class="flag-item">🇫🇷</div><div class="flag-item">🇩🇪</div><div class="flag-item">🇯🇵</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-slide slide-photos" onclick="window.location.href='/photos'">
+          <div class="slide-left">
+            <div class="slide-badge">🖼️ STUDIO TOOLS</div>
+            <div class="slide-title">Photo Optimizer</div>
+            <div class="slide-sub">Compress, resize, and convert images locally. Private and lightning-fast studio tools for creators.</div>
+            <button class="slide-cta" onclick="event.stopPropagation();window.location.href='/photos'">Open Studio →</button>
+          </div>
+          <div class="slide-right">
+            <div class="photo-grid-vis">
+              <div class="pg-item">🎨</div><div class="pg-item">✂️</div><div class="pg-item">✨</div>
+            </div>
+          </div>
+        </div>
+        
+        <button class="slide-arrow slide-prev" onclick="event.stopPropagation(); window.hssPrev()">❮</button>
+        <button class="slide-arrow slide-next" onclick="event.stopPropagation(); window.hssNext()">❯</button>
+        <div class="slideshow-dots" id="slideDots">
+          <button class="dot active" onclick="event.stopPropagation(); window.hssGoto(0)"></button>
+          <button class="dot" onclick="event.stopPropagation(); window.hssGoto(1)"></button>
+          <button class="dot" onclick="event.stopPropagation(); window.hssGoto(2)"></button>
+        </div>
       </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; margin-top: 2.5rem;">
+        <h2 style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; margin: 0;">All Power Tools</h2>
+        <span id="homeToolCount" style="font-size: 0.85rem; font-weight: 700; color: var(--text3); background: var(--bg); padding: 4px 10px; border-radius: 20px;">0 tools</span>
+      </div>
+      
+      <div id="homeToolCats" style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 1rem; scrollbar-width: none;">
+        <button class="cat-tab active" onclick="homeFilterCat('all', this)">✦ All Tools</button>
+        <button class="cat-tab" onclick="homeFilterCat('converter', this)">🔄 Converters</button>
+        <button class="cat-tab" onclick="homeFilterCat('pdf', this)">📄 PDF Tools</button>
+        <button class="cat-tab" onclick="homeFilterCat('image', this)">🖼️ Image Ops</button>
+        <button class="cat-tab" onclick="homeFilterCat('text', this)">📝 Text & Data</button>
+        <button class="cat-tab" onclick="homeFilterCat('dev', this)">💻 Developer</button>
+        <button class="cat-tab" onclick="homeFilterCat('islam', this)">🕌 Islamic</button>
+      </div>
+
+      <div class="apple-grid" id="homeToolsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <!-- Tools will be rendered here by app.js -->
+        <div style="text-align: center; grid-column: 1/-1; padding: 2rem; color: var(--text3);">Loading tools...</div>
+      </div>
+    </div>
+
+      <!-- Footer goes INSIDE main content so flex layout doesn't put it side by side -->
+      <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--text3);">
+        <div class="ft-logo" style="font-size: 1rem; font-weight: 800; color: var(--brand-blue); margin-bottom: 0.5rem;">🛠️ ToolBox Pro Max</div>
+        <div style="font-size: 0.8rem; opacity: 0.8;">© 2026 ToolBox Pro Max — Free online tools for everyone</div>
+      </footer>
     </div>
 
     <!-- Container for AJAX tool loading -->
@@ -170,6 +213,7 @@
       <div class="tool-page" id="toolPageInner"></div>
     </div>
   </main>
+
 <!-- ===== GLOBAL RADIO BAR ===== -->
 <div id="radioBar">
   <div class="rb-cover">
@@ -199,11 +243,6 @@
   <div id="rbFavList"></div>
 </div>
 
-<footer>
-  <div class="ft-logo">🛠️ ToolBox Pro Max</div>
-  <div class="ft-links"></div>
-  <div style="color:var(--text3);font-size:.68rem;margin-top:.3rem">© 2026 ToolBox Pro Max — Free online tools for everyone</div>
-</footer>
   <nav id="mobileNav">
     <a href="/" class="mob-item active"><i>🏠</i><span>Home</span></a>
     <a href="/converter" class="mob-item"><i>🔄</i><span>Convert</span></a>
