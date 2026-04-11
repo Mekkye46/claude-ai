@@ -615,6 +615,7 @@ nav{-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px)
 
 /* ── Sidebar ── */
 #tbSidebar{
+  display:none !important;
   width:230px;flex-shrink:0;
   background:var(--surface);
   border-right:1.5px solid var(--border);
@@ -629,7 +630,9 @@ nav{-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px)
 #tbSidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 #tbSidebar.sb-collapsed{width:0;opacity:0;pointer-events:none;border:none}
 
-.sb-toggle{position:fixed;top:116px;left:236px;z-index:60;
+.sb-toggle{
+  display:none !important;
+  position:fixed;top:116px;left:236px;z-index:60;
   width:28px;height:28px;border-radius:50%;
   background:var(--surface);border:1.5px solid var(--border);
   display:flex;align-items:center;justify-content:center;
