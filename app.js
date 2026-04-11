@@ -106,10 +106,15 @@ function sbSearchTools(){
 function renderSBTools(){
   var list=document.getElementById('sbToolsList');
   if(!list||typeof TOOLS==='undefined') return;
+  var isLocal = window.location.protocol === 'file:';
+  var inTools = window.location.pathname.indexOf('/tools/') > -1 || window.location.pathname.indexOf('\\tools\\') > -1;
   list.innerHTML=TOOLS.map(function(t){
     var name=t.name&&t.name.en?t.name.en:(typeof t.name==='string'?t.name:'Tool');
     var slug='';
-    if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[t.id]) slug='/tools/'+TOOL_SLUGS[t.id];
+    if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[t.id]) {
+        if(isLocal) slug = inTools ? (TOOL_SLUGS[t.id] + '.html') : ('tools/' + TOOL_SLUGS[t.id] + '.html');
+        else slug = '/tools/' + TOOL_SLUGS[t.id];
+    }
     var _href=slug?slug:'/tools#'+t.id;
     var _onclick=slug?'':' onclick="event.preventDefault();openTool(\''+t.id+'\')"';
     return '<a class="sb-item" href="'+_href+'"'+_onclick+'>'
@@ -118,14 +123,20 @@ function renderSBTools(){
 }
 function openTool(id){
   if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[id]) {
-    window.location.href = '/tools/' + TOOL_SLUGS[id];
+    var isLocal = window.location.protocol === 'file:';
+    var inTools = window.location.pathname.indexOf('/tools/') > -1 || window.location.pathname.indexOf('\\tools\\') > -1;
+    if(isLocal) {
+        window.location.href = inTools ? (TOOL_SLUGS[id] + '.html') : ('tools/' + TOOL_SLUGS[id] + '.html');
+    } else {
+        window.location.href = '/tools/' + TOOL_SLUGS[id];
+    }
     return;
   }
   if(document.getElementById('toolPageInner')){
     if(typeof openToolPage==='function') openToolPage(id);
     showPage('tool');
   } else {
-    window.location.href='/tools#'+id;
+    window.location.href=(window.location.protocol==='file:'?'tools.html':'/tools')+'#'+id;
   }
 }
 
@@ -4697,10 +4708,15 @@ showPage = function(id) {
 renderSBTools = function() {
   var list = document.getElementById('sbToolsList');
   if (!list || typeof TOOLS === 'undefined') return;
+  var isLocal = window.location.protocol === 'file:';
+  var inTools = window.location.pathname.indexOf('/tools/') > -1 || window.location.pathname.indexOf('\\tools\\') > -1;
   list.innerHTML = TOOLS.map(function(t) {
     var name=t.name&&t.name.en?t.name.en:(typeof t.name==='string'?t.name:'Tool');
     var slug='';
-    if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[t.id]) slug='/tools/'+TOOL_SLUGS[t.id];
+    if(typeof TOOL_SLUGS!=='undefined' && TOOL_SLUGS[t.id]) {
+        if(isLocal) slug = inTools ? (TOOL_SLUGS[t.id] + '.html') : ('tools/' + TOOL_SLUGS[t.id] + '.html');
+        else slug = '/tools/' + TOOL_SLUGS[t.id];
+    }
     var _href=slug?slug:'/tools#'+t.id;
     var _onclick=slug?'':' onclick="event.preventDefault();openTool(\''+t.id+'\')"';
     return '<a class="sb-item" href="'+_href+'"'+_onclick+'>'
