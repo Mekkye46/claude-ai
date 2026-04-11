@@ -3904,16 +3904,7 @@ function fetchYT(){
 (function(){
   // Inject AI button into nav
   var navPrimary=document.querySelector('.nav-primary');
-  if(navPrimary){
-    var aiBtn=document.createElement('button');
-    aiBtn.className='nav-btn';
-    aiBtn.id='nb-ai';
-    aiBtn.innerHTML='🤖 AI';
-    aiBtn.title='Gemma AI Assistant';
-    aiBtn.style.cssText='background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border:none;font-weight:700';
-    aiBtn.onclick=function(){toggleAIPanel();};
-    navPrimary.insertBefore(aiBtn,navPrimary.querySelector('.nav-lang'));
-  }
+  // AI button removed per user request
 
   // Inject AI Panel HTML
   var panel=document.createElement('div');
