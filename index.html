@@ -332,27 +332,7 @@
       </div>
     </div>
 
-    <!-- ③ ALL TOOLS -->
-    <div class="sections-title">⚡ All Tools <span style="font-size:.65rem;font-weight:600;background:var(--accent);color:#fff;padding:2px 8px;border-radius:20px;letter-spacing:0;text-transform:none" id="homeToolCount"></span></div>
-    <!-- Search + Filter -->
-    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.9rem;align-items:center">
-      <div style="position:relative;flex:1;min-width:200px">
-        <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.8rem;color:var(--text3)">🔍</span>
-        <input type="text" id="homeToolSearch" placeholder="Search tools..." oninput="renderHomeTools()" style="width:100%;border:1.5px solid var(--border);border-radius:9px;padding:8px 12px 8px 32px;font-size:.82rem;background:var(--bg);color:var(--text);outline:none;font-family:var(--font);transition:border-color .2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
-      </div>
-      <div style="display:flex;gap:.35rem;flex-wrap:wrap" id="homeToolCats">
-        <button class="cat-tab active" onclick="homeFilterCat('all',this)">⚡ All</button>
-        <button class="cat-tab" onclick="homeFilterCat('pdf',this)">📄 PDF</button>
-        <button class="cat-tab" onclick="homeFilterCat('image',this)">🖼️ Image</button>
-        <button class="cat-tab" onclick="homeFilterCat('security',this)">🔒 Security</button>
-        <button class="cat-tab" onclick="homeFilterCat('dev',this)">👨‍💻 Dev</button>
-        <button class="cat-tab" onclick="homeFilterCat('smart',this)">🧠 Smart</button>
-        <button class="cat-tab" onclick="homeFilterCat('youtube',this)">▶️ YouTube</button>
-        <button class="cat-tab" onclick="homeFilterCat('biz',this)">💼 Biz</button>
-        <button class="cat-tab" onclick="homeFilterCat('api',this)">🌐 API</button>
-      </div>
-    </div>
-    <div class="tools-home-grid" id="homeToolsGrid"></div>
+
   </div>
 </div><!-- /page-home -->
   <!-- TOOL PAGE -->
