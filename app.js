@@ -311,7 +311,6 @@ const TOOL_SLUGS={
   'wifiqr':'wifi-qr-code',
   'ipinfo':'ip-address-info',
   'useragent':'user-agent-detector',
-  'ytmp3':'youtube-to-mp3',
   'yttrending':'youtube-trending-tags',
   'ytinfo':'youtube-video-info',
   'ytthumbnail':'youtube-thumbnail-downloader',
@@ -361,9 +360,6 @@ const TOOLS=[
   {id:'useragent',cat:'useragent',icon:'🔍',color:'#dbeafe',
    name:{en:'User Agent Detector',ar:'كاشف المتصفح'},tags:{en:['Browser','Device','OS'],ar:['متصفح','جهاز','نظام']},
    desc:{en:'Detect your device details — browser, OS, screen resolution, platform and more. View your complete user agent string.',ar:'اكشف تفاصيل جهازك — المتصفح ونظام التشغيل ودقة الشاشة والمنصة وأكثر.'}},
-  {id:'ytmp3',cat:'youtube',icon:'🎵',color:'#fce7f3',
-   name:{en:'YouTube to MP3 Info',ar:'يوتيوب إلى MP3'},tags:{en:['YouTube','MP3','Audio'],ar:['يوتيوب','صوت','MP3']},
-   desc:{en:'Get download links and info for YouTube audio extraction. Provides direct links to popular converter services.',ar:'احصل على روابط تنزيل واستخراج الصوت من يوتيوب. يوفر روابط مباشرة لخدمات التحويل الشائعة.'}},
   {id:'yttrending',cat:'youtube',icon:'🔥',color:'#fef3c7',
    name:{en:'YouTube Trending Tags',ar:'تاجات يوتيوب الرائجة'},tags:{en:['YouTube','Tags','SEO'],ar:['يوتيوب','تاجات','سيو']},
    desc:{en:'Generate trending YouTube tags and SEO-optimized keywords for any topic. Boost your video discoverability.',ar:'أنشئ تاجات يوتيوب الرائجة وكلمات مفتاحية محسّنة لأي موضوع. عزز وصول فيديوهاتك.'}},
@@ -809,24 +805,6 @@ function fetchYTInfo(){
           ${['maxresdefault','hqdefault','mqdefault','default'].map(k=>`<div><img src="https://img.youtube.com/vi/${vid}/${k}.jpg" style="width:100%;border-radius:6px;border:1px solid var(--border)"><a href="https://img.youtube.com/vi/${vid}/${k}.jpg" target="_blank" download style="display:block;text-align:center;font-size:.7rem;color:var(--accent);font-weight:700;margin-top:.3rem">⬇️ ${k}</a></div>`).join('')}
         </div>`;
     });
-}
-
-// ===== YT MP3 LINKS =====
-function getYTMp3Links(){
-  const url=document.getElementById('ytMp3U').value.trim();
-  const m=url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
-  if(!m){document.getElementById('ytMp3R').innerHTML=`<p style="color:var(--red);font-size:.8rem">❌ ${T('Invalid URL','رابط غير صالح')}</p>`;return;}
-  const vid=m[1];
-  const services=[
-    {name:'Y2Mate',url:`https://www.y2mate.com/youtube/${vid}`,icon:'🎵'},
-    {name:'SaveFrom.net',url:`https://en.savefrom.net/1-youtube-video-downloader-228/?url=https://www.youtube.com/watch?v=${vid}`,icon:'💾'},
-    {name:'YTMP3',url:`https://ytmp3.cc/en/youtube-to-mp3/?url=https://www.youtube.com/watch?v=${vid}`,icon:'🎶'},
-    {name:'9Convert',url:`https://9convert.com/en/download?url=https://www.youtube.com/watch?v=${vid}`,icon:'⬇️'}
-  ];
-  document.getElementById('ytMp3R').innerHTML=`
-    <div class="info-note">💡 ${T('Click any service below to convert and download:','اضغط على أي خدمة للتحويل والتنزيل:')}</div>
-    ${services.map(s=>`<a href="${s.url}" target="_blank" rel="noopener" style="display:block;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:.8rem 1rem;margin-top:.5rem;text-decoration:none;color:var(--text);font-weight:700;font-size:.85rem;transition:all .18s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">${s.icon} ${s.name} →</a>`).join('')}
-    <div style="margin-top:.8rem"><img src="https://img.youtube.com/vi/${vid}/mqdefault.jpg" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>`;
 }
 
 // ===== YT TRENDING TAGS =====
@@ -3142,13 +3120,6 @@ function buildUI(id){
     </div>
     <button class="btn-p" onclick="fetchYTInfo()">🔍 ${T('Get Video Info','جلب معلومات الفيديو')}</button>
     <div id="ytInfoR" style="margin-top:1rem"></div>`;
-
-  if(id==='ytmp3') return `
-    <div class="fg"><label class="fl">${T('YouTube Video URL:','رابط الفيديو:')}</label>
-      <input class="fi" type="url" id="ytMp3U" placeholder="https://www.youtube.com/watch?v=...">
-    </div>
-    <button class="btn-p" onclick="getYTMp3Links()">🎵 ${T('Get Download Links','جلب روابط التنزيل')}</button>
-    <div id="ytMp3R" style="margin-top:1rem"></div>`;
 
   if(id==='yttrending') return `
     <div class="fg"><label class="fl">${T('Video Topic/Keyword:','موضوع الفيديو:')}</label>
