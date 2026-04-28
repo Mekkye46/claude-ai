@@ -104,7 +104,6 @@
     { "source": "/tools/world-clock", "destination": "/tools/world-clock.html" },
     { "source": "/tools/youtube-video-info", "destination": "/tools/youtube-video-info.html" },
     { "source": "/tools/youtube-thumbnail-downloader", "destination": "/tools/youtube-thumbnail-downloader.html" },
-    { "source": "/tools/youtube-to-mp3", "destination": "/tools/youtube-to-mp3.html" },
     { "source": "/tools/youtube-trending-tags", "destination": "/tools/youtube-trending-tags.html" },
     { "source": "/tools/fancy-text-generator", "destination": "/tools/fancy-text-generator.html" },
     { "source": "/tools/color-picker", "destination": "/tools/color-picker.html" },
